@@ -212,11 +212,13 @@ const FORMATS = {
   shp: { driver: 'ESRI Shapefile', ext: 'shp', args: ['-dim', 'XY', '-nlt', 'PROMOTE_TO_MULTI', '-lco', 'ENCODING=UTF-8'] },
   kml: { driver: 'KML', ext: 'kml', args: ['-t_srs', 'EPSG:4326'] },
   csv: { driver: 'CSV', ext: 'csv', args: ['-lco', 'GEOMETRY=AS_WKT'] },
+  // GPX holds waypoints (points) and tracks (lines); extra attributes go into <extensions>
+  gpx: { driver: 'GPX', ext: 'gpx', args: ['-t_srs', 'EPSG:4326', '-dsco', 'GPX_USE_EXTENSIONS=YES'] },
 };
 
 function safeName(s) { return String(s).replace(/[^\w.-]+/g, '_'); }
 
-async function exportLayer({ source, layer, format, limit, hasGeometry, noCrs, where, outLayer }) {
+async function exportLayer({ source, layer, format, limit, hasGeometry, noCrs, where, outLayer, geometryType }) {
   const G = await getGdal();
   const src = sources.find((s) => s.id === source);
   if (!src) throw new Error('Source not found. Please open the file again.');
@@ -226,10 +228,18 @@ async function exportLayer({ source, layer, format, limit, hasGeometry, noCrs, w
   // without a coordinate system GDAL cannot reproject: keep the coordinates as they are
   if (noCrs) args = args.filter((a, i, all) => a !== '-t_srs' && all[i - 1] !== '-t_srs');
   if (!hasGeometry && format === 'csv') args = ['-f', 'CSV'];
+  const gt = String(geometryType || '');
+  // KML/GPX points to CSV: longitude and latitude columns (X, Y) are what spreadsheets and map tools expect
+  if (format === 'csv' && src.wgs84 && /point/i.test(gt)) args = ['-f', 'CSV', '-lco', 'GEOMETRY=AS_XY'];
+  if (format === 'gpx') {
+    if (/polygon/i.test(gt)) throw new Error('GPX can only hold points (waypoints) and lines (tracks), not polygons. Choose KML or GeoJSON for this layer.');
+    if (/line/i.test(gt)) args.push('-nlt', 'MULTILINESTRING', '-lco', 'FORCE_GPX_TRACK=YES');
+    else args.push('-explodecollections', '-nlt', 'POINT');
+  }
   if (limit) args.push('-limit', String(limit));
   if (where) args.push('-where', where);
   // KML-derived layers: label the output plainly as WGS 84 (otherwise a 3D variant ends up in the .prj)
-  if (src.wgs84 && format !== 'kml' && format !== 'geojson') args.push('-a_srs', 'EPSG:4326');
+  if (src.wgs84 && !['kml', 'geojson', 'gpx'].includes(format)) args.push('-a_srs', 'EPSG:4326');
   if (outLayer) args.push('-nln', outLayer);
   args.push('--config', 'OGR_ORGANIZE_POLYGONS', 'SKIP', layer);
   const outName = safeName(outLayer || layer);

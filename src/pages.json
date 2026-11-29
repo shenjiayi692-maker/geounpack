@@ -1308,5 +1308,225 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "kml-to-gpx",
+    "title": "KML to GPX Converter: Google Earth KML to GPS File Online",
+    "h1": "KML to GPX Converter",
+    "from": "KML",
+    "defaultFormat": "gpx",
+    "updated": "2026-11-29",
+    "description": "Convert KML or KMZ from Google Earth or Google My Maps to GPX for GPS devices and hiking apps. Points become waypoints, lines become tracks. Runs in your browser, no upload.",
+    "subtitle": "Take a route you drew in Google Earth or My Maps to your GPS or phone app. Nothing is uploaded.",
+    "lead": "Drop a .kml or .kmz below. GeoUnpack reads its placemarks, shows them on a map, and writes a GPX file that Garmin devices, Garmin BaseCamp and outdoor apps such as Gaia GPS, OsmAnd or AllTrails can import.",
+    "steps": [
+      "Drop the .kml or .kmz file into the box.",
+      "Check the layers: points and lines from each folder are listed separately.",
+      "Tick the layers you need, keep GPX selected and click Convert & download. You get one .gpx per layer."
+    ],
+    "faq": [
+      [
+        "What happens to points, lines and polygons?",
+        "Points become GPX waypoints and lines become GPX tracks. GPX has no polygons, so polygon layers are skipped with a message; export those as KML or GeoJSON instead, or draw the outline as a line in Google Earth."
+      ],
+      [
+        "Are names and descriptions kept?",
+        "The placemark name becomes the waypoint or track name. Other attributes, including the description and ExtendedData fields, are written as GPX extensions, which most apps keep but do not always show."
+      ],
+      [
+        "Can I upload the GPX to Strava or Garmin Connect as an activity?",
+        "Only recorded activities have timestamps, and a KML drawn in Google Earth has none. Use the GPX as a route or course to follow, which these apps and devices support, rather than as a finished activity."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "Why convert KML to GPX",
+        "p": [
+          "KML is Google Earth's format; GPX is the common language of GPS devices and outdoor apps. If you planned a hike, a bike route or survey points in Google Earth or Google My Maps, converting to GPX is how you get them onto a Garmin or into a navigation app."
+        ]
+      },
+      {
+        "h2": "Details",
+        "p": [
+          "Coordinates stay in WGS84 longitude/latitude, which both formats use. Altitude from the KML is kept when present. Folders that mix points and lines give one GPX of waypoints and one of tracks. Styles (colours, icons) are not part of GPX and are dropped."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "gpx-to-kml",
+    "title": "GPX to KML Converter: Open GPS Tracks in Google Earth",
+    "h1": "GPX to KML Converter",
+    "from": "GPX",
+    "defaultFormat": "kml",
+    "updated": "2026-11-29",
+    "description": "Convert GPX tracks, routes and waypoints to KML or KMZ for Google Earth and Google My Maps, in your browser. No upload, no sign-up.",
+    "subtitle": "Turn a GPS recording or route into a KML you can view and share in Google Earth. Nothing is uploaded.",
+    "lead": "Drop a .gpx file from a GPS device, Strava, Garmin Connect or a hiking app. GeoUnpack shows its waypoints, tracks and routes on a map and converts them to KML or KMZ, or to Shapefile and GeoJSON for GIS work.",
+    "steps": [
+      "Drop the .gpx file into the box.",
+      "Preview the waypoints, tracks and routes, each listed as its own layer.",
+      "Tick what you need, keep KML (or pick KMZ) and click Convert & download."
+    ],
+    "faq": [
+      [
+        "Does Google Earth open GPX directly?",
+        "Google Earth Pro on desktop can import GPX. Google Earth on the web and Google My Maps work with KML and KMZ, which is what this page makes."
+      ],
+      [
+        "Are the track times kept?",
+        "No. Each track keeps its name and description, but the timestamps of the track points are not carried into KML. Keep the original GPX if you need the timing, for example to analyse pace or upload it as an activity."
+      ],
+      [
+        "What about heart rate and other sensor data?",
+        "Those live in device-specific GPX extensions and are not converted. The KML contains the path, waypoints and their basic attributes."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "What gets converted",
+        "p": [
+          "Waypoints become KML points; tracks and routes become lines, one layer each. Multi-segment tracks stay as one multipart line. Elevation is kept when the GPX has it. Everything is in WGS84 longitude/latitude, the coordinate system of both GPX and KML."
+        ]
+      },
+      {
+        "h2": "Other uses",
+        "p": [
+          "Choose Shapefile or GeoPackage to bring GPS tracks into ArcGIS or QGIS, or CSV to get waypoint coordinates into a spreadsheet."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kml-to-csv",
+    "title": "KML to CSV Converter: Placemarks to Excel with Lat/Long",
+    "h1": "KML to CSV Converter",
+    "from": "KML",
+    "defaultFormat": "csv",
+    "updated": "2026-11-29",
+    "description": "Convert KML or KMZ placemarks to CSV for Excel or Google Sheets: one row per placemark with name, description, attributes and longitude/latitude columns. Runs in your browser.",
+    "subtitle": "Get the placemarks from a Google Earth or My Maps file into a spreadsheet. Nothing is uploaded.",
+    "lead": "Drop a .kml or .kmz below. Each layer becomes a CSV with one row per placemark: its name, description and every ExtendedData attribute, plus X (longitude) and Y (latitude) columns for points.",
+    "steps": [
+      "Drop the .kml or .kmz file into the box.",
+      "Check the layers: one per folder, with points, lines and polygons listed separately.",
+      "Tick the layers you need, keep CSV selected and click Convert & download, then open the file in Excel or Google Sheets."
+    ],
+    "faq": [
+      [
+        "How are coordinates written?",
+        "Point layers get two columns, X (longitude) and Y (latitude), in decimal degrees. Lines and polygons get one WKT column describing the whole shape, for example LINESTRING (-73.56 45.50, ...)."
+      ],
+      [
+        "Will accents and non-English text show correctly in Excel?",
+        "The CSV is UTF-8. If Excel shows garbled characters, open it via Data > From Text/CSV and choose UTF-8, or open it in Google Sheets."
+      ],
+      [
+        "Can I convert the CSV back to KML?",
+        "Google My Maps can import a CSV with latitude and longitude columns and export KML again."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "Typical uses",
+        "p": [
+          "Listing all the stops, sites or customers you pinned in Google My Maps; checking or cleaning attribute values in a spreadsheet; or loading points into another system that accepts CSV with latitude and longitude."
+        ]
+      },
+      {
+        "h2": "What is in the CSV",
+        "p": [
+          "The first row holds the column names: name, description, then each ExtendedData field, then X and Y for points. HTML in descriptions is kept as text. Styles, folders and images are not part of the CSV; each folder becomes its own file."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "open-kml-file",
+    "title": "How to Open a KML File: View KML Online or in Google Earth",
+    "h1": "How to Open a KML File",
+    "from": "KML",
+    "defaultFormat": "shp",
+    "updated": "2026-11-29",
+    "description": "Open a KML or KMZ file online and see it on a map, with every placemark's attributes, or open it in Google Earth, My Maps or QGIS. Free, no install, no upload.",
+    "subtitle": "See what is in a .kml or .kmz right now, on any computer, and convert it if you need another format.",
+    "lead": "Drop the .kml or .kmz below to see it on a map in your browser: every folder becomes a layer, and clicking a placemark shows its name, description and attributes. Nothing is uploaded. If you need it in another program, convert it to Shapefile, GeoJSON, GPX or CSV.",
+    "steps": [
+      "Drop the .kml or .kmz into the box.",
+      "Click a layer's Preview to see it on the map, then click a placemark to read its attributes.",
+      "Optional: pick a format and click Convert & download."
+    ],
+    "faq": [
+      [
+        "What program opens KML files?",
+        "Google Earth Pro (free desktop app: File > Open), Google Earth on the web (Projects > Import KML file), Google My Maps (Import), and GIS software such as QGIS or ArcGIS Pro. This page works in any browser without installing anything."
+      ],
+      [
+        "What is the difference between KML and KMZ?",
+        "KMZ is a KML compressed into a zip, often with icons or photos. Both open here and in Google Earth. To get the KML out of a KMZ, use the KMZ to KML converter."
+      ],
+      [
+        "The KML opens but shows nothing. Why?",
+        "It may contain only a network link (a pointer to data online), a ground overlay image, or 3D models. This page reads placemarks (points, lines, polygons) and says so when it finds none. Google Earth Pro can show the other kinds."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "What a KML file is",
+        "p": [
+          "KML (Keyhole Markup Language) is a text file in XML that Google Earth uses for placemarks, paths, shapes and their styles. You can open it in a text editor to see the raw content, but a map viewer is much easier to read."
+        ]
+      },
+      {
+        "h2": "Opening KML on a work or school computer",
+        "p": [
+          "If you cannot install Google Earth Pro, drop the file here: it is read by your browser and never sent to a server, which also matters for files with private locations."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shapefile-viewer",
+    "title": "Shapefile Viewer Online: Open .shp Files on a Map, Free",
+    "h1": "Shapefile Viewer",
+    "from": "SHP",
+    "defaultFormat": "kml",
+    "updated": "2026-11-29",
+    "description": "View a shapefile online: see the shapes on a map and click to read attributes, without ArcGIS or QGIS. Select the .shp, .shx, .dbf and .prj files or a .zip. No upload.",
+    "subtitle": "Look inside a shapefile in your browser: map, attributes and layer details. Nothing is installed or uploaded.",
+    "lead": "Select the shapefile's files together (.shp, .shx, .dbf and .prj) or drop a .zip that contains them. GeoUnpack draws it on a map, lists the number of features, the geometry type, the coordinate system and the fields, and shows a feature's attributes when you click it.",
+    "steps": [
+      "Select the .shp, .shx, .dbf and .prj files together, or drop a .zip of them.",
+      "Read the layer details (features, geometry, coordinate system, fields), then click Preview.",
+      "Click any shape on the map to see its attributes. Convert to KML, GeoJSON or CSV if you need to share it."
+    ],
+    "faq": [
+      [
+        "Why can't I open just the .shp file?",
+        "A shapefile is a set of files with the same name: .shp holds the shapes, .shx the index, .dbf the attribute table and .prj the coordinate system. All of them are needed to read it correctly, so select them together or zip them."
+      ],
+      [
+        "How many features can it show?",
+        "The map draws the first 2,000 features of a layer so the page stays fast; the layer list shows the full count, and conversions include every feature."
+      ],
+      [
+        "Where does the map appear if there is no .prj?",
+        "Without a .prj the coordinate system is unknown. If the numbers are longitude/latitude the data still appears in the right place; if they are metres or feet it will not, and you need the .prj from whoever made the file."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "What you can check here",
+        "p": [
+          "Whether a shapefile you received is the area you expect, how many features it has, what the attribute columns are called and what values they hold, and which coordinate system it uses. That is often all you need before deciding whether to open it in a full GIS."
+        ]
+      },
+      {
+        "h2": "Other free shapefile viewers",
+        "p": [
+          "QGIS (desktop, free and open source) opens shapefiles by dragging the .shp in and is the best choice for real editing. ArcGIS Pro needs a licence. Google Earth Pro can import a shapefile but only shows the shapes. This page needs no install and works on a Chromebook or a locked-down computer."
+        ]
+      }
+    ]
   }
 ]

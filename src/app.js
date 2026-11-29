@@ -15,7 +15,7 @@
 
   // Anonymous usage count (see functions/api/e.js): event name and a short category only.
   const track = (e, d) => { try { navigator.sendBeacon('/api/e', JSON.stringify({ e, d: d || '', p: location.pathname })); } catch (_) { /* ignore */ } };
-  const errKind = (m) => (/memory/i.test(m) ? 'memory' : /valid KML/i.test(m) ? 'bad_kml' : /unpacked|damaged/i.test(m) ? 'unpack' : /No geodatabase|raster|No points, lines|No KML file|No \.shp/i.test(m) ? 'no_vector' : /companion files/i.test(m) ? 'shp_parts' : /engine/i.test(m) ? 'engine' : 'other');
+  const errKind = (m) => (/memory/i.test(m) ? 'memory' : /valid (KML|GPX)/i.test(m) ? 'bad_kml' : /unpacked|damaged/i.test(m) ? 'unpack' : /No geodatabase|raster|No points, lines|No KML file|No \.shp|No waypoints/i.test(m) ? 'no_vector' : /companion files/i.test(m) ? 'shp_parts' : /engine/i.test(m) ? 'engine' : 'other');
   // For diagnosing failed opens without knowing the file: its extension and what its first bytes say it really is.
   const extOf = (name) => { const m = /\.([a-z0-9]{1,6})$/i.exec(name); return m ? m[1].toLowerCase() : 'none'; };
   async function signature(file) {
@@ -297,13 +297,34 @@
     return layersOut;
   }
   let originalKml = null; // the KML stored inside the last KMZ, offered as-is (keeps styles)
+  // GPX: waypoints, tracks and routes become separate layers
+  function gpxToLayers(text) {
+    const doc = new DOMParser().parseFromString(text, 'text/xml');
+    if (doc.getElementsByTagName('parsererror').length || !doc.getElementsByTagName('gpx').length) {
+      throw new Error("This doesn't look like a valid GPX file. It may be damaged, or it may be a different format with a .gpx name.");
+    }
+    const groups = { Waypoints: [], Tracks: [], Routes: [] };
+    for (const f of toGeoJSON.gpx(doc).features) {
+      const t = f.properties?._gpxType;
+      splitFeature(f, (kind, feat) => {
+        delete feat.properties._gpxType;
+        (kind === 'points' ? groups.Waypoints : t === 'rte' ? groups.Routes : groups.Tracks).push(feat);
+      });
+    }
+    const out = Object.entries(groups).filter(([, fs]) => fs.length).map(([name, feats]) => {
+      if (name !== 'Waypoints') for (const f of feats) if (f.geometry.type === 'LineString') f.geometry = { type: 'MultiLineString', coordinates: [f.geometry.coordinates] };
+      return { name, text: JSON.stringify({ type: 'FeatureCollection', name, features: feats }) };
+    });
+    if (!out.length) throw new Error('No waypoints, tracks or routes were found in this GPX file.');
+    return out;
+  }
   async function readKml(file) {
     originalKml = null;
     const ext = extOf(file.name);
     const stem = file.name.replace(/\.[^.]+$/, '') || 'layer';
     const bytes = new Uint8Array(await file.arrayBuffer());
     let text;
-    if (ext === 'kmz' || (bytes[0] === 0x50 && bytes[1] === 0x4b)) {
+    if (ext !== 'gpx' && (ext === 'kmz' || (bytes[0] === 0x50 && bytes[1] === 0x4b))) {
       let entries;
       try { entries = fflate.unzipSync(bytes, { filter: (f) => /\.kml$/i.test(f.name) }); } catch (_) {
         throw new Error("This KMZ couldn't be unpacked. It may be damaged or incomplete. Try downloading it again.");
@@ -315,6 +336,7 @@
     } else {
       text = new TextDecoder().decode(bytes);
     }
+    if (ext === 'gpx') return gpxToLayers(text);
     return kmlToLayers(text, stem);
   }
 
@@ -343,7 +365,7 @@
       : '';
     setStatus(`Opening ${label}…`, 'busy');
     try {
-      if (ext === 'kml' || ext === 'kmz') {
+      if (ext === 'kml' || ext === 'kmz' || ext === 'gpx') {
         setStatus(`Reading ${file.name}…`, 'busy');
         layers = await call('openGeojson', { layers: await readKml(file) });
       } else if (files.length > 1 || /^(shp|shx|dbf|prj|cpg)$/.test(ext)) {
@@ -352,7 +374,7 @@
         layers = await call('open', { file });
       }
       viewingSample = sample;
-      const okExt = /^(lpkx?|mpkx?|zip|7z|kml|kmz|shpset|shp)$/.test(ext) ? ext : 'other';
+      const okExt = /^(lpkx?|mpkx?|zip|7z|kml|kmz|gpx|shpset|shp)$/.test(ext) ? ext : 'other';
       track('open_ok', sample ? 'sample' : `${okExt}:${sizeBucket(mb)}`);
       renderLayers();
       panel.hidden = false;
@@ -402,7 +424,7 @@
         const limit = !isUnlocked && l.featureCount > CFG.freeFeatureLimit ? CFG.freeFeatureLimit : undefined;
         let r;
         try {
-          r = await call('export', { source: l.source, layer: l.name, format: fmt, limit, hasGeometry: !!l.geometryType, noCrs: !!l.geometryType && !l.crs });
+          r = await call('export', { source: l.source, layer: l.name, format: fmt, limit, hasGeometry: !!l.geometryType, noCrs: !!l.geometryType && !l.crs, geometryType: l.geometryType });
         } catch (err) {
           failed.push({ l, fmt, msg: err.message });
           track('export_fail', `${exportErrKind(err.message)}:${format}:${geomKey(l.geometryType)}`);
@@ -444,6 +466,8 @@
       }
       let msg = 'Done. Check your downloads folder.';
       if (['kml', 'kmz', 'geojson'].includes(format) && sel.some((l) => l.geometryType && !l.crs)) msg += ' This data had no coordinate system (.prj), so the coordinates were kept as they are; if it lands in the wrong place, the original was not in longitude/latitude.';
+      if (format === 'gpx') msg += ' Points become waypoints and lines become tracks; other attributes are stored as GPX extensions. Polygons cannot be saved as GPX.';
+      if (format === 'csv' && sel.some((l) => /point/i.test(l.geometryType || '') && l.crs === 'EPSG:4326' && l.sourceLabel === l.name)) msg += ' Point layers from KML or GPX get X (longitude) and Y (latitude) columns.';
       if (format === 'kmz') msg += ' Open the .kmz in Google Earth, or import it into Google My Maps (My Maps accepts up to about 2,000 features per layer).';
       if (format === 'shp') msg += ' Note: Shapefile field names are limited to 10 characters and very large numbers can be truncated; use GeoPackage or GeoJSON if exact values matter.';
       if (!isUnlocked && sel.some((l) => l.featureCount > CFG.freeFeatureLimit)) msg += ` The free version exported the first ${CFG.freeFeatureLimit.toLocaleString()} features.`;

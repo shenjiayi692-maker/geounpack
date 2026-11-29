@@ -20,6 +20,12 @@ const cases = [
   { page: '/shapefile-to-kml/', files: ['noprj/stops.shp', 'noprj/stops.shx', 'noprj/stops.dbf'], formats: ['kml'] },
   { page: '/shapefile-to-kml/', files: ['shp/roads.shp'], expectError: /companion files/ },
   { page: '/', files: [path.join(__dirname, '../public/examples/survey.lpk')], formats: ['shp', 'kmz'] },
+  { page: '/kml-to-gpx/', files: ['trails.kml'], formats: ['gpx'], only: /points|Trailheads|lines/ },
+  { page: '/kml-to-gpx/', files: ['trails.kml'], formats: ['gpx'], expectPartial: true },
+  { page: '/gpx-to-kml/', files: ['hike.gpx'], formats: ['kml', 'kmz', 'csv', 'gpx'] },
+  { page: '/kml-to-csv/', files: ['trails.kmz'], formats: ['csv'] },
+  { page: '/open-kml-file/', files: ['trails.kml'], formats: [] },
+  { page: '/shapefile-viewer/', files: ['roads_shp.zip'], formats: ['csv'] },
 ];
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
@@ -51,7 +57,7 @@ const cases = [
       await page.waitForTimeout(1500);
     }
     // tick all layers
-    await page.$$eval('#layers input[type=checkbox]', (cs) => cs.forEach((c) => { c.checked = true; }));
+    await page.$$eval('#layers tr', (trs, only) => trs.forEach((tr) => { const c = tr.querySelector('input[type=checkbox]'); if (c) c.checked = only ? new RegExp(only).test(tr.innerText) : true; }), c.only ? c.only.source : null);
     for (const fmt of c.formats) {
       await page.selectOption('#format', fmt);
       const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 120000 }), page.click('#export')]);
@@ -59,7 +65,8 @@ const cases = [
       await dl.saveAs(dest);
       await page.waitForFunction(() => !/busy/.test(document.querySelector('#status').className));
       const st = await page.textContent('#status');
-      const bad = /error/.test(await page.getAttribute('#status', 'class'));
+      let bad = /error/.test(await page.getAttribute('#status', 'class'));
+      if (c.expectPartial) { const ok = bad && /not polygons/.test(st); console.log(`   expected partial failure: ${ok ? 'OK' : 'FAIL'}`); bad = !ok; }
       console.log(`   ${fmt}: ${path.basename(dest)} ${bad ? 'FAIL ' + st : ''}`);
       if (bad) failures++;
       await page.waitForTimeout(1500);

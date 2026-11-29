@@ -8,6 +8,7 @@ out = sys.argv[1] if len(sys.argv) > 1 else 'samples/kmlshp'
 os.makedirs(out, exist_ok=True)
 here = os.path.dirname(os.path.abspath(__file__))
 shutil.copy(os.path.join(here, 'fixtures', 'trails.kml'), os.path.join(out, 'trails.kml'))
+shutil.copy(os.path.join(here, 'fixtures', 'hike.gpx'), os.path.join(out, 'hike.gpx'))
 with zipfile.ZipFile(os.path.join(out, 'trails.kmz'), 'w', zipfile.ZIP_DEFLATED) as z:  # KMZ = doc.kml + images
     z.write(os.path.join(out, 'trails.kml'), 'doc.kml')
     z.writestr('files/icon.png', b'\x89PNG\r\n\x1a\n' + b'\x00' * 20)

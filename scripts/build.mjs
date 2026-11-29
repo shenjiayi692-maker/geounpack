@@ -57,9 +57,9 @@ function listItem(item) {
 const OG_IMAGE = `${SITE}/og.png`;
 const url = (slug) => `${SITE}/${slug ? slug + '/' : ''}`;
 const nav = `<a href="/lpk-to-shapefile/">LPK</a><a href="/mpk-to-shapefile/">MPK</a><a href="/gdb-to-shapefile/">GDB</a><a href="/kml-to-shapefile/">KML</a><a href="/#formats">Formats</a>`;
-const FROM_LABEL = { ANY: 'Esri file', LPK: 'LPK', LPKX: 'LPKX', MPK: 'MPK', MPKX: 'MPKX', GDB: 'GDB (.zip)', KML: 'KML / KMZ', KMZ: 'KMZ', SHP: 'Shapefile' };
+const FROM_LABEL = { ANY: 'Esri file', LPK: 'LPK', LPKX: 'LPKX', MPK: 'MPK', MPKX: 'MPKX', GDB: 'GDB (.zip)', KML: 'KML / KMZ', KMZ: 'KMZ', SHP: 'Shapefile', GPX: 'GPX' };
 // what the drop box says it accepts (every page accepts every format; this just matches the page)
-const DROP_META = { KML: '.kml .kmz', KMZ: '.kmz .kml', SHP: '.shp + .shx + .dbf + .prj, or a .zip of them' };
+const DROP_META = { KML: '.kml .kmz', KMZ: '.kmz .kml', GPX: '.gpx', SHP: '.shp + .shx + .dbf + .prj, or a .zip of them' };
 const DROP_DEFAULT = '.lpk .lpkx .mpk .mpkx .gdb.zip';
 
 for (const p of pages) {
@@ -148,7 +148,7 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((p) => `  <url><loc>${url(p.slug)}</loc><lastmod>${p.updated || CONTENT_UPDATED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'llms.txt'),
-  `# GeoUnpack\n\n> Free browser-based tool to open and convert Esri ArcGIS layer packages (.lpk, .lpkx), map packages (.mpk, .mpkx) and zipped file geodatabases (.gdb), plus KML/KMZ files and shapefiles, to Shapefile, GeoPackage, GeoJSON, KML, KMZ and CSV without ArcGIS. Conversion runs locally in the browser with GDAL compiled to WebAssembly; files are never uploaded.\n\n## Converters\n${pages.map((p) => `- [${p.h1}](${url(p.slug)}): ${p.description}`).join('\n')}\n\n## About\n- [About GeoUnpack](${url('about')}): who makes it, how it works, contact\n\n## Limits\n- Vector layers and tables only (no raster, tile or scene packages yet)\n- Files up to 150 MB\n`);
+  `# GeoUnpack\n\n> Free browser-based tool to open and convert Esri ArcGIS layer packages (.lpk, .lpkx), map packages (.mpk, .mpkx) and zipped file geodatabases (.gdb), plus KML/KMZ, GPX and shapefiles, to Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV and GPX without ArcGIS. Conversion runs locally in the browser with GDAL compiled to WebAssembly; files are never uploaded.\n\n## Converters\n${pages.map((p) => `- [${p.h1}](${url(p.slug)}): ${p.description}`).join('\n')}\n\n## About\n- [About GeoUnpack](${url('about')}): who makes it, how it works, contact\n\n## Limits\n- Vector layers and tables only (no raster, tile or scene packages yet)\n- Files up to 150 MB\n`);
 
 // Browsers keep app.js / styles.css / togeojson for a while: reference them with a content hash so every
 // page always loads the matching files (an old app.js with a new page, or the reverse, breaks the tool).

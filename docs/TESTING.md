@@ -48,3 +48,5 @@ The check downloads the example from the page, selects each layer individually, 
 `python3 scripts/make-kml-shp-samples.py samples/kmlshp` makes the samples (from `scripts/fixtures/trails.kml`: two folders, ExtendedData, mixed points/lines/polygons, a MultiGeometry, a non-ASCII name; a UTM shapefile as loose files and as .zip; a shapefile without .prj). Then `LOCAL_GDAL=1 npm run build && node scripts/smoke-kml-shp.cjs dist samples/kmlshp samples/_out_kmlshp`. It also checks that “download the original KML” returns the KMZ's doc.kml byte for byte, that a lone .shp gives the companion-files message, and opens survey.lpk as a regression.
 
 Result 2026-11-28: 8 cases, failures: 0. Outputs checked with pyogrio (feature counts, ExtendedData columns in the .dbf, bounds, UTM 18N → WGS84 in KML/KMZ/GeoJSON).
+
+2026-11-29: added `scripts/fixtures/hike.gpx` (waypoints with accents, a route, a two-segment track with times) and cases for KML→GPX (incl. the expected polygon failure), GPX→KML/KMZ/CSV/GPX, KML→CSV (X/Y columns for points), open-kml-file and shapefile-viewer. 14 cases, failures: 0.
