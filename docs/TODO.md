@@ -45,6 +45,7 @@
 ### 7. 相邻格式页面：下一批（等这 10 页收录、有点击后再做）
 - 背景：按选词线《页面路线图-geounpack-2026-11-28》，11-28/11-29 上线了 10 页，正好是 PLAYBOOK 第 5 节“新站先放 10 页”的一批：kml-to-shapefile、kmz-to-shapefile、kmz-to-kml、shapefile-to-kml、shapefile-to-kmz、kml-to-gpx、gpx-to-kml、kml-to-csv、open-kml-file、shapefile-viewer。这些词 CPC 多为 0，价值在于把站做成 GIS 文件一站式入口、带动已有页面。
 - 下一批候选：csv-to-shapefile（170/10，需要读带坐标列的 CSV）、geojson 相关互转、gpx-to-shapefile 等（到时再按 Search Console 出词和选词线数据定）。“mpg to kml”是行车记录仪轨迹，不做。
+- 待补（11-29）：第二组 5 页的线上实测和 IndexNow 推送——部署成功（Cloudflare Pages 通过），但当时 Jiayi 的电脑断开，没能用浏览器实测和推送；下次连上电脑时补做（12-2 周检时顺手做）。
 - 下一步：12-19 对比时看这 10 页的收录、展示、点击（Search Console 网页表 + site:geounpack.com）。按手册：10 页都收录且有点击再放 20 页；收录差就停下来查。
 - 日期：2026-11-29 更新
 
