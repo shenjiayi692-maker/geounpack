@@ -15,7 +15,7 @@
 
   // Anonymous usage count (see functions/api/e.js): event name and a short category only.
   const track = (e, d) => { try { navigator.sendBeacon('/api/e', JSON.stringify({ e, d: d || '', p: location.pathname })); } catch (_) { /* ignore */ } };
-  const errKind = (m) => (/memory/i.test(m) ? 'memory' : /valid (KML|GPX)/i.test(m) ? 'bad_kml' : /unpacked|damaged/i.test(m) ? 'unpack' : /No geodatabase|raster|No points, lines|No KML file|No \.shp|No waypoints/i.test(m) ? 'no_vector' : /companion files/i.test(m) ? 'shp_parts' : /engine/i.test(m) ? 'engine' : 'other');
+  const errKind = (m) => (/memory/i.test(m) ? 'memory' : /valid (KML|GPX)/i.test(m) ? 'bad_kml' : /\.xls files/i.test(m) ? 'old_xls' : /unpacked|damaged/i.test(m) ? 'unpack' : /No geodatabase|raster|No points, lines|No KML file|No \.shp|No waypoints|No longitude/i.test(m) ? 'no_vector' : /companion files/i.test(m) ? 'shp_parts' : /engine/i.test(m) ? 'engine' : 'other');
   // For diagnosing failed opens without knowing the file: its extension and what its first bytes say it really is.
   const extOf = (name) => { const m = /\.([a-z0-9]{1,6})$/i.exec(name); return m ? m[1].toLowerCase() : 'none'; };
   async function signature(file) {
@@ -144,6 +144,13 @@
     [/^The converter stopped unexpectedly[\s\S]*?(?= Jika Anda|$)/, 'Konverter berhenti mendadak, kemungkinan besar karena memori browser habis. Buka kembali file Anda, lalu ekspor layer satu per satu.'],
     [/^The conversion engine could not be downloaded[\s\S]*?(?= Jika Anda|$)/, 'Mesin konversi tidak bisa diunduh. Periksa koneksi internet Anda dan pastikan filter jaringan tidak memblokir cdn.geounpack.com, lalu coba lagi.'],
   ];
+  ID_TEXT.push(
+    [/ Points get longitude and latitude columns; lines and polygons get their shape as WKT text in a geometry_wkt column\./, ' Titik mendapat kolom longitude (bujur) dan latitude (lintang); garis dan poligon disimpan sebagai teks WKT di kolom geometry_wkt.'],
+    [/^Old Excel \.xls files cannot be read here\.[\s\S]*?(?= Jika Anda|$)/, 'File Excel lama (.xls) tidak bisa dibaca di sini. Di Excel, pilih File > Save As > Excel Workbook (.xlsx) atau CSV, lalu buka file tersebut.'],
+    [/^No longitude\/latitude columns were found\.[\s\S]*?(?= Jika Anda|$)/, 'Kolom bujur/lintang tidak ditemukan. Beri nama kolom longitude dan latitude (atau lon/lat, lng, x/y, bujur/lintang) berisi derajat desimal dengan titik (106.8272), atau simpan bentuk tiap objek di kolom bernama WKT.'],
+    [/^Reading the table…/, 'Membaca tabel…'],
+    [/^This table is empty\./, 'Tabel ini kosong.'],
+  );
   const ID_WORDS = { Points: 'Titik', Lines: 'Garis', Polygons: 'Poligon', Table: 'Tabel', Preview: 'Pratinjau', 'Email us the file': 'Kirim file lewat email',
     'Download the original KML inside this KMZ': 'Unduh KML asli dari KMZ ini', ' (unchanged, keeps its styles and folders).': ' (termasuk style dan folder aslinya).' };
   const isId = CFG.lang === 'id';
@@ -414,13 +421,17 @@
       if (ext === 'kml' || ext === 'kmz' || ext === 'gpx') {
         setStatus(`Reading ${file.name}…`, 'busy');
         layers = await call('openGeojson', { layers: await readKml(file) });
+      } else if (ext === 'xls') {
+        throw new Error('Old Excel .xls files cannot be read here. In Excel, choose File > Save As > Excel Workbook (.xlsx) or CSV, then open that file.');
+      } else if (/^(csv|xlsx|txt)$/.test(ext) && files.length === 1) {
+        layers = await call('openTable', { file });
       } else if (files.length > 1 || /^(shp|shx|dbf|prj|cpg)$/.test(ext)) {
         layers = await call('openFiles', { files });
       } else {
         layers = await call('open', { file });
       }
       viewingSample = sample;
-      const okExt = /^(lpkx?|mpkx?|zip|7z|kml|kmz|gpx|shpset|shp)$/.test(ext) ? ext : 'other';
+      const okExt = /^(lpkx?|mpkx?|zip|7z|kml|kmz|gpx|shpset|shp|csv|xlsx)$/.test(ext) ? ext : 'other';
       track('open_ok', sample ? 'sample' : `${okExt}:${sizeBucket(mb)}`);
       renderLayers();
       panel.hidden = false;
@@ -470,7 +481,7 @@
         const limit = !isUnlocked && l.featureCount > CFG.freeFeatureLimit ? CFG.freeFeatureLimit : undefined;
         let r;
         try {
-          r = await call('export', { source: l.source, layer: l.name, format: fmt, limit, hasGeometry: !!l.geometryType, noCrs: !!l.geometryType && !l.crs, geometryType: l.geometryType });
+          r = await call('export', { source: l.source, layer: l.name, format: fmt, limit, hasGeometry: !!l.geometryType, noCrs: !!l.geometryType && !l.crs, geometryType: l.geometryType, hasGeometryCols: true });
         } catch (err) {
           failed.push({ l, fmt, msg: err.message });
           track('export_fail', `${exportErrKind(err.message)}:${format}:${geomKey(l.geometryType)}`);
@@ -516,6 +527,7 @@
       }
       let msg = 'Done. Check your downloads folder.';
       if (['kml', 'kmz', 'geojson'].includes(format) && sel.some((l) => l.geometryType && !l.crs)) msg += ' This data had no coordinate system (.prj), so the coordinates were kept as they are; if it lands in the wrong place, the original was not in longitude/latitude.';
+      if (format === 'xlsx') msg += ' Points get longitude and latitude columns; lines and polygons get their shape as WKT text in a geometry_wkt column.';
       if (format === 'gpx') msg += ' Points become waypoints and lines become tracks; other attributes are stored as GPX extensions. Polygons cannot be saved as GPX.';
       if (format === 'csv' && sel.some((l) => /point/i.test(l.geometryType || '') && l.crs === 'EPSG:4326' && l.sourceLabel === l.name)) msg += ' Point layers from KML or GPX get X (longitude) and Y (latitude) columns.';
       if (format === 'kmz') msg += ' Open the .kmz in Google Earth, or import it into Google My Maps (My Maps accepts up to about 2,000 features per layer).';

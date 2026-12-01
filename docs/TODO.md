@@ -57,6 +57,7 @@
 - 日期：2026-12-01 记录
 
 ## 最近完成
+- 2026-12-01 Excel 输出、Excel/CSV（带经纬度列）输入，新增 6 页（英文 kml-to-kmz / kml-to-excel / excel-to-kml，印尼语对应 3 页），依据 mygeodata 在印尼的流量页面顺序。
 - 2026-12-01 底部转换器列表按类别分组；新增 /changelog/ 更新记录页；修了 360px 手机屏顶部导航撑出横向滚动的问题。
 - 2026-12-01 印尼语版 3 页上线（第 8 项）。11-29 那 5 页的线上实测（GPX 打开和导出）和 IndexNow 已补做。
 - 2026-11-29 GPX 输入/输出、KML 点转 CSV 的经纬度列，新增 5 页（kml-to-gpx、gpx-to-kml、kml-to-csv、open-kml-file、shapefile-viewer），见 DEV_NOTES 11-29。

@@ -25,4 +25,11 @@ gpd.GeoDataFrame({'id': [1, 2, 3]}, geometry=[Point(-73.5, 45.5), Point(-73.6, 4
 prj = os.path.join(out, 'noprj', 'stops.prj')
 if os.path.exists(prj):
     os.remove(prj)
+# tables with coordinate columns (Excel to KML), an old .xls (must give a clear error)
+import pandas as pd
+pd.DataFrame({'nama': ['Kantor Pusat', 'Gudang Cikarang', 'Toko Bandung'], 'bujur': [106.8272, 107.1520, 107.6191],
+              'lintang': [-6.1754, -6.2615, -6.9175], 'kapasitas': [120, 800, 45]}).to_excel(os.path.join(out, 'lokasi.xlsx'), index=False, sheet_name='Lokasi')
+pd.DataFrame({'name': ['A', 'B'], 'latitude': [45.5, 45.51], 'longitude': [-73.56, -73.57]}).to_csv(os.path.join(out, 'points.csv'), index=False)
+pd.DataFrame({'name': ['nocoords'], 'value': [1]}).to_csv(os.path.join(out, 'nocoords.csv'), index=False)
+open(os.path.join(out, 'old.xls'), 'wb').write(b'\xd0\xcf\x11\xe0' + b'\0' * 100)
 print('samples in', out)

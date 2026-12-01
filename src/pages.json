@@ -1530,6 +1530,120 @@
     ]
   },
   {
+    "slug": "kml-to-kmz",
+    "title": "KML to KMZ Converter: Compress KML for Google Earth, Free",
+    "h1": "KML to KMZ Converter",
+    "from": "KML",
+    "defaultFormat": "kmz",
+    "updated": "2026-12-01",
+    "description": "Convert KML to KMZ in your browser: a smaller, zipped file for Google Earth and Google My Maps, with names, descriptions and attributes kept. No upload, no sign-up.",
+    "subtitle": "Make a compact KMZ from a KML file, ready to email or upload. Nothing is uploaded.",
+    "lead": "Drop a .kml below. GeoUnpack reads its placemarks and writes a .kmz: the same data in a zipped file that is usually several times smaller and opens in Google Earth and Google My Maps.",
+    "steps": [
+      "Drop the .kml file into the box.",
+      "Check the layers: one per folder, with points, lines and polygons listed separately.",
+      "Tick the layers you need, keep KMZ selected and click Convert & download."
+    ],
+    "faq": [
+      [
+        "Is KMZ just a zipped KML?",
+        "Yes. A KMZ is a zip file containing a doc.kml (and sometimes images). Zipping makes it smaller, which helps with email limits and slow uploads."
+      ],
+      [
+        "Are styles kept?",
+        "No. GeoUnpack rebuilds the KML from the data: geometry, names, descriptions and ExtendedData attributes. Colours and icons get Google Earth's defaults. If you only need to zip the original file with its styles, put the .kml in a .zip and rename it to .kmz."
+      ],
+      [
+        "Will Google My Maps accept it?",
+        "Yes. My Maps imports KMZ and KML files, up to about 2,000 features per layer."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "When to use KMZ",
+        "p": [
+          "Use KMZ to send or upload a map file: it is smaller and is what Google Earth saves by default. Keep KML when you want to read or edit the file in a text editor, or when the receiving app only accepts KML."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kml-to-excel",
+    "title": "KML to Excel Converter: KML/KMZ to XLSX with Lat/Long",
+    "h1": "KML to Excel Converter",
+    "from": "KML",
+    "defaultFormat": "xlsx",
+    "updated": "2026-12-01",
+    "description": "Convert KML or KMZ placemarks to an Excel (.xlsx) sheet: name, description, every attribute, plus longitude and latitude columns for points. Runs in your browser, no upload.",
+    "subtitle": "Get Google Earth and My Maps placemarks into an Excel sheet. Nothing is uploaded.",
+    "lead": "Drop a .kml or .kmz below. Each layer becomes an .xlsx file with one row per placemark: its name, description and ExtendedData attributes, plus longitude and latitude columns for points, or the shape as WKT text for lines and polygons.",
+    "steps": [
+      "Drop the .kml or .kmz file into the box.",
+      "Check the layers: one per folder, with points, lines and polygons listed separately.",
+      "Tick the layers you need, choose Excel (XLSX) and click Convert & download."
+    ],
+    "faq": [
+      [
+        "How are coordinates written?",
+        "Point layers get a longitude and a latitude column in decimal degrees (WGS 84). Lines and polygons get a geometry_wkt column with the whole shape as text, for example POLYGON ((106.82 -6.17, ...))."
+      ],
+      [
+        "Can I turn the sheet back into KML?",
+        "Yes. Keep the longitude and latitude columns and use the Excel to KML converter."
+      ],
+      [
+        "XLSX or CSV?",
+        "Both hold the same rows. XLSX opens in Excel with accents and numbers shown correctly; CSV is plainer and works with more software."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "Typical uses",
+        "p": [
+          "Listing all the sites, customers or survey points pinned in Google Earth or My Maps; checking attribute values; or sending the coordinates to someone who works in Excel."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "excel-to-kml",
+    "title": "Excel to KML Converter: XLSX/CSV with Lat/Long to KML",
+    "h1": "Excel to KML Converter",
+    "from": "XLSX",
+    "defaultFormat": "kml",
+    "updated": "2026-12-01",
+    "description": "Convert an Excel (.xlsx) or CSV table with latitude and longitude columns to KML or KMZ for Google Earth, or to Shapefile. Runs in your browser, no upload.",
+    "subtitle": "Turn a spreadsheet of coordinates into points in Google Earth. Nothing is uploaded.",
+    "lead": "Drop an .xlsx or .csv file with one row per place and columns for longitude and latitude. GeoUnpack finds those columns, shows the points on a map, and converts them to KML, KMZ, Shapefile or GeoJSON, keeping the other columns as attributes.",
+    "steps": [
+      "Make sure the table has a longitude and a latitude column in decimal degrees, for example 106.8272 and -6.1754.",
+      "Drop the .xlsx or .csv into the box and check the points on the map.",
+      "Choose KML (or KMZ, Shapefile) and click Convert & download."
+    ],
+    "faq": [
+      [
+        "What should the coordinate columns be called?",
+        "longitude and latitude work best. lon/lat, lng, long, x/y and the Indonesian bujur/lintang are also recognised. Each sheet of an .xlsx becomes its own layer."
+      ],
+      [
+        "Can I use an old .xls file?",
+        "No. In Excel choose File > Save As > Excel Workbook (.xlsx) or CSV, then drop that file."
+      ],
+      [
+        "My points are in the wrong place or missing.",
+        "Check that longitude and latitude are not swapped, that they are decimal degrees rather than degrees-minutes-seconds, and that a dot is the decimal separator (106.8272, not 106,8272). Rows with empty coordinates have no point."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "Lines and polygons",
+        "p": [
+          "To make lines or polygons from a table, put each shape in a column named WKT, for example POLYGON ((106.82 -6.17, 106.83 -6.17, 106.83 -6.18, 106.82 -6.17)). The KML to Excel converter writes exactly this format, so a round trip works."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "id",
     "lang": "id",
     "alt": "kml-to-shapefile",
@@ -1733,6 +1847,126 @@
         "h2": "Cara lain",
         "p": [
           "Beberapa pihak menyediakan alat untuk menggambar poligon OSS langsung di browser, misalnya DPB Universitas Padjadjaran. Halaman ini cocok jika Anda sudah punya file KML atau KMZ, misalnya dari Google Earth, konsultan, atau surveyor. Pengguna QGIS bisa menyeret file .kml ke peta, lalu klik kanan layer > Export > Save Features As > ESRI Shapefile."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "id/kml-ke-kmz",
+    "lang": "id",
+    "alt": "kml-to-kmz",
+    "title": "Konversi KML ke KMZ Online Gratis untuk Google Earth",
+    "h1": "Konversi KML ke KMZ",
+    "from": "KML",
+    "defaultFormat": "kmz",
+    "updated": "2026-12-01",
+    "description": "Ubah file KML menjadi KMZ di browser: file lebih kecil untuk Google Earth dan Google My Maps, dengan nama, deskripsi, dan atribut tetap ada. Gratis, file tidak diunggah.",
+    "subtitle": "Buat file KMZ yang lebih ringkas dari KML, siap dikirim lewat email atau diunggah. File Anda tidak diunggah.",
+    "lead": "Pilih atau seret file .kml ke kotak di atas. GeoUnpack membaca placemark-nya dan membuat file .kmz, yaitu data yang sama dalam arsip ZIP yang biasanya beberapa kali lebih kecil dan bisa dibuka di Google Earth maupun Google My Maps.",
+    "steps": [
+      "Pilih file .kml, atau seret file tersebut ke kotak di atas.",
+      "Periksa daftar layer. Setiap folder menjadi satu layer, dan titik, garis, serta poligon ditampilkan terpisah.",
+      "Centang layer yang Anda perlukan, pastikan formatnya KMZ, lalu klik Konversi & unduh."
+    ],
+    "faq": [
+      [
+        "Apakah KMZ hanya KML yang di-zip?",
+        "Ya. KMZ adalah arsip ZIP yang berisi doc.kml dan kadang gambar. Ukurannya lebih kecil, sehingga lebih mudah dikirim lewat email atau diunggah."
+      ],
+      [
+        "Apakah style ikut tersimpan?",
+        "Tidak. GeoUnpack menyusun ulang KML dari datanya: geometri, nama, deskripsi, dan atribut ExtendedData. Warna dan ikon memakai tampilan bawaan Google Earth. Jika Anda hanya ingin mengemas file asli beserta style-nya, masukkan file .kml ke dalam .zip lalu ubah ekstensinya menjadi .kmz."
+      ],
+      [
+        "Apakah Google My Maps bisa menerimanya?",
+        "Ya. My Maps bisa mengimpor file KMZ dan KML, hingga sekitar 2.000 objek per layer."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "Kapan memakai KMZ",
+        "p": [
+          "Pakai KMZ untuk mengirim atau mengunggah file peta karena ukurannya lebih kecil dan merupakan format bawaan Google Earth saat menyimpan. Pakai KML jika Anda ingin membaca atau mengedit isinya di editor teks, atau jika aplikasi tujuan hanya menerima KML."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "id/kml-ke-excel",
+    "lang": "id",
+    "alt": "kml-to-excel",
+    "title": "Konversi KML ke Excel (XLSX) dengan Kolom Lat/Long",
+    "h1": "Konversi KML ke Excel",
+    "from": "KML",
+    "defaultFormat": "xlsx",
+    "updated": "2026-12-01",
+    "description": "Ubah placemark KML atau KMZ menjadi file Excel (.xlsx): nama, deskripsi, semua atribut, serta kolom longitude dan latitude untuk titik. Berjalan di browser, file tidak diunggah.",
+    "subtitle": "Pindahkan placemark dari Google Earth dan My Maps ke lembar Excel. File Anda tidak diunggah.",
+    "lead": "Pilih atau seret file .kml atau .kmz ke kotak di atas. Setiap layer menjadi file .xlsx dengan satu baris per placemark: nama, deskripsi, dan atribut ExtendedData, ditambah kolom longitude (bujur) dan latitude (lintang) untuk titik, atau bentuknya sebagai teks WKT untuk garis dan poligon.",
+    "steps": [
+      "Pilih file .kml atau .kmz, atau seret file tersebut ke kotak di atas.",
+      "Periksa daftar layer. Setiap folder menjadi satu layer, dan titik, garis, serta poligon ditampilkan terpisah.",
+      "Centang layer yang Anda perlukan, pilih Excel (XLSX), lalu klik Konversi & unduh."
+    ],
+    "faq": [
+      [
+        "Bagaimana koordinat ditulis?",
+        "Layer titik mendapat kolom longitude dan latitude dalam derajat desimal (WGS 84). Garis dan poligon mendapat kolom geometry_wkt yang berisi seluruh bentuknya sebagai teks, misalnya POLYGON ((106.82 -6.17, ...))."
+      ],
+      [
+        "Apakah tabelnya bisa diubah kembali ke KML?",
+        "Bisa. Pertahankan kolom longitude dan latitude, lalu gunakan konverter Excel ke KML."
+      ],
+      [
+        "Pilih XLSX atau CSV?",
+        "Isinya sama. XLSX terbuka di Excel dengan huruf beraksen dan angka yang tampil benar, sedangkan CSV lebih sederhana dan didukung lebih banyak aplikasi."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "Contoh penggunaan",
+        "p": [
+          "Membuat daftar lokasi, pelanggan, atau titik survei yang ditandai di Google Earth atau My Maps; memeriksa nilai atribut; atau mengirim koordinat kepada rekan yang bekerja di Excel."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "id/excel-ke-kml",
+    "lang": "id",
+    "alt": "excel-to-kml",
+    "title": "Konversi Excel ke KML: XLSX/CSV Koordinat ke Google Earth",
+    "h1": "Konversi Excel ke KML",
+    "from": "XLSX",
+    "defaultFormat": "kml",
+    "updated": "2026-12-01",
+    "description": "Ubah tabel Excel (.xlsx) atau CSV yang berisi kolom lintang dan bujur menjadi KML atau KMZ untuk Google Earth, atau menjadi Shapefile. Berjalan di browser, file tidak diunggah.",
+    "subtitle": "Ubah tabel koordinat menjadi titik di Google Earth. File Anda tidak diunggah.",
+    "lead": "Pilih atau seret file .xlsx atau .csv yang berisi satu baris per lokasi dengan kolom bujur dan lintang. GeoUnpack menemukan kolom tersebut, menampilkan titiknya di peta, lalu mengonversinya ke KML, KMZ, Shapefile, atau GeoJSON. Kolom lainnya disimpan sebagai atribut.",
+    "steps": [
+      "Pastikan tabel memiliki kolom bujur dan lintang dalam derajat desimal, misalnya 106.8272 dan -6.1754.",
+      "Pilih file .xlsx atau .csv, atau seret file tersebut ke kotak di atas, lalu periksa titiknya di peta.",
+      "Pilih KML (atau KMZ, Shapefile), lalu klik Konversi & unduh."
+    ],
+    "faq": [
+      [
+        "Apa nama kolom koordinat yang dikenali?",
+        "Nama longitude dan latitude paling disarankan. Nama lon/lat, lng, long, x/y, serta bujur/lintang juga dikenali. Setiap sheet di file .xlsx menjadi layer tersendiri."
+      ],
+      [
+        "Apakah file .xls lama bisa dipakai?",
+        "Tidak. Di Excel, pilih File > Save As > Excel Workbook (.xlsx) atau CSV, lalu gunakan file tersebut."
+      ],
+      [
+        "Titik saya berada di lokasi yang salah atau tidak muncul.",
+        "Periksa apakah bujur dan lintang tertukar, apakah nilainya dalam derajat desimal (bukan derajat-menit-detik), dan apakah pemisah desimalnya titik (106.8272, bukan 106,8272). Baris dengan koordinat kosong tidak menghasilkan titik."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "Garis dan poligon",
+        "p": [
+          "Untuk membuat garis atau poligon dari tabel, simpan bentuk tiap objek di kolom bernama WKT, misalnya POLYGON ((106.82 -6.17, 106.83 -6.17, 106.83 -6.18, 106.82 -6.17)). Konverter KML ke Excel menulis format yang sama, sehingga data bisa dikonversi bolak-balik."
         ]
       }
     ]

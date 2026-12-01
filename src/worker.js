@@ -212,6 +212,7 @@ const FORMATS = {
   shp: { driver: 'ESRI Shapefile', ext: 'shp', args: ['-dim', 'XY', '-nlt', 'PROMOTE_TO_MULTI', '-lco', 'ENCODING=UTF-8'] },
   kml: { driver: 'KML', ext: 'kml', args: ['-t_srs', 'EPSG:4326'] },
   csv: { driver: 'CSV', ext: 'csv', args: ['-lco', 'GEOMETRY=AS_WKT'] },
+  xlsx: { driver: 'XLSX', ext: 'xlsx', args: [] },
   // GPX holds waypoints (points) and tracks (lines); extra attributes go into <extensions>
   gpx: { driver: 'GPX', ext: 'gpx', args: ['-t_srs', 'EPSG:4326', '-dsco', 'GPX_USE_EXTENSIONS=YES'] },
 };
@@ -224,7 +225,10 @@ async function exportLayer({ source, layer, format, limit, hasGeometry, noCrs, w
   if (!src) throw new Error('Source not found. Please open the file again.');
   const fmt = FORMATS[format];
   if (!fmt) throw new Error(`Unknown format ${format}`);
+  if (format === 'xlsx') return exportXlsx({ G, src, layer, limit, hasGeometry, noCrs, geometryType, outLayer });
   let args = ['-f', fmt.driver, ...fmt.args];
+  // spreadsheet sources: coordinates are longitude/latitude already; label them, don't reproject
+  if (src.assumeWgs84) { args = args.filter((a, i, all) => a !== '-t_srs' && all[i - 1] !== '-t_srs'); args.push('-a_srs', 'EPSG:4326'); }
   // without a coordinate system GDAL cannot reproject: keep the coordinates as they are
   if (noCrs) args = args.filter((a, i, all) => a !== '-t_srs' && all[i - 1] !== '-t_srs');
   if (!hasGeometry && format === 'csv') args = ['-f', 'CSV'];
@@ -240,6 +244,7 @@ async function exportLayer({ source, layer, format, limit, hasGeometry, noCrs, w
   if (where) args.push('-where', where);
   // KML-derived layers: label the output plainly as WGS 84 (otherwise a 3D variant ends up in the .prj)
   if (src.wgs84 && !['kml', 'geojson', 'gpx'].includes(format)) args.push('-a_srs', 'EPSG:4326');
+  if (src.nameField && (format === 'kml' || format === 'kmz')) args.push('-dsco', `NameField=${src.nameField}`);
   if (outLayer) args.push('-nln', outLayer);
   args.push('--config', 'OGR_ORGANIZE_POLYGONS', 'SKIP', layer);
   const outName = safeName(outLayer || layer);
@@ -258,6 +263,108 @@ async function exportLayer({ source, layer, format, limit, hasGeometry, noCrs, w
   return { files, ext: fmt.ext, layer: outName };
 }
 
+// Excel: write a CSV with the geometry as columns (longitude/latitude for points, WKT text otherwise),
+// then turn that CSV into an .xlsx sheet with the coordinate columns renamed.
+async function exportXlsx({ G, src, layer, limit, hasGeometry, noCrs, geometryType, outLayer }) {
+  const point = /point/i.test(String(geometryType || ''));
+  let args = ['-f', 'CSV'];
+  if (hasGeometry) {
+    args.push('-lco', point ? 'GEOMETRY=AS_XY' : 'GEOMETRY=AS_WKT', '-dim', 'XY');
+    if (!noCrs && !src.assumeWgs84) args.push('-t_srs', 'EPSG:4326');
+    if (point) args.push('-explodecollections');
+  }
+  if (limit) args.push('-limit', String(limit));
+  args.push('--config', 'OGR_ORGANIZE_POLYGONS', 'SKIP', layer);
+  const outName = safeName(outLayer || layer);
+  progress(`Converting ${layer} to XLSX…`);
+  const csv = await G.ogr2ogr(src.dataset, args, `${outName}_tmp`);
+  const csvPath = csv.real || csv.local;
+  const opened = await G.open(csvPath, ['AUTODETECT_TYPE=YES', 'KEEP_GEOM_COLUMNS=YES']);
+  const ds = opened.datasets[0];
+  const info = await G.ogrinfo(ds, ['-json', '-so']);
+  const L = info.layers[0];
+  const q = (n) => `"${String(n).replace(/"/g, '""')}"`;
+  const names = (L.fields || []).map((f) => f.name);
+  const rename = { X: 'longitude', Y: 'latitude', WKT: 'geometry_wkt' };
+  // the WKT column takes the source geometry field's name (e.g. SHAPE): it is always the first column
+  if (hasGeometry && !point && names.length) rename[names[0]] = 'geometry_wkt';
+  const cols = names.filter((n) => !rename[n]).map(q)
+    .concat(names.filter((n) => rename[n]).map((n) => `${q(n)} AS ${q(rename[n])}`));
+  const sheet = outName.slice(0, 31);
+  const sql = `SELECT ${cols.join(', ') || '*'} FROM ${q(L.name)}`;
+  const out = await G.ogr2ogr(ds, ['-f', 'XLSX', '-sql', sql, '-nln', sheet], outName);
+  const files = [];
+  for (const f of out.all || [out]) files.push({ name: (f.local || f.real).split('/').pop(), bytes: G.Module.FS.readFile(f.real || f.local) });
+  try {
+    G.close(ds);
+    for (const f of out.all || [out]) G.Module.FS.unlink(f.real || f.local);
+    G.Module.FS.unlink(csvPath);
+  } catch (_) { /* ignore */ }
+  return { files, ext: 'xlsx', layer: outName };
+}
+
+// A table with coordinate columns (.csv or .xlsx): points from longitude/latitude columns, or shapes from a WKT column.
+const COORD_OPTS = [
+  'X_POSSIBLE_NAMES=longitude*,long,lon,lng,x,bujur*,lon_*,long_*',
+  'Y_POSSIBLE_NAMES=latitude*,lat,y,lintang*,lat_*',
+  'GEOM_POSSIBLE_NAMES=wkt,geometry*,geom',
+  'KEEP_GEOM_COLUMNS=YES',
+  'AUTODETECT_TYPE=YES',
+];
+async function openTable(file) {
+  const G = await getGdal();
+  await resetSources(G);
+  progress('Reading the table…');
+  const dir = `/input/t${fileCounter}`; // gdal3.js only opens paths under /input or /output
+  G.Module.FS.mkdirTree(dir);
+  const ext = file.name.split('.').pop().toLowerCase();
+  const stem = safeName(file.name.replace(/\.[^.]+$/, '')) || 'table';
+  const inPath = `${dir}/${stem}.${ext}`;
+  G.Module.FS.writeFile(inPath, new Uint8Array(await file.arrayBuffer()));
+  const csvPaths = [];
+  if (ext === 'csv' || ext === 'txt') {
+    csvPaths.push(inPath);
+  } else {
+    // .xlsx: write every sheet to CSV first, because only the CSV reader can build points from columns
+    const opened = await G.open(inPath);
+    const ds = opened.datasets[0];
+    if (!ds) throw new Error(`${file.name} could not be read. It may be damaged, or not a real .xlsx file.`);
+    const info = await G.ogrinfo(ds, ['-json', '-so']);
+    for (const L of info.layers || []) {
+      if (!L.featureCount) continue;
+      const out = await G.ogr2ogr(ds, ['-f', 'CSV', L.name], `${stem}_${safeName(L.name)}`);
+      const real = out.real || out.local;
+      const dst = `${dir}/${(info.layers.length > 1 ? L.name : stem).replace(/[\\/]/g, '_')}.csv`;
+      G.Module.FS.writeFile(dst, G.Module.FS.readFile(real));
+      csvPaths.push(dst);
+    }
+    G.close(ds);
+  }
+  const result = [];
+  for (const path of csvPaths) {
+    const opened = await G.open(path, COORD_OPTS);
+    const ds = opened.datasets[0];
+    if (!ds) continue;
+    const info = await G.ogrinfo(ds, ['-json', '-so']);
+    const id = `s${sources.length}`;
+    const fieldNames = ((info.layers || [])[0]?.fields || []).map((f) => f.name);
+    // the column that names each point (Google Earth shows it as the placemark label)
+    const nameField = fieldNames.find((n) => /^(name|nama|title|judul|label|nombre|nom)$/i.test(n))
+      || ((info.layers || [])[0]?.fields || []).find((f) => /string/i.test(f.type) && !/^(wkt|geometry)/i.test(f.name))?.name;
+    sources.push({ id, path, label: path.split('/').pop(), dataset: ds, assumeWgs84: true, wgs84: true, nameField });
+    for (const L of info.layers || []) {
+      const gf = (L.geometryFields || [])[0];
+      result.push({ source: id, sourceLabel: L.name, name: L.name, featureCount: L.featureCount ?? null,
+        geometryType: gf ? gf.type : null, crs: gf ? 'EPSG:4326' : null, fields: (L.fields || []).map((f) => ({ name: f.name, type: f.type })) });
+    }
+  }
+  if (!result.length) throw new Error('This table is empty.');
+  if (!result.some((l) => l.geometryType)) {
+    throw new Error('No longitude/latitude columns were found. Name the columns longitude and latitude (or lon/lat, lng, x/y, bujur/lintang) with decimal degrees using a dot (106.8272), or put each shape in a column named WKT.');
+  }
+  return result;
+}
+
 async function preview({ source, layer, maxFeatures, noCrs }) {
   const r = await exportLayer({ source, layer, format: 'geojson', limit: maxFeatures, hasGeometry: true, noCrs });
   const text = new TextDecoder().decode(r.files[0].bytes);
@@ -271,6 +378,7 @@ self.onmessage = async (e) => {
     if (type === 'open') result = await openFile(payload.file);
     else if (type === 'openFiles') result = await openFiles(payload.files);
     else if (type === 'openGeojson') result = await openGeojsonLayers(payload.layers);
+    else if (type === 'openTable') result = await openTable(payload.file);
     else if (type === 'preview') result = await preview(payload);
     else if (type === 'export') result = await exportLayer(payload);
     else throw new Error(`Unknown message ${type}`);

@@ -57,9 +57,9 @@ function listItem(item) {
 const OG_IMAGE = `${SITE}/og.png`;
 const url = (slug) => `${SITE}/${slug ? slug + '/' : ''}`;
 const nav = `<a href="/lpk-to-shapefile/">LPK</a><a href="/mpk-to-shapefile/">MPK</a><a href="/gdb-to-shapefile/">GDB</a><a href="/kml-to-shapefile/">KML</a><a href="/#formats">Formats</a>`;
-const FROM_LABEL = { ANY: 'Esri file', LPK: 'LPK', LPKX: 'LPKX', MPK: 'MPK', MPKX: 'MPKX', GDB: 'GDB (.zip)', KML: 'KML / KMZ', KMZ: 'KMZ', SHP: 'Shapefile', GPX: 'GPX' };
+const FROM_LABEL = { ANY: 'Esri file', LPK: 'LPK', LPKX: 'LPKX', MPK: 'MPK', MPKX: 'MPKX', GDB: 'GDB (.zip)', KML: 'KML / KMZ', KMZ: 'KMZ', SHP: 'Shapefile', GPX: 'GPX', XLSX: 'Excel / CSV' };
 // what the drop box says it accepts (every page accepts every format; this just matches the page)
-const DROP_META = { KML: '.kml .kmz', KMZ: '.kmz .kml', GPX: '.gpx', SHP: '.shp + .shx + .dbf + .prj, or a .zip of them' };
+const DROP_META = { KML: '.kml .kmz', KMZ: '.kmz .kml', GPX: '.gpx', XLSX: '.xlsx .csv', SHP: '.shp + .shx + .dbf + .prj, or a .zip of them' };
 const DROP_DEFAULT = '.lpk .lpkx .mpk .mpkx .gdb.zip';
 
 // ---- Indonesian pages (lang: "id"): template text in Indonesian. Page content comes from pages.json. ----
@@ -90,9 +90,10 @@ const ID_UI = [
   ['<td>ArcGIS map package (ArcMap / ArcGIS Pro)</td>', '<td>Paket peta ArcGIS (ArcMap / ArcGIS Pro)</td>'],
   ['<td>File geodatabase folder, compressed to .zip</td>', '<td>Folder file geodatabase (.gdb) yang dikemas dalam file .zip</td>'],
   ['<td>Google Earth / Google My Maps file (KMZ is zipped KML)</td>', '<td>File KML atau KMZ dari Google Earth atau Google My Maps. KMZ adalah arsip ZIP yang berisi KML.</td>'],
+  ['<td>Table with longitude and latitude columns (or a WKT column)</td>', '<td>Tabel dengan kolom bujur dan lintang (atau kolom WKT)</td>'],
   ['<td>GPS file: waypoints, tracks and routes</td>', '<td>File GPS: waypoint, track, dan rute</td>'],
   ['<td>Shapefile: select all its files together, or a .zip of them</td>', '<td>Shapefile: pilih semua file penyusunnya sekaligus atau satu file .zip yang berisi semuanya</td>'],
-  ['Output: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, GPX. Vector layers and tables only; raster and tile packages, KML ground overlays and styles are not converted.', 'Format hasil: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, dan GPX. GeoUnpack mengonversi layer vektor dan tabel. Paket raster, paket tile, ground overlay KML, serta style tidak ikut dikonversi.'],
+  ['Output: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, Excel, GPX. Vector layers and tables only; raster and tile packages, KML ground overlays and styles are not converted.', 'Format hasil: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, Excel, dan GPX. GeoUnpack mengonversi layer vektor dan tabel. Paket raster, paket tile, ground overlay KML, serta style tidak ikut dikonversi.'],
   ['<h2>FAQ</h2>', '<h2>Pertanyaan umum</h2>'],
   ['<h2>Other converters</h2>', '<h2>Konverter lain</h2>'],
   ['<p class="muted small">Open and convert Esri, KML and Shapefile data in your browser.</p>', '<p class="muted small">Buka dan konversi data Esri, KML, dan Shapefile di browser Anda.</p>'],
@@ -102,19 +103,20 @@ const ID_UI = [
   ['<a href="/licenses/">Open-source licenses</a>', '<a href="/licenses/" hreflang="en">Lisensi sumber terbuka (bahasa Inggris)</a>'],
   ['GeoUnpack is an independent tool, not affiliated with or endorsed by Esri. ArcGIS, ArcMap and ArcGIS Pro are trademarks of Esri. Keep a copy of your original file and check converted data before relying on it.', 'GeoUnpack dikembangkan secara independen, tanpa afiliasi atau dukungan dari Esri. ArcGIS, ArcMap, dan ArcGIS Pro adalah merek dagang Esri. Simpan salinan file asli Anda dan periksa data hasil konversi sebelum digunakan.'],
 ];
-const ID_NAV = '<a href="/id/">KML ke SHP</a><a href="/id/kmz-ke-shp/">KMZ ke SHP</a><a href="/id/shp-ke-kml/">SHP ke KML</a><a href="/id/shp-polygon-oss/">SHP untuk OSS</a>';
+const ID_NAV = '<a href="/id/">KML ke SHP</a><a href="/id/kmz-ke-shp/">KMZ ke SHP</a><a href="/id/shp-ke-kml/">SHP ke KML</a><a href="/id/kml-ke-kmz/">KML ke KMZ</a><a href="/id/kml-ke-excel/">KML ke Excel</a><a href="/id/excel-ke-kml/">Excel ke KML</a><a href="/id/shp-polygon-oss/">SHP untuk OSS</a>';
 // English page -> its Indonesian version (from "alt" in pages.json)
 const ID_OF = Object.fromEntries(pages.filter((p) => p.lang === 'id' && p.alt).map((p) => [p.alt, p.slug]));
 const FROM_LABEL_ID = { KML: 'KML / KMZ', KMZ: 'KMZ', SHP: 'Shapefile' };
-const DROP_META_ID = { SHP: '.shp + .shx + .dbf + .prj, atau .zip berisi semuanya' };
+const DROP_META_ID = { XLSX: '.xlsx .csv (kolom bujur & lintang)', SHP: '.shp + .shx + .dbf + .prj, atau .zip berisi semuanya' };
 
 // "Other converters": every page, grouped by category (PLAYBOOK 5: list all entries by category)
 const CATEGORIES = [
   ['Esri layer and map packages (LPK, MPK)', (o) => /^(LPKX?|MPKX?)$/.test(o.from) || /^open-lpk/.test(o.slug)],
   ['File geodatabase (GDB)', (o) => o.from === 'GDB' && !/not-a-valid/.test(o.slug)],
-  ['KML and KMZ', (o) => o.from === 'KML' || o.from === 'KMZ'],
+  ['KML and KMZ', (o) => (o.from === 'KML' || o.from === 'KMZ') && !/excel/.test(o.slug)],
   ['Shapefile', (o) => o.from === 'SHP'],
   ['GPX', (o) => o.from === 'GPX'],
+  ['Excel and CSV', (o) => o.from === 'XLSX' || /excel/.test(o.slug)],
   ['Fix an error message', (o) => /error|not-a-valid|invalid/.test(o.slug)],
   ['More', () => true],
 ];

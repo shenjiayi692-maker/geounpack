@@ -50,7 +50,8 @@
           <option value="geojson">GeoJSON</option>
           <option value="kml">KML (Google Earth)</option>
           <option value="kmz">KMZ (Google Earth, compressed)</option>
-          <option value="csv">CSV (Excel)</option>
+          <option value="csv">CSV</option>
+          <option value="xlsx">Excel (XLSX)</option>
           <option value="gpx">GPX (GPS devices, Strava, Garmin)</option>
         </select>
       </div>
@@ -59,7 +60,7 @@
         <span class="btn-choose">Choose file</span>
         <span class="drop-hint">or drop it here</span>
         <span class="drop-meta">{{dropMeta}} · max 150 MB</span>
-        <input id="file" type="file" accept=".lpk,.lpkx,.mpk,.mpkx,.zip,.7z,.kml,.kmz,.gpx,.shp,.shx,.dbf,.prj,.cpg" multiple hidden>
+        <input id="file" type="file" accept=".lpk,.lpkx,.mpk,.mpkx,.zip,.7z,.kml,.kmz,.gpx,.csv,.xlsx,.xls,.shp,.shx,.dbf,.prj,.cpg" multiple hidden>
       </div>
 
       {{example}}
@@ -111,11 +112,12 @@
           <tr><td><code>.gdb</code> (zipped)</td><td>File geodatabase folder, compressed to .zip</td></tr>
           <tr><td><code>.kml</code> / <code>.kmz</code></td><td>Google Earth / Google My Maps file (KMZ is zipped KML)</td></tr>
           <tr><td><code>.gpx</code></td><td>GPS file: waypoints, tracks and routes</td></tr>
+          <tr><td><code>.xlsx</code> / <code>.csv</code></td><td>Table with longitude and latitude columns (or a WKT column)</td></tr>
           <tr><td><code>.shp</code> + <code>.shx</code> + <code>.dbf</code> (+ <code>.prj</code>)</td><td>Shapefile: select all its files together, or a .zip of them</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="muted">Output: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, GPX. Vector layers and tables only; raster and tile packages, KML ground overlays and styles are not converted.</p>
+    <p class="muted">Output: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, Excel, GPX. Vector layers and tables only; raster and tile packages, KML ground overlays and styles are not converted.</p>
   </section>
 
   <section>
