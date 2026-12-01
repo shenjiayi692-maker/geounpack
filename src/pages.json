@@ -1540,32 +1540,32 @@
     "updated": "2026-12-01",
     "description": "Ubah file KML atau KMZ dari Google Earth dan Google My Maps ke Shapefile (SHP) langsung di browser. Nama, deskripsi, dan atribut tetap ada. Gratis, file tidak diunggah.",
     "subtitle": "Ubah KML dari Google Earth atau Google My Maps menjadi shapefile untuk ArcGIS atau QGIS. File Anda tidak pernah keluar dari komputer.",
-    "lead": "Pilih atau seret file .kml (atau .kmz) ke kotak di atas. GeoUnpack membaca setiap folder dan placemark, menampilkannya di peta, lalu membuat Shapefile (.shp, .shx, .dbf, .prj) yang bisa dibuka di ArcGIS, QGIS, atau aplikasi GIS lainnya.",
+    "lead": "Pilih file .kml atau .kmz, atau seret file tersebut ke kotak di atas. GeoUnpack membaca folder dan placemark, menampilkan objeknya di peta, lalu membuat shapefile (.shp, .shx, .dbf, .prj) yang bisa Anda buka di ArcGIS, QGIS, atau aplikasi GIS lainnya.",
     "steps": [
-      "Pilih atau seret file .kml ke kotak (file .kmz juga bisa).",
-      "Periksa daftar layer: satu layer per folder KML, dipisah menjadi titik, garis, dan poligon jika satu folder berisi campuran.",
-      "Centang layer yang Anda perlukan, biarkan SHP terpilih, lalu klik Konversi & unduh. Anda mendapat file .zip berisi semua bagian shapefile."
+      "Pilih file .kml atau .kmz, atau seret file tersebut ke kotak di atas.",
+      "Periksa daftar layer. Setiap folder KML menjadi satu layer. Jika satu folder berisi beberapa jenis geometri, titik, garis, dan poligon dipisahkan ke layer masing-masing.",
+      "Centang layer yang Anda perlukan. Pastikan formatnya SHP, lalu klik Konversi & unduh. File .zip hasil unduhan berisi semua komponen shapefile."
     ],
     "faq": [
       [
         "Kenapa satu KML menjadi beberapa shapefile?",
-        "Satu shapefile hanya bisa berisi satu jenis geometri, sedangkan satu folder KML bisa berisi titik, garis, dan poligon sekaligus. GeoUnpack membuat satu layer per folder dan per jenis, misalnya “Batas lahan (poligon)” dan “Batas lahan (titik)”."
+        "Satu shapefile hanya bisa berisi satu jenis geometri, sedangkan satu folder KML bisa berisi titik, garis, dan poligon sekaligus. Untuk setiap folder, GeoUnpack membuat layer terpisah bagi tiap jenis geometri, misalnya “Batas lahan (poligon)” dan “Batas lahan (titik)”."
       ],
       [
         "Apakah atribut KML tetap ada?",
-        "Ya. Nama placemark, deskripsi, dan semua field ExtendedData menjadi kolom di file .dbf. Nama kolom shapefile dibatasi 10 karakter dan teks 254 karakter, jadi deskripsi HTML yang panjang akan terpotong; pilih GeoPackage jika Anda membutuhkannya utuh."
+        "Ya. Nama placemark, deskripsi, dan semua field ExtendedData disimpan sebagai kolom dalam file .dbf. Panjang nama kolom dibatasi 10 karakter, sedangkan nilai teks dibatasi 254 karakter. Deskripsi HTML yang melebihi batas itu akan terpotong. Pilih GeoPackage jika Anda ingin menyimpan deskripsi lengkapnya."
       ],
       [
-        "Sistem koordinat apa yang dipakai shapefile hasilnya?",
-        "KML selalu memakai bujur/lintang WGS84, jadi shapefile hasilnya disertai file .prj WGS84 (EPSG:4326). Jika proyek Anda memakai sistem lain, misalnya UTM, lakukan reproyeksi di ArcGIS atau QGIS."
+        "Apa sistem koordinat shapefile hasil konversi?",
+        "KML selalu menggunakan koordinat bujur dan lintang dalam WGS84. Shapefile hasil konversi dilengkapi file .prj yang mencantumkan WGS84 (EPSG:4326). Jika proyek Anda menggunakan sistem koordinat lain, misalnya UTM, lakukan reproyeksi di ArcGIS atau QGIS."
       ]
     ],
     "body": [
       {
         "h2": "Apa yang dikonversi",
         "p": [
-          "Placemark berupa titik, garis (termasuk jalur GPS), dan poligon, beserta folder, nama, deskripsi, dan nilai ExtendedData-nya. Ketinggian (altitude) tidak disertakan karena kebanyakan aplikasi memakai shapefile 2D.",
-          "Yang tidak dikonversi: style (warna, ikon, ketebalan garis), label, ground overlay dan gambar lain, model 3D, serta network link. Shapefile hanya menyimpan geometri dan atribut; simbologi diatur ulang di aplikasi GIS Anda."
+          "GeoUnpack mengonversi placemark berupa titik, garis (termasuk jalur GPS), dan poligon, beserta folder, nama, deskripsi, dan nilai ExtendedData-nya. Nilai ketinggian (altitude) tidak disertakan karena sebagian besar aplikasi menggunakan shapefile 2D.",
+          "GeoUnpack tidak mengonversi style (warna, ikon, ketebalan garis), label, ground overlay dan gambar lainnya, model 3D, serta network link. Shapefile hanya menyimpan geometri dan atribut. Anda dapat mengatur kembali simbologinya di aplikasi GIS yang Anda gunakan."
         ]
       },
       {
@@ -1577,7 +1577,7 @@
       {
         "h2": "Cara lain mengonversi KML ke SHP",
         "p": [
-          "Di QGIS, seret file .kml ke peta, lalu klik kanan setiap layer dan pilih Export > Save Features As > ESRI Shapefile. Di ArcGIS Pro, gunakan tool KML To Layer lalu Feature Class To Shapefile. Halaman ini tidak perlu instalasi apa pun, jadi bisa dipakai di laptop kantor atau Chromebook."
+          "Di QGIS, seret file .kml ke peta, lalu klik kanan setiap layer dan pilih Export > Save Features As > ESRI Shapefile. Di ArcGIS Pro, jalankan tool KML To Layer, lalu Feature Class To Shapefile. Anda juga bisa menggunakan GeoUnpack di laptop kantor atau Chromebook tanpa menginstal aplikasi."
         ]
       }
     ]
@@ -1592,39 +1592,39 @@
     "defaultFormat": "shp",
     "updated": "2026-12-01",
     "description": "Ubah file KMZ dari Google Earth atau Google My Maps ke Shapefile (SHP) di browser. KMZ diekstrak otomatis, nama dan atribut tetap ada. Gratis, tanpa upload.",
-    "subtitle": "Ekstrak KMZ dari Google Earth dan simpan placemark-nya sebagai shapefile. Semua proses terjadi di browser Anda.",
-    "lead": "File .kmz adalah KML yang di-zip: berisi file doc.kml ditambah ikon atau gambar yang dipakainya. Seret file KMZ ke kotak di atas; GeoUnpack mengekstraknya, membaca KML di dalamnya, lalu mengubah setiap folder menjadi shapefile yang bisa dibuka di ArcGIS atau QGIS.",
+    "subtitle": "Ekstrak file KMZ dari Google Earth dan simpan placemark-nya sebagai shapefile. Seluruh proses berlangsung di browser Anda.",
+    "lead": "File .kmz adalah arsip ZIP yang berisi file KML, biasanya bernama doc.kml, beserta ikon atau gambar jika ada. Seret file KMZ ke kotak di atas. GeoUnpack mengekstraknya, membaca KML di dalamnya, lalu mengonversi data tiap folder menjadi satu atau beberapa shapefile yang bisa Anda buka di ArcGIS atau QGIS.",
     "steps": [
       "Pilih atau seret file .kmz ke kotak.",
-      "Lihat pratinjau layer di peta: satu layer per folder, dipisah menjadi titik, garis, dan poligon.",
-      "Centang layer yang Anda perlukan, biarkan SHP terpilih, lalu klik Konversi & unduh."
+      "Periksa pratinjau layer di peta. Jika satu folder berisi beberapa jenis geometri, titik, garis, dan poligonnya ditampilkan sebagai layer terpisah.",
+      "Centang layer yang Anda perlukan, pastikan formatnya SHP, lalu klik Konversi & unduh."
     ],
     "faq": [
       [
         "Apakah ArcGIS atau QGIS bisa membuka KMZ langsung?",
-        "QGIS bisa membuka kebanyakan file KMZ dengan cara diseret ke peta. ArcGIS Pro membacanya lewat tool KML To Layer, yang membuat file geodatabase; setelah itu Anda masih perlu mengekspornya ke shapefile. Halaman ini melakukan kedua langkah itu sekaligus, tanpa instalasi."
+        "Di QGIS, Anda bisa membuka sebagian besar file KMZ dengan menyeretnya ke peta. Di ArcGIS Pro, gunakan tool KML To Layer untuk menyimpan layer dalam file geodatabase, lalu ekspor layer yang Anda perlukan ke shapefile. Dengan GeoUnpack, Anda bisa langsung mengonversi KMZ ke shapefile tanpa menginstal aplikasi."
       ],
       [
         "Kenapa KMZ menjadi beberapa shapefile?",
-        "Setiap shapefile hanya bisa menyimpan titik saja, garis saja, atau poligon saja. Jika satu folder di KMZ berisi campuran, Anda mendapat satu shapefile per jenis, dengan nama sesuai folder."
+        "Satu shapefile hanya bisa menyimpan satu jenis geometri, misalnya titik, garis, atau poligon. Jika satu folder dalam KMZ berisi beberapa jenis geometri, GeoUnpack membuat satu shapefile untuk tiap jenis dan menamainya berdasarkan nama folder."
       ],
       [
         "Apakah ikon dan gambar di dalam KMZ ikut dikonversi?",
-        "Tidak. Itu adalah gambar untuk tampilan. Shapefile menyimpan geometri dan atribut (nama, deskripsi, ExtendedData); simbologi diatur ulang di aplikasi GIS Anda."
+        "Tidak. Ikon dan gambar hanya digunakan untuk tampilan. Shapefile menyimpan geometri dan atribut seperti nama, deskripsi, dan nilai ExtendedData. Anda dapat mengatur kembali simbologinya di aplikasi GIS yang Anda gunakan."
       ]
     ],
     "body": [
       {
         "h2": "Isi file KMZ",
         "p": [
-          "Ganti nama `.kmz` menjadi `.zip` dan Anda akan melihat file `doc.kml`, sering kali bersama folder `files` atau `images` untuk ikon dan foto. Semua data peta ada di KML tersebut. GeoUnpack membaca KML utama (yang ada di tingkat teratas, biasanya doc.kml) dan mengabaikan gambar."
+          "Untuk melihat isinya, ubah ekstensi file dari .kmz menjadi .zip, lalu buka arsipnya. Biasanya Anda akan menemukan file doc.kml, sering kali bersama folder files atau images yang berisi ikon dan foto. Data vektornya tersimpan dalam KML tersebut. GeoUnpack membaca file KML utama di tingkat teratas arsip dan mengabaikan gambar."
         ]
       },
       {
         "h2": "Batasan format Shapefile",
         "p": [
-          "Nama kolom maksimal 10 karakter, nilai teks maksimal 254 karakter, dan setiap file hanya berisi satu jenis geometri. Jika KMZ Anda punya deskripsi HTML atau nama kolom yang panjang, pilih GeoPackage: semua data tetap utuh dan bisa dibuka di ArcGIS maupun QGIS.",
-          "Hasilnya memakai bujur/lintang WGS84 (EPSG:4326), sistem koordinat semua file KML dan KMZ."
+          "Nama kolom maksimal 10 karakter dan nilai teks maksimal 254 karakter. Setiap shapefile hanya dapat berisi satu jenis geometri. Jika KMZ Anda berisi deskripsi HTML atau nama kolom yang panjang, pilih GeoPackage agar deskripsi dan nama kolom tetap utuh. Hasilnya bisa Anda buka di ArcGIS maupun QGIS.",
+          "Shapefile hasil konversi menggunakan koordinat bujur dan lintang dalam WGS84 (EPSG:4326), sesuai dengan sistem koordinat data KML di dalam file KML maupun KMZ."
         ]
       }
     ]
@@ -1639,38 +1639,38 @@
     "defaultFormat": "kml",
     "updated": "2026-12-01",
     "description": "Ubah shapefile (SHP) ke KML atau KMZ untuk Google Earth dan Google My Maps di browser. Proyeksi diubah ke WGS84 dari file .prj, atribut tetap ada. Gratis, tanpa upload.",
-    "subtitle": "Buka shapefile di Google Earth: pilih semua file shapefile (atau satu .zip berisi semuanya) dan unduh KML.",
-    "lead": "Shapefile terdiri dari beberapa file dengan nama yang sama. Pilih file .shp, .shx, dan .dbf sekaligus (ditambah .prj jika ada), atau seret satu .zip yang berisi semuanya. GeoUnpack mengubah koordinatnya ke bujur/lintang dan membuat KML yang bisa dibuka di Google Earth dan Google My Maps.",
+    "subtitle": "Untuk membuka shapefile di Google Earth, pilih semua file penyusunnya atau satu file .zip yang berisi semuanya, lalu unduh hasil konversinya dalam format KML.",
+    "lead": "Shapefile terdiri dari beberapa file dengan nama dasar yang sama dan ekstensi berbeda. Pilih file .shp, .shx, dan .dbf sekaligus. Sertakan file .prj jika ada. Anda juga bisa menyeret satu file .zip yang berisi semuanya. GeoUnpack mengubah koordinatnya menjadi bujur dan lintang, lalu membuat file KML yang bisa Anda buka di Google Earth dan Google My Maps.",
     "steps": [
-      "Pilih file .shp, .shx, .dbf, dan .prj sekaligus, atau seret satu .zip berisi semuanya.",
+      "Pilih file .shp, .shx, dan .dbf sekaligus. Sertakan .prj jika ada, atau seret satu file .zip yang berisi semua komponen shapefile.",
       "Lihat pratinjau layer di peta untuk memastikan posisinya benar.",
-      "Biarkan KML terpilih (atau pilih KMZ agar file lebih kecil), lalu klik Konversi & unduh."
+      "Gunakan format KML, atau pilih KMZ jika Anda ingin ukuran file yang lebih kecil. Lalu klik Konversi & unduh."
     ],
     "faq": [
       [
         "File apa saja yang dibutuhkan?",
-        "Minimal .shp (bentuk), .shx (indeks), dan .dbf (atribut). File .prj (sistem koordinat) dibutuhkan agar data berada di posisi yang benar; .cpg menunjukkan encoding teks. Pilih semuanya sekaligus, atau zip terlebih dahulu."
+        "Anda memerlukan setidaknya file .shp (geometri), .shx (indeks), dan .dbf (atribut). Sertakan .prj jika ada agar GeoUnpack bisa membaca sistem koordinatnya. File .cpg menunjukkan encoding teks. Pilih semua file sekaligus atau kemas dalam satu file .zip terlebih dahulu."
       ],
       [
-        "Shapefile saya tidak punya file .prj. Apakah tetap bisa?",
-        "Hanya jika koordinatnya sudah dalam bujur/lintang. GeoUnpack lalu memakai koordinat apa adanya dan memberi tahu Anda. Jika datanya dalam sistem terproyeksi (meter), misalnya UTM, minta file .prj dari pembuatnya, atau tetapkan sistem koordinatnya dulu di QGIS."
+        "Apakah shapefile tanpa file .prj tetap bisa dikonversi ke KML?",
+        "Bisa, jika koordinatnya sudah berupa bujur dan lintang dalam WGS84. GeoUnpack akan memberi tahu Anda bahwa koordinat digunakan apa adanya. Jika data menggunakan koordinat proyeksi, misalnya UTM dalam meter, mintalah file .prj dari pembuat data atau tetapkan sistem koordinat asal yang benar di QGIS terlebih dahulu."
       ],
       [
         "Apakah atribut tetap ada di KML?",
-        "Ya. Setiap kolom .dbf ditulis ke KML sebagai ExtendedData, yang ditampilkan Google Earth di balon placemark dan oleh My Maps sebagai kolom tabel."
+        "Ya. Setiap kolom dari file .dbf disimpan dalam KML sebagai ExtendedData. Google Earth menampilkan atributnya saat Anda mengeklik placemark. Di Google My Maps, atribut tersebut muncul sebagai kolom tabel."
       ]
     ],
     "body": [
       {
         "h2": "Sistem koordinat",
         "p": [
-          "KML selalu memakai bujur/lintang WGS84. Shapefile sering memakai sistem terproyeksi seperti UTM, yang dijelaskan di file .prj. GeoUnpack membaca .prj dan mengubah setiap koordinat dengan GDAL, sehingga KML berada di posisi yang tepat di Google Earth."
+          "KML selalu menggunakan koordinat bujur dan lintang dalam WGS84. Shapefile sering menggunakan sistem koordinat proyeksi seperti UTM. GeoUnpack membaca sistem koordinat asal dari file .prj, lalu menggunakan GDAL untuk mengubah koordinat ke WGS84 agar objek muncul di lokasi yang tepat di Google Earth."
         ]
       },
       {
         "h2": "Cara lain",
         "p": [
-          "Google Earth Pro bisa mengimpor shapefile langsung (File > Import) lalu menyimpannya sebagai KML. Di QGIS, klik kanan layer, Export > Save Features As > Keyhole Markup Language. Halaman ini tidak perlu instalasi dan berjalan di laptop kantor atau Chromebook."
+          "Di Google Earth Pro, Anda bisa mengimpor shapefile melalui File > Import, lalu menyimpannya sebagai KML. Di QGIS, klik kanan layer, lalu pilih Export > Save Features As > Keyhole Markup Language. Anda juga bisa menggunakan GeoUnpack di laptop kantor atau Chromebook tanpa menginstal aplikasi."
         ]
       }
     ]

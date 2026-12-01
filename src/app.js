@@ -112,8 +112,8 @@
   // ---- Indonesian pages (/id/): translate the status messages. Unknown messages stay in English. ----
   const ID_TEXT = [
     // first, so the error patterns below (which end in .*) don't swallow it
-    [/ If you can share this file, we will look into why it does not open:/, ' Jika Anda bisa membagikan file ini, kami akan memeriksa mengapa file tidak bisa dibuka:'],
-    [/^Loading the conversion engine \(about 11 MB, cached after the first time\)…/, 'Memuat mesin konversi (sekitar 11 MB, disimpan setelah pertama kali)…'],
+    [/ If you can share this file, we will look into why it does not open:/, ' Jika Anda dapat membagikan file ini, kami akan memeriksa penyebabnya.'],
+    [/^Loading the conversion engine \(about 11 MB, cached after the first time\)…/, 'Memuat mesin konversi (sekitar 11 MB, tersimpan di browser setelah unduhan pertama)…'],
     [/^Reading layers…/, 'Membaca layer…'],
     [/^Reading the files…/, 'Membaca file…'],
     [/^Opening (.+)…/, 'Membuka $1…'],
@@ -121,31 +121,31 @@
     [/^Unpacking (.+)…/, 'Mengekstrak $1…'],
     [/^Converting (.+) to (\w+)…/, 'Mengonversi $1 ke $2…'],
     [/^Loading preview of (.+)…/, 'Memuat pratinjau $1…'],
-    [/^(.+): (\d+) layers? found \((\d+) with geometry\)\. Tick the ones you need, then convert\./, '$1: $2 layer ditemukan ($3 dengan geometri). Centang yang Anda perlukan, lalu klik konversi.'],
-    [/ No coordinate system was found \(missing \.prj file\): KML, KMZ and GeoJSON output will assume the coordinates are already longitude\/latitude\./, ' Sistem koordinat tidak ditemukan (file .prj tidak ada): hasil KML, KMZ, dan GeoJSON menganggap koordinat sudah dalam bujur/lintang.'],
+    [/^(.+): (\d+) layers? found \((\d+) with geometry\)\. Tick the ones you need, then convert\./, '$1: ditemukan $2 layer. Sebanyak $3 layer memiliki geometri. Centang layer yang Anda perlukan, lalu klik Konversi & unduh.'],
+    [/ No coordinate system was found \(missing \.prj file\): KML, KMZ and GeoJSON output will assume the coordinates are already longitude\/latitude\./, ' File .prj tidak ditemukan. Untuk ekspor ke KML, KMZ, dan GeoJSON, GeoUnpack menganggap koordinat sumber sudah berupa bujur dan lintang dalam WGS84.'],
     [/^Showing (.+) on the map \(first 2,000 features shown\)\. Click a feature to see its attributes\./, 'Menampilkan $1 di peta (hanya 2.000 objek pertama). Klik objek untuk melihat atributnya.'],
     [/^Showing (.+) on the map\. Click a feature to see its attributes\./, 'Menampilkan $1 di peta. Klik objek untuk melihat atributnya.'],
     [/^This file is (\d+) MB\. The current limit is (\d+) MB so your browser does not run out of memory\./, 'Ukuran file ini $1 MB. Batasnya saat ini $2 MB agar memori browser Anda tidak habis.'],
-    [/ This is a large file \((\d+) MB\): opening and converting can take 1–2 minutes\. Keep this tab open; it is still working\./, ' File ini besar ($1 MB): membuka dan mengonversi bisa memakan 1–2 menit. Biarkan tab ini terbuka; prosesnya masih berjalan.'],
+    [/ This is a large file \((\d+) MB\): opening and converting can take 1–2 minutes\. Keep this tab open; it is still working\./, ' Ukuran file ini cukup besar ($1 MB). Proses membuka dan mengonversi file bisa memerlukan waktu 1–2 menit. Biarkan tab ini tetap terbuka selama proses berlangsung.'],
     [/^Select at least one layer to export\./, 'Pilih setidaknya satu layer untuk diekspor.'],
-    [/^Done\. Check your downloads folder\./, 'Selesai. Cek folder unduhan Anda.'],
-    [/ This data had no coordinate system \(\.prj\), so the coordinates were kept as they are; if it lands in the wrong place, the original was not in longitude\/latitude\./, ' Data ini tidak punya sistem koordinat (.prj), jadi koordinat dipakai apa adanya; jika posisinya salah, data aslinya bukan dalam bujur/lintang.'],
-    [/ Points become waypoints and lines become tracks; other attributes are stored as GPX extensions\. Polygons cannot be saved as GPX\./, ' Titik menjadi waypoint dan garis menjadi track; atribut lain disimpan sebagai ekstensi GPX. Poligon tidak bisa disimpan sebagai GPX.'],
-    [/ Point layers from KML or GPX get X \(longitude\) and Y \(latitude\) columns\./, ' Layer titik dari KML atau GPX mendapat kolom X (bujur) dan Y (lintang).'],
+    [/^Done\. Check your downloads folder\./, 'Selesai. Periksa folder unduhan Anda.'],
+    [/ This data had no coordinate system \(\.prj\), so the coordinates were kept as they are; if it lands in the wrong place, the original was not in longitude\/latitude\./, ' File .prj tidak tersedia, jadi GeoUnpack menggunakan koordinat sumber apa adanya. Jika objek muncul di lokasi yang salah, periksa apakah data asal menggunakan koordinat bujur dan lintang dalam WGS84.'],
+    [/ Points become waypoints and lines become tracks; other attributes are stored as GPX extensions\. Polygons cannot be saved as GPX\./, ' Titik dikonversi menjadi waypoint dan garis menjadi track. Atribut lainnya disimpan sebagai ekstensi GPX. Format GPX tidak mendukung poligon.'],
+    [/ Point layers from KML or GPX get X \(longitude\) and Y \(latitude\) columns\./, ' GeoUnpack menambahkan kolom X (bujur) dan Y (lintang) pada layer titik dari KML atau GPX.'],
     [/ Open the \.kmz in Google Earth, or import it into Google My Maps \(My Maps accepts up to about 2,000 features per layer\)\./, ' Buka file .kmz di Google Earth, atau impor ke Google My Maps (My Maps menerima sekitar 2.000 objek per layer).'],
-    [/ Note: Shapefile field names are limited to 10 characters and very large numbers can be truncated; use GeoPackage or GeoJSON if exact values matter\./, ' Catatan: nama kolom Shapefile maksimal 10 karakter dan angka yang sangat besar bisa terpotong; gunakan GeoPackage atau GeoJSON jika nilainya harus persis.'],
-    [/(.+)\.shp needs its companion files\.[\s\S]*?(?= Jika Anda|$)/, '$1.shp memerlukan file pendampingnya. Pilih file .shp bersama file .shx dan .dbf (serta .prj) yang namanya sama, atau masukkan semuanya ke dalam satu file .zip.'],
-    [/^No \.shp file was selected\.[\s\S]*?(?= Jika Anda|$)/, 'Tidak ada file .shp yang dipilih. Pilih file .shp bersama file .shx, .dbf, dan .prj-nya, atau satu file .zip yang berisi semuanya.'],
-    [/^This doesn't look like a valid KML file\.[\s\S]*?(?= Jika Anda|$)/, 'File ini sepertinya bukan file KML yang valid. Mungkin rusak, atau formatnya lain tetapi bernama .kml.'],
+    [/ Note: Shapefile field names are limited to 10 characters and very large numbers can be truncated; use GeoPackage or GeoJSON if exact values matter\./, ' Nama kolom shapefile dibatasi 10 karakter. Nilai angka yang sangat besar bisa terpotong. Gunakan GeoPackage atau GeoJSON jika Anda perlu mempertahankan presisi angka.'],
+    [/(.+)\.shp needs its companion files\.[\s\S]*?(?= Jika Anda|$)/, '$1.shp memerlukan file pendamping. Pilih file .shp, .shx, dan .dbf dengan nama dasar yang sama. Sertakan .prj jika ada. Anda juga bisa mengemas semuanya dalam satu file .zip.'],
+    [/^No \.shp file was selected\.[\s\S]*?(?= Jika Anda|$)/, 'Anda belum memilih file .shp. Pilih file .shp beserta .shx dan .dbf dengan nama dasar yang sama. Sertakan .prj jika ada, atau pilih satu file .zip yang berisi semua komponen tersebut.'],
+    [/^This doesn't look like a valid KML file\.[\s\S]*?(?= Jika Anda|$)/, 'File ini tampaknya bukan KML yang valid. File mungkin rusak atau menggunakan ekstensi .kml meskipun formatnya berbeda.'],
     [/^No points, lines or polygons were found in this KML\.[\s\S]*?(?= Jika Anda|$)/, 'Tidak ada titik, garis, atau poligon di KML ini. Mungkin isinya hanya gambar (ground overlay), network link, atau style.'],
     [/^This KMZ couldn't be unpacked\.[\s\S]*?(?= Jika Anda|$)/, 'KMZ ini tidak bisa diekstrak. Mungkin rusak atau tidak lengkap. Coba unduh lagi.'],
     [/^No KML file was found inside this KMZ\./, 'Tidak ada file KML di dalam KMZ ini.'],
     [/^(.+) could not be read\. It may be damaged or incomplete\./, '$1 tidak bisa dibaca. Mungkin rusak atau tidak lengkap.'],
-    [/^The converter stopped unexpectedly[\s\S]*?(?= Jika Anda|$)/, 'Konverter berhenti mendadak, kemungkinan besar karena memori browser habis. Buka file lagi dan ekspor satu layer setiap kali.'],
-    [/^The conversion engine could not be downloaded[\s\S]*?(?= Jika Anda|$)/, 'Mesin konversi tidak bisa diunduh. Periksa koneksi Anda (atau filter jaringan yang memblokir cdn.geounpack.com), lalu coba lagi.'],
+    [/^The converter stopped unexpectedly[\s\S]*?(?= Jika Anda|$)/, 'Konverter berhenti mendadak, kemungkinan besar karena memori browser habis. Buka kembali file Anda, lalu ekspor layer satu per satu.'],
+    [/^The conversion engine could not be downloaded[\s\S]*?(?= Jika Anda|$)/, 'Mesin konversi tidak bisa diunduh. Periksa koneksi internet Anda dan pastikan filter jaringan tidak memblokir cdn.geounpack.com, lalu coba lagi.'],
   ];
   const ID_WORDS = { Points: 'Titik', Lines: 'Garis', Polygons: 'Poligon', Table: 'Tabel', Preview: 'Pratinjau', 'Email us the file': 'Kirim file lewat email',
-    'Download the original KML inside this KMZ': 'Unduh KML asli di dalam KMZ ini', ' (unchanged, keeps its styles and folders).': ' (tanpa perubahan, style dan folder tetap).' };
+    'Download the original KML inside this KMZ': 'Unduh KML asli dari KMZ ini', ' (unchanged, keeps its styles and folders).': ' (termasuk style dan folder aslinya).' };
   const isId = CFG.lang === 'id';
   function tr(msg) {
     if (!isId || !msg) return msg;
