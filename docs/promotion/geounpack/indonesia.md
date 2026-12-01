@@ -14,7 +14,13 @@
 - 12-01 已改代码配合这个用法：只导出一个图层时，zip 里直接是 .shp/.shx/.dbf/.prj（不再套文件夹），文件名不带空格和括号。
 - **已做（12-01，Jiayi 决定先上线）**：/id/shp-polygon-oss/，即 “Buat file SHP polygon untuk OSS / KKPR dari Google Earth”（从 Google Earth 的 KML 做 OSS 用的 SHP），写清楚 OSS 的要求、检查清单（多边形、WGS84、四个文件、zip 名无空格），并注明以 OSS 官方要求为准、我们不是官方。注意不能写成“OSS 官方工具”（PLAYBOOK 红线 1）。
 
-## 2. 可以联系的印尼语教程作者（请求提及，像图书馆外联那样）
+## 2. 外联对象（12-01 复核后）
+
+- **rambay.id：不联系。** 复核发现它是综合资讯站（同站还写贷款、信用卡、机场贵宾室），不是 GIS 站，链接价值低；网站当天也打不开。
+- **pixelcooker.blogspot.com：不联系。** 2017 年的老博客，没有联系方式，评论区无人。
+- **改为联系：美国佐治亚州自然资源部（Georgia DNR）野生动物资源处。** 它给环境审查申请人的《Shapefile Creation Instructions》教人用 Google Earth 画多边形，再用 mygeodata 在线转成 zip 的 shapefile。GeoUnpack 不上传文件、单图层输出根目录四件套，正好合适。收件邮箱 Nongame.Review@dnr.ga.gov（他们网站上公开的环境审查共享邮箱）。英文邮件 12-01 给了 Jiayi 一键发送的链接。状态：待 Jiayi 发。
+
+### 原先列的两家（留作记录）
 
 | 网站 | 内容 | 为什么合适 | 状态 |
 |---|---|---|---|
