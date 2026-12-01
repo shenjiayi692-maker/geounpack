@@ -45,11 +45,17 @@
 ### 7. 相邻格式页面：下一批（等这 10 页收录、有点击后再做）
 - 背景：按选词线《页面路线图-geounpack-2026-11-28》，11-28/11-29 上线了 10 页，正好是 PLAYBOOK 第 5 节“新站先放 10 页”的一批：kml-to-shapefile、kmz-to-shapefile、kmz-to-kml、shapefile-to-kml、shapefile-to-kmz、kml-to-gpx、gpx-to-kml、kml-to-csv、open-kml-file、shapefile-viewer。这些词 CPC 多为 0，价值在于把站做成 GIS 文件一站式入口、带动已有页面。
 - 下一批候选：csv-to-shapefile（170/10，需要读带坐标列的 CSV）、geojson 相关互转、gpx-to-shapefile 等（到时再按 Search Console 出词和选词线数据定）。“mpg to kml”是行车记录仪轨迹，不做。
-- 待补（11-29）：第二组 5 页的线上实测和 IndexNow 推送——部署成功（Cloudflare Pages 通过），但当时 Jiayi 的电脑断开，没能用浏览器实测和推送；下次连上电脑时补做（12-2 周检时顺手做）。
 - 下一步：12-19 对比时看这 10 页的收录、展示、点击（Search Console 网页表 + site:geounpack.com）。按手册：10 页都收录且有点击再放 20 页；收录差就停下来查。
 - 日期：2026-11-29 更新
 
+### 8. 印尼语版 /id/：校对和观察
+- 背景：12-01 上线 /id/、/id/kmz-ke-shp/、/id/shp-ke-kml/（见 DEV_NOTES 12-01）。印尼是 GeoUnpack 最大的潜在市场（kml to shp 词组 49,100/月，大多用英文搜；印尼语 kml ke shp 词组 3,570）。印尼广告单价低于美国。
+- 待办：① 找印尼语母语者校对三页和界面文字（PLAYBOOK 第 5 节要求；可在 Fiverr 找，约 1 小时工作量）——Jiayi 决定找谁；② 12-19 对比时在 Search Console 按国家筛“印度尼西亚”，看 /id/ 和 /kml-to-shapefile/ 的展示、排名；③ 收录正常、有展示后，再考虑印尼语第二批（kmz ke kml、gpx 等）。
+- 注意：印尼用户多数直接用英文词搜（kml to shp），英文页 /kml-to-shapefile/ 也在竞争这些词；标题里已有“KML to SHP”。
+- 日期：2026-12-01 记录
+
 ## 最近完成
+- 2026-12-01 印尼语版 3 页上线（第 8 项）。11-29 那 5 页的线上实测（GPX 打开和导出）和 IndexNow 已补做。
 - 2026-11-29 GPX 输入/输出、KML 点转 CSV 的经纬度列，新增 5 页（kml-to-gpx、gpx-to-kml、kml-to-csv、open-kml-file、shapefile-viewer），见 DEV_NOTES 11-29。
 - 2026-11-28 IndexNow 推送了 5 个新页面和改过的 about、licenses、lpk-to-shapefile、lpkx-to-shapefile（浏览器 GET）。上线时发现浏览器缓存会让新页面配旧 app.js/worker，已改成所有脚本和样式带内容哈希，线上用 KMZ 实测打开正常（拦截了统计，没写入假数据）。
 - 2026-11-28 KML / KMZ / Shapefile 输入上线，新增 5 个页面（见第 7 项和 DEV_NOTES 11-28）。

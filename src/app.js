@@ -49,7 +49,7 @@
     const a = document.createElement('a');
     const body = `Hi,\n\nThis ${what} did not work in GeoUnpack (${location.pathname}).\nWhat it said: ${detail}\n\nI have attached the file (or: I can't share it, but here is what is in it):\n\n`;
     a.href = `mailto:hello@geounpack.com?subject=${encodeURIComponent(`[GeoUnpack feedback] ${what === 'file' ? 'File that does not open' : 'Layer that does not convert'}`)}&body=${encodeURIComponent(body)}`;
-    a.textContent = 'Email us the file';
+    a.textContent = w('Email us the file');
     status.append(' ', a, '.');
   }
   const $ = (sel) => document.querySelector(sel);
@@ -109,6 +109,52 @@
     });
   }
 
+  // ---- Indonesian pages (/id/): translate the status messages. Unknown messages stay in English. ----
+  const ID_TEXT = [
+    // first, so the error patterns below (which end in .*) don't swallow it
+    [/ If you can share this file, we will look into why it does not open:/, ' Jika Anda bisa membagikan file ini, kami akan memeriksa mengapa file tidak bisa dibuka:'],
+    [/^Loading the conversion engine \(about 11 MB, cached after the first time\)…/, 'Memuat mesin konversi (sekitar 11 MB, disimpan setelah pertama kali)…'],
+    [/^Reading layers…/, 'Membaca layer…'],
+    [/^Reading the files…/, 'Membaca file…'],
+    [/^Opening (.+)…/, 'Membuka $1…'],
+    [/^Reading (.+)…/, 'Membaca $1…'],
+    [/^Unpacking (.+)…/, 'Mengekstrak $1…'],
+    [/^Converting (.+) to (\w+)…/, 'Mengonversi $1 ke $2…'],
+    [/^Loading preview of (.+)…/, 'Memuat pratinjau $1…'],
+    [/^(.+): (\d+) layers? found \((\d+) with geometry\)\. Tick the ones you need, then convert\./, '$1: $2 layer ditemukan ($3 dengan geometri). Centang yang Anda perlukan, lalu klik konversi.'],
+    [/ No coordinate system was found \(missing \.prj file\): KML, KMZ and GeoJSON output will assume the coordinates are already longitude\/latitude\./, ' Sistem koordinat tidak ditemukan (file .prj tidak ada): hasil KML, KMZ, dan GeoJSON menganggap koordinat sudah dalam bujur/lintang.'],
+    [/^Showing (.+) on the map \(first 2,000 features shown\)\. Click a feature to see its attributes\./, 'Menampilkan $1 di peta (hanya 2.000 objek pertama). Klik objek untuk melihat atributnya.'],
+    [/^Showing (.+) on the map\. Click a feature to see its attributes\./, 'Menampilkan $1 di peta. Klik objek untuk melihat atributnya.'],
+    [/^This file is (\d+) MB\. The current limit is (\d+) MB so your browser does not run out of memory\./, 'Ukuran file ini $1 MB. Batasnya saat ini $2 MB agar memori browser Anda tidak habis.'],
+    [/ This is a large file \((\d+) MB\): opening and converting can take 1–2 minutes\. Keep this tab open; it is still working\./, ' File ini besar ($1 MB): membuka dan mengonversi bisa memakan 1–2 menit. Biarkan tab ini terbuka; prosesnya masih berjalan.'],
+    [/^Select at least one layer to export\./, 'Pilih setidaknya satu layer untuk diekspor.'],
+    [/^Done\. Check your downloads folder\./, 'Selesai. Cek folder unduhan Anda.'],
+    [/ This data had no coordinate system \(\.prj\), so the coordinates were kept as they are; if it lands in the wrong place, the original was not in longitude\/latitude\./, ' Data ini tidak punya sistem koordinat (.prj), jadi koordinat dipakai apa adanya; jika posisinya salah, data aslinya bukan dalam bujur/lintang.'],
+    [/ Points become waypoints and lines become tracks; other attributes are stored as GPX extensions\. Polygons cannot be saved as GPX\./, ' Titik menjadi waypoint dan garis menjadi track; atribut lain disimpan sebagai ekstensi GPX. Poligon tidak bisa disimpan sebagai GPX.'],
+    [/ Point layers from KML or GPX get X \(longitude\) and Y \(latitude\) columns\./, ' Layer titik dari KML atau GPX mendapat kolom X (bujur) dan Y (lintang).'],
+    [/ Open the \.kmz in Google Earth, or import it into Google My Maps \(My Maps accepts up to about 2,000 features per layer\)\./, ' Buka file .kmz di Google Earth, atau impor ke Google My Maps (My Maps menerima sekitar 2.000 objek per layer).'],
+    [/ Note: Shapefile field names are limited to 10 characters and very large numbers can be truncated; use GeoPackage or GeoJSON if exact values matter\./, ' Catatan: nama kolom Shapefile maksimal 10 karakter dan angka yang sangat besar bisa terpotong; gunakan GeoPackage atau GeoJSON jika nilainya harus persis.'],
+    [/(.+)\.shp needs its companion files\.[\s\S]*?(?= Jika Anda|$)/, '$1.shp memerlukan file pendampingnya. Pilih file .shp bersama file .shx dan .dbf (serta .prj) yang namanya sama, atau masukkan semuanya ke dalam satu file .zip.'],
+    [/^No \.shp file was selected\.[\s\S]*?(?= Jika Anda|$)/, 'Tidak ada file .shp yang dipilih. Pilih file .shp bersama file .shx, .dbf, dan .prj-nya, atau satu file .zip yang berisi semuanya.'],
+    [/^This doesn't look like a valid KML file\.[\s\S]*?(?= Jika Anda|$)/, 'File ini sepertinya bukan file KML yang valid. Mungkin rusak, atau formatnya lain tetapi bernama .kml.'],
+    [/^No points, lines or polygons were found in this KML\.[\s\S]*?(?= Jika Anda|$)/, 'Tidak ada titik, garis, atau poligon di KML ini. Mungkin isinya hanya gambar (ground overlay), network link, atau style.'],
+    [/^This KMZ couldn't be unpacked\.[\s\S]*?(?= Jika Anda|$)/, 'KMZ ini tidak bisa diekstrak. Mungkin rusak atau tidak lengkap. Coba unduh lagi.'],
+    [/^No KML file was found inside this KMZ\./, 'Tidak ada file KML di dalam KMZ ini.'],
+    [/^(.+) could not be read\. It may be damaged or incomplete\./, '$1 tidak bisa dibaca. Mungkin rusak atau tidak lengkap.'],
+    [/^The converter stopped unexpectedly[\s\S]*?(?= Jika Anda|$)/, 'Konverter berhenti mendadak, kemungkinan besar karena memori browser habis. Buka file lagi dan ekspor satu layer setiap kali.'],
+    [/^The conversion engine could not be downloaded[\s\S]*?(?= Jika Anda|$)/, 'Mesin konversi tidak bisa diunduh. Periksa koneksi Anda (atau filter jaringan yang memblokir cdn.geounpack.com), lalu coba lagi.'],
+  ];
+  const ID_WORDS = { Points: 'Titik', Lines: 'Garis', Polygons: 'Poligon', Table: 'Tabel', Preview: 'Pratinjau', 'Email us the file': 'Kirim file lewat email',
+    'Download the original KML inside this KMZ': 'Unduh KML asli di dalam KMZ ini', ' (unchanged, keeps its styles and folders).': ' (tanpa perubahan, style dan folder tetap).' };
+  const isId = CFG.lang === 'id';
+  function tr(msg) {
+    if (!isId || !msg) return msg;
+    let out = String(msg);
+    for (const [re, to] of ID_TEXT) out = out.replace(re, to);
+    return out;
+  }
+  const w = (s) => (isId && ID_WORDS[s]) || s;
+
   // Progress: while busy, show elapsed seconds, plus a heads-up when the current file is large.
   let busySince = 0;
   let busyMsg = '';
@@ -116,7 +162,7 @@
   let bigFileHint = '';
   function renderBusy() {
     const secs = Math.floor((Date.now() - busySince) / 1000);
-    status.textContent = busyMsg + (secs >= 2 ? ` (${secs} s)` : '') + bigFileHint;
+    status.textContent = tr(busyMsg + (secs >= 2 ? ` (${secs} s)` : '') + bigFileHint);
   }
   function setStatus(msg, kind) {
     status.className = 'status ' + (kind || '');
@@ -127,7 +173,7 @@
       return;
     }
     if (busyTimer) { clearInterval(busyTimer); busyTimer = null; }
-    status.textContent = msg;
+    status.textContent = tr(msg);
   }
 
   function unlocked() {
@@ -138,9 +184,9 @@
   function fmtCount(n) { return n == null ? '?' : n.toLocaleString('en-US'); }
 
   function geomLabel(t) {
-    if (!t) return 'Table';
+    if (!t) return w('Table');
     const g = t.replace(/^Multi/, '').replace(/ ?Z$| ?M$| ?ZM$/, '');
-    return { Point: 'Points', LineString: 'Lines', Polygon: 'Polygons' }[g] || t;
+    return w({ Point: 'Points', LineString: 'Lines', Polygon: 'Polygons' }[g] || t);
   }
 
   function renderLayers() {
@@ -156,7 +202,7 @@
         `<td>${geomLabel(l.geometryType)}</td>` +
         `<td class="num">${fmtCount(l.featureCount)}</td>` +
         `<td>${l.crs ? escapeHtml(l.crs) : '–'}</td>` +
-        `<td>${l.geometryType && l.featureCount ? `<button type="button" class="link" data-preview="${idx}">Preview</button>` : ''}</td>`;
+        `<td>${l.geometryType && l.featureCount ? `<button type="button" class="link" data-preview="${idx}">${w('Preview')}</button>` : ''}</td>`;
       tr.querySelector('label').textContent = l.name + (multiSource() && l.sourceLabel !== l.name ? ` (${l.sourceLabel})` : '');
       layersEl.appendChild(tr);
     });
@@ -284,7 +330,7 @@
     for (const [group, kinds] of groups) {
       const ks = ['points', 'lines', 'polygons'].filter((k) => kinds[k]);
       for (const k of ks) {
-        const name = ks.length > 1 ? `${group} (${k})` : group;
+        const name = ks.length > 1 ? `${group} (${isId ? { points: 'titik', lines: 'garis', polygons: 'poligon' }[k] : k})` : group;
         // a layer mixing LineString and MultiLineString is typed "unknown" by GDAL: make them all multipart
         const feats = kinds[k];
         if (feats.some((f) => f.geometry.type.startsWith('Multi')) && feats.some((f) => !f.geometry.type.startsWith('Multi'))) {
@@ -388,10 +434,10 @@
         p.className = 'status extra';
         const a = document.createElement('button');
         a.type = 'button'; a.className = 'link';
-        a.textContent = 'Download the original KML inside this KMZ';
+        a.textContent = w('Download the original KML inside this KMZ');
         const kmlFile = originalKml;
         a.addEventListener('click', () => { download(kmlFile.name, kmlFile.bytes, 'application/vnd.google-earth.kml+xml'); track('export_ok', 'kml:original'); });
-        p.append(a, ' (unchanged, keeps its styles and folders).');
+        p.append(a, w(' (unchanged, keeps its styles and folders).'));
         status.after(p);
       }
       const first = layers[firstGeomIndex()];

@@ -62,10 +62,62 @@ const FROM_LABEL = { ANY: 'Esri file', LPK: 'LPK', LPKX: 'LPKX', MPK: 'MPK', MPK
 const DROP_META = { KML: '.kml .kmz', KMZ: '.kmz .kml', GPX: '.gpx', SHP: '.shp + .shx + .dbf + .prj, or a .zip of them' };
 const DROP_DEFAULT = '.lpk .lpkx .mpk .mpkx .gdb.zip';
 
+// ---- Indonesian pages (lang: "id"): template text in Indonesian. Page content comes from pages.json. ----
+const ID_UI = [
+  ['<html lang="en">', '<html lang="id">'],
+  ['aria-label="Converters"', 'aria-label="Konverter"'],
+  ['<label class="sr-only" for="format">Output format</label>', '<label class="sr-only" for="format">Format hasil</label>'],
+  ['>SHP (Shapefile)<', '>SHP (Shapefile)<'],
+  ['>KML (Google Earth)<', '>KML (Google Earth)<'],
+  ['>KMZ (Google Earth, compressed)<', '>KMZ (Google Earth, terkompresi)<'],
+  ['>GPX (GPS devices, Strava, Garmin)<', '>GPX (perangkat GPS, Strava, Garmin)<'],
+  ['aria-label="Choose a file"', 'aria-label="Pilih file"'],
+  ['<span class="btn-choose">Choose file</span>', '<span class="btn-choose">Pilih file</span>'],
+  ['<span class="drop-hint">or drop it here</span>', '<span class="drop-hint">atau seret ke sini</span>'],
+  [' · max 150 MB</span>', ' · maks. 150 MB</span>'],
+  ['<span class="sr-only">Export</span>', '<span class="sr-only">Ekspor</span>'],
+  ['<th>Layer</th><th>Type</th><th class="num">Features</th><th>CRS</th>', '<th>Layer</th><th>Jenis</th><th class="num">Objek</th><th>CRS</th>'],
+  ['>Convert &amp; download</button>', '>Konversi &amp; unduh</button>'],
+  ['<span class="actions-note">Selected layers are converted on this device.</span>', '<span class="actions-note">Layer yang dipilih dikonversi di perangkat ini.</span>'],
+  ["A file that won't open? <a href=\"mailto:hello@geounpack.com?subject=%5BGeoUnpack%20feedback%5D%20File%20that%20does%20not%20open\">Tell us</a> and we'll look into it.", 'File tidak bisa dibuka? <a href="mailto:hello@geounpack.com?subject=%5BGeoUnpack%20feedback%5D%20File%20that%20does%20not%20open">Beri tahu kami</a> dan kami akan memeriksanya.'],
+  ['<li>Files stay on your device</li>', '<li>File tetap di perangkat Anda</li>'],
+  ['<li>No sign-up</li>', '<li>Tanpa daftar</li>'],
+  ['<li>Free</li>', '<li>Gratis</li>'],
+  ['<h2>How to use it</h2>', '<h2>Cara menggunakan</h2>'],
+  ['<h2>Supported formats</h2>', '<h2>Format yang didukung</h2>'],
+  ['<th>Input</th><th>What it is</th>', '<th>Input</th><th>Keterangan</th>'],
+  ['<td>ArcGIS layer package (ArcMap / ArcGIS Pro)</td>', '<td>Paket layer ArcGIS (ArcMap / ArcGIS Pro)</td>'],
+  ['<td>ArcGIS map package (ArcMap / ArcGIS Pro)</td>', '<td>Paket peta ArcGIS (ArcMap / ArcGIS Pro)</td>'],
+  ['<td>File geodatabase folder, compressed to .zip</td>', '<td>Folder file geodatabase, dikompres menjadi .zip</td>'],
+  ['<td>Google Earth / Google My Maps file (KMZ is zipped KML)</td>', '<td>File Google Earth / Google My Maps (KMZ adalah KML yang di-zip)</td>'],
+  ['<td>GPS file: waypoints, tracks and routes</td>', '<td>File GPS: waypoint, track, dan rute</td>'],
+  ['<td>Shapefile: select all its files together, or a .zip of them</td>', '<td>Shapefile: pilih semua filenya sekaligus, atau satu .zip berisi semuanya</td>'],
+  ['Output: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, GPX. Vector layers and tables only; raster and tile packages, KML ground overlays and styles are not converted.', 'Hasil: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, GPX. Hanya layer vektor dan tabel; paket raster dan tile, ground overlay KML, serta style tidak dikonversi.'],
+  ['<h2>FAQ</h2>', '<h2>Pertanyaan umum</h2>'],
+  ['<h2>Other converters</h2>', '<h2>Konverter lain</h2>'],
+  ['<p class="muted small">Open and convert Esri, KML and Shapefile data in your browser.</p>', '<p class="muted small">Buka dan konversi data Esri, KML, dan Shapefile di browser Anda.</p>'],
+  ['<a href="/about/">About</a>', '<a href="/about/" hreflang="en">Tentang (English)</a>'],
+  ['<a href="/privacy/">Privacy</a>', '<a href="/privacy/" hreflang="en">Privasi (English)</a>'],
+  ['<a href="/licenses/">Open-source licenses</a>', '<a href="/licenses/" hreflang="en">Lisensi open-source (English)</a>'],
+  ['GeoUnpack is an independent tool, not affiliated with or endorsed by Esri. ArcGIS, ArcMap and ArcGIS Pro are trademarks of Esri. Keep a copy of your original file and check converted data before relying on it.', 'GeoUnpack adalah alat independen, tidak berafiliasi dengan atau didukung oleh Esri. ArcGIS, ArcMap, dan ArcGIS Pro adalah merek dagang Esri. Simpan salinan file asli Anda dan periksa data hasil konversi sebelum digunakan.'],
+];
+const ID_NAV = '<a href="/id/">KML ke SHP</a><a href="/id/kmz-ke-shp/">KMZ ke SHP</a><a href="/id/shp-ke-kml/">SHP ke KML</a>';
+// English page -> its Indonesian version (from "alt" in pages.json)
+const ID_OF = Object.fromEntries(pages.filter((p) => p.lang === 'id' && p.alt).map((p) => [p.alt, p.slug]));
+const FROM_LABEL_ID = { KML: 'KML / KMZ', KMZ: 'KMZ', SHP: 'Shapefile' };
+const DROP_META_ID = { SHP: '.shp + .shx + .dbf + .prj, atau .zip berisi semuanya' };
+
 for (const p of pages) {
+  const isId = p.lang === 'id';
   const faqHtml = p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n');
   const steps = p.steps.map((s) => `<li>${esc(s)}</li>`).join('');
-  const related = pages.filter((o) => o.slug !== p.slug && o.slug).map((o) => `<a href="/${o.slug}/">${esc(o.h1.replace(/ Converter$/, ''))}</a>`).join('');
+  const related = isId
+    ? pages.filter((o) => o.lang === 'id' && o.slug !== p.slug).map((o) => `<a href="/${o.slug}/">${esc(o.h1)}</a>`).join('') + '<a href="/" hreflang="en">GeoUnpack (English): LPK, MPK, GDB, KML, GPX</a>'
+    : pages.filter((o) => o.slug !== p.slug && o.slug && o.lang !== 'id').map((o) => `<a href="/${o.slug}/">${esc(o.h1.replace(/ Converter$/, ''))}</a>`).join('');
+  // hreflang pairs (English page <-> Indonesian page)
+  const enSlug = isId ? p.alt : p.slug;
+  const idSlug = isId ? p.slug : ID_OF[p.slug];
+  const hreflang = enSlug != null && idSlug ? `<link rel="alternate" hreflang="en" href="${url(enSlug)}"><link rel="alternate" hreflang="id" href="${url(idSlug)}"><link rel="alternate" hreflang="x-default" href="${url(enSlug)}">` : '';
   let compare = '';
   if (p.compare) {
     const [head, ...rows] = p.compare;
@@ -93,7 +145,7 @@ for (const p of pages) {
       step: p.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })),
     },
   ]).replace(/</g, '\\u003c');
-  const html = tpl
+  let html = tpl
     .replaceAll('{{title}}', esc(fitTitle(p.title)))
     .replace('{{ogimage}}', OG_IMAGE)
     .replace('{{example}}', p.slug === 'lpk-to-shapefile'
@@ -105,15 +157,27 @@ for (const p of pages) {
     .replace('{{jsonld}}', jsonld)
         .replace('{{h1}}', esc(p.h1))
     .replace('{{subtitle}}', esc(p.subtitle || ''))
-    .replace('{{dropMeta}}', esc(DROP_META[p.from] || DROP_DEFAULT))
-    .replace('{{fromLabel}}', esc(FROM_LABEL[p.from] || 'LPK / MPK / GDB'))
+    .replace('{{dropMeta}}', esc((isId && DROP_META_ID[p.from]) || DROP_META[p.from] || DROP_DEFAULT))
+    .replace('{{fromLabel}}', esc((isId && FROM_LABEL_ID[p.from]) || FROM_LABEL[p.from] || 'LPK / MPK / GDB'))
     .replace('{{lead}}', esc(p.lead))
     .replace('{{steps}}', steps)
     .replace('{{compare}}', compare)
     .replace('{{faq}}', faqHtml)
     .replace('{{related}}', related)
     .replace('<meta name="viewport"', NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"' : '<meta name="viewport"')
-    .replace('{{config}}', JSON.stringify({ defaultFormat: p.defaultFormat, localGdal: LOCAL_GDAL }));
+    .replace('{{config}}', JSON.stringify({ defaultFormat: p.defaultFormat, localGdal: LOCAL_GDAL, ...(isId ? { lang: 'id' } : {}) }));
+  if (hreflang) html = html.replace(/(<link rel="canonical" href="[^"]*">)/, `$1\n${hreflang}`);
+  if (isId) {
+    for (const [from, to] of ID_UI) {
+      if (!html.includes(from)) throw new Error(`build: Indonesian UI string not found in template: ${from}`);
+      html = html.replaceAll(from, to);
+    }
+    html = html.replace(/<nav class="topnav"([^>]*)>[\s\S]*?<\/nav>/, `<nav class="topnav"$1>${ID_NAV}<a href="/${p.alt || ''}${p.alt ? '/' : ''}" hreflang="en" lang="en">English</a></nav>`)
+      .replaceAll('<a class="brand" href="/">', '<a class="brand" href="/id/">')
+      .replace('<meta property="og:type" content="website">', '<meta property="og:type" content="website">\n<meta property="og:locale" content="id_ID">');
+  } else if (idSlug) {
+    html = html.replace(/(<nav class="topnav"[^>]*>[\s\S]*?)(<\/nav>)/, `$1<a href="/${idSlug}/" hreflang="id" lang="id">Bahasa Indonesia</a>$2`);
+  }
   const dir = path.join(dist, p.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
