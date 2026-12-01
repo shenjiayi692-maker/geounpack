@@ -482,9 +482,13 @@
           r.ext = 'kmz';
         }
         okCount++;
-        const nice = niceName(l.name);
+        // Shapefile names with spaces or brackets break some upload forms (ArcGIS Online, Indonesia's OSS): use underscores
+        const nice = format === 'shp' ? niceName(l.name).replace(/[\s()[\]{}&,;'"]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'layer' : niceName(l.name);
         if (r.files.length === 1 && sel.length === 1) {
           single = { r, nice };
+        } else if (sel.length === 1) {
+          // one layer: its files go at the top of the zip, as upload forms expect (no folder inside)
+          for (const f of r.files) zipEntries[outFileName(f.name, r.layer, nice)] = new Uint8Array(f.bytes);
         } else {
           // one folder per layer; two layers with the same name (from different geodatabases) must not overwrite each other
           let folder = nice;
@@ -498,7 +502,7 @@
         download(f.name.includes('.') ? outFileName(f.name, single.r.layer, single.nice) : `${single.nice}.${single.r.ext}`, f.bytes);
       } else if (Object.keys(zipEntries).length) {
         const zipped = fflate.zipSync(zipEntries, { level: 6 });
-        download(sel.length === 1 ? `${niceName(sel[0].name)}_${format}.zip` : `geounpack_export_${format}.zip`, zipped, 'application/zip');
+        download(sel.length === 1 ? `${format === 'shp' ? Object.keys(zipEntries)[0].replace(/\.[^.]+$/, '') : niceName(sel[0].name)}_${format}.zip` : `geounpack_export_${format}.zip`, zipped, 'application/zip');
       }
       const failNote = failed.length
         ? ` ${failed.length === sel.length ? 'Nothing could be converted' : `${failed.length} of ${sel.length} layers could not be converted`}: `
