@@ -12,7 +12,7 @@
   - 一篇讲“OSS 读不了 SHP”报错的文章（news.sah.co.id）说常见原因是四个文件不全、坐标系不对，并建议 zip 名字不要有空格。
 - 这些人大多**不是 GIS 用户**，是小企业主和代办许可的顾问，正好需要“KML 进、SHP zip 出、不用装软件”。
 - 12-01 已改代码配合这个用法：只导出一个图层时，zip 里直接是 .shp/.shx/.dbf/.prj（不再套文件夹），文件名不带空格和括号。
-- **建议（待 Jiayi 决定）**：12-19 看完印尼语三页的收录后，下一批印尼语页面优先做一页 “Buat file SHP polygon untuk OSS / KKPR dari Google Earth”（从 Google Earth 的 KML 做 OSS 用的 SHP），写清楚 OSS 的要求、检查清单（多边形、WGS84、四个文件、zip 名无空格），并注明以 OSS 官方要求为准、我们不是官方。注意不能写成“OSS 官方工具”（PLAYBOOK 红线 1）。
+- **已做（12-01，Jiayi 决定先上线）**：/id/shp-polygon-oss/，即 “Buat file SHP polygon untuk OSS / KKPR dari Google Earth”（从 Google Earth 的 KML 做 OSS 用的 SHP），写清楚 OSS 的要求、检查清单（多边形、WGS84、四个文件、zip 名无空格），并注明以 OSS 官方要求为准、我们不是官方。注意不能写成“OSS 官方工具”（PLAYBOOK 红线 1）。
 
 ## 2. 可以联系的印尼语教程作者（请求提及，像图书馆外联那样）
 
@@ -58,6 +58,6 @@ Kalau tidak bisa instal aplikasi, saya membuat konverter gratis yang berjalan di
 见 `youtube-scripts.md` 的视频 4（KML to SHP，英文为主，加印尼语字幕和印尼语标题版本）。
 
 ## 待办（同步记在 docs/TODO.md 第 8 项）
-- [ ] Jiayi：决定 OSS/KKPR 印尼语页面要不要做（建议 12-19 后）。
+- [x] OSS/KKPR 印尼语页面：12-01 已上线 /id/shp-polygon-oss/。
 - [ ] Jiayi：找 rambay.id、pixelcooker 的联系方式，发外联邮件（发前 GPT 顺稿）。
 - [ ] Jiayi：Facebook 群组按第 3 节做，每天最多一条带链接的回复。

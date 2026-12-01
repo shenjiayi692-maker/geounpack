@@ -1674,5 +1674,67 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "id/shp-polygon-oss",
+    "lang": "id",
+    "title": "Cara Buat SHP Polygon OSS dari Google Earth, Gratis",
+    "h1": "Buat SHP Polygon untuk OSS dan KKPR",
+    "from": "KML",
+    "defaultFormat": "shp",
+    "updated": "2026-12-01",
+    "description": "Ubah poligon lokasi usaha dari Google Earth (KML/KMZ) menjadi file .zip berisi .shp, .shx, .dbf, dan .prj (WGS84) untuk diunggah ke OSS RBA atau permohonan KKPR. Gratis, file tidak diunggah.",
+    "subtitle": "Gambar lokasi usaha di Google Earth, simpan sebagai KML, lalu ubah di sini menjadi .zip berisi .shp, .shx, .dbf, dan .prj. File Anda tidak dikirim ke server mana pun.",
+    "lead": "Di OSS RBA, lokasi usaha bisa diisi sebagai titik (lintang dan bujur) atau sebagai poligon. Untuk poligon, Anda perlu mengunggah file SHP lengkap dalam satu .zip; permohonan KKPR juga meminta koordinat lokasi berupa SHP poligon. Halaman ini mengubah poligon yang Anda gambar di Google Earth menjadi file tersebut. GeoUnpack bukan layanan resmi OSS; selalu ikuti petunjuk terbaru di oss.go.id dan dinas perizinan (DPMPTSP) setempat.",
+    "steps": [
+      "Di Google Earth Pro, klik Add Polygon dan gambar batas lokasi usaha mengikuti batas lahan. Beri nama, lalu klik kanan poligon > Save Place As dan simpan sebagai .kml atau .kmz.",
+      "Pilih file .kml atau .kmz tersebut di kotak di atas, lalu periksa poligonnya di peta pratinjau.",
+      "Centang layer poligon saja, pastikan formatnya SHP, lalu klik Konversi & unduh. Anda mendapat satu file .zip berisi .shp, .shx, .dbf, dan .prj (serta .cpg) yang siap diunggah."
+    ],
+    "faq": [
+      [
+        "Apakah file .zip ini bisa langsung diunggah ke OSS?",
+        "File .zip berisi .shp, .shx, .dbf, dan .prj langsung di tingkat teratas arsip, tanpa folder di dalamnya. Koordinatnya WGS84 (EPSG:4326) dan nama filenya tanpa spasi. Itulah format yang umum diminta, tetapi ketentuan bisa berbeda dan berubah. Periksa petunjuk di formulir OSS atau tanyakan ke DPMPTSP setempat."
+      ],
+      [
+        "Kenapa hasilnya lebih dari satu layer?",
+        "Jika KML Anda juga berisi titik (pin) atau garis, GeoUnpack memisahkannya menurut jenis geometri, karena satu shapefile hanya bisa berisi satu jenis. Untuk OSS, centang dan ekspor layer poligon saja."
+      ],
+      [
+        "Apakah data lokasi usaha saya dikirim ke server?",
+        "Tidak. Konversi berjalan di browser Anda. File KML dan hasil SHP tidak dikirim ke server GeoUnpack."
+      ],
+      [
+        "Saya tidak punya Google Earth Pro. Bagaimana cara menggambar poligonnya?",
+        "Anda bisa memakai Google My Maps: buat peta baru, gambar bentuk di lokasi usaha, lalu pilih Export to KML/KMZ dari menu peta. File itu bisa dikonversi di sini dengan cara yang sama."
+      ]
+    ],
+    "body": [
+      {
+        "h2": "Periksa sebelum mengunggah",
+        "p": [
+          "Gunakan daftar ini sebelum mengunggah ke OSS atau melampirkan ke permohonan KKPR:"
+        ],
+        "list": [
+          "Poligon tertutup dan mengikuti batas lahan atau bangunan usaha yang dimohonkan.",
+          "Tidak ada area di dalam poligon yang tidak termasuk dalam permohonan.",
+          "File .zip berisi .shp, .shx, .dbf, dan .prj dengan nama dasar yang sama.",
+          "Nama file .zip sederhana dan tanpa spasi, misalnya lokasi_usaha.zip.",
+          "Ukuran file kecil. Batasnya bergantung pada formulir; panduan KKPR di beberapa daerah menyebut maksimal 25 MB."
+        ]
+      },
+      {
+        "h2": "Titik atau poligon?",
+        "p": [
+          "Pada data lokasi usaha, OSS menanyakan tipe gambar peta: titik (isi lintang dan bujur) atau poligon (unggah SHP). Poligon umumnya diminta untuk usaha non-UMK dan untuk KKPR. Ikuti pilihan yang diminta formulir Anda."
+        ]
+      },
+      {
+        "h2": "Cara lain",
+        "p": [
+          "Beberapa pihak menyediakan alat untuk menggambar poligon OSS langsung di browser, misalnya DPB Universitas Padjadjaran. Halaman ini cocok jika Anda sudah punya file KML atau KMZ, misalnya dari Google Earth, konsultan, atau surveyor. Pengguna QGIS bisa menyeret file .kml ke peta, lalu klik kanan layer > Export > Save Features As > ESRI Shapefile."
+        ]
+      }
+    ]
   }
 ]

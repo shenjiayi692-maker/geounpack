@@ -102,7 +102,7 @@ const ID_UI = [
   ['<a href="/licenses/">Open-source licenses</a>', '<a href="/licenses/" hreflang="en">Lisensi sumber terbuka (bahasa Inggris)</a>'],
   ['GeoUnpack is an independent tool, not affiliated with or endorsed by Esri. ArcGIS, ArcMap and ArcGIS Pro are trademarks of Esri. Keep a copy of your original file and check converted data before relying on it.', 'GeoUnpack dikembangkan secara independen, tanpa afiliasi atau dukungan dari Esri. ArcGIS, ArcMap, dan ArcGIS Pro adalah merek dagang Esri. Simpan salinan file asli Anda dan periksa data hasil konversi sebelum digunakan.'],
 ];
-const ID_NAV = '<a href="/id/">KML ke SHP</a><a href="/id/kmz-ke-shp/">KMZ ke SHP</a><a href="/id/shp-ke-kml/">SHP ke KML</a>';
+const ID_NAV = '<a href="/id/">KML ke SHP</a><a href="/id/kmz-ke-shp/">KMZ ke SHP</a><a href="/id/shp-ke-kml/">SHP ke KML</a><a href="/id/shp-polygon-oss/">SHP untuk OSS</a>';
 // English page -> its Indonesian version (from "alt" in pages.json)
 const ID_OF = Object.fromEntries(pages.filter((p) => p.lang === 'id' && p.alt).map((p) => [p.alt, p.slug]));
 const FROM_LABEL_ID = { KML: 'KML / KMZ', KMZ: 'KMZ', SHP: 'Shapefile' };
