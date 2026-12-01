@@ -1,4 +1,4 @@
-# YouTube 录屏脚本：3 条 45–60 秒视频
+# YouTube 录屏脚本：4 条 45–60 秒视频
 
 ## 中文摘要：这是什么、你要做什么
 - 三条短视频的完整脚本：镜头表（带时间）、屏幕字幕、英文旁白、标题（≤70 个字符）、简介（带链接）、标签、缩略图文字。
@@ -141,9 +141,69 @@ Disclosure: I'm Jiayi, an independent developer in Canada, and I built GeoUnpack
 
 ---
 
+## 视频 4：Convert KML to SHP（Google Earth → Shapefile），英文 + 印尼语字幕
+
+**为什么做：** “kml to shp” 是 GeoUnpack 搜索量最大的一组词，印尼一国就约 49,100/月（大多用英文搜），美国约 2,770。这条视频英文旁白，另做一份印尼语字幕和印尼语标题的版本。
+
+**Title（英文，53 字符）:** `Convert KML to SHP (Shapefile) Free, No Upload, No Install`
+**Title（印尼语版，52 字符）:** `Cara Convert KML ke SHP Gratis Tanpa Aplikasi (Online)`
+
+**长度：** 约 55 秒。样本用仓库里的 `scripts/fixtures/trails.kml`（自己做的，两个文件夹，点线面都有），录之前把它改名成 `survey-points.kml` 也可以。
+
+| 时间 | 画面（镜头） | 屏幕字幕（英文 / 印尼语） | 旁白（英文） |
+|---|---|---|---|
+| 0:00–0:05 | Google Earth Pro 里一组标注和一条路线，右键 “Save Place As…” 存成 .kml | `Google Earth KML → Shapefile?` / `KML dari Google Earth → SHP?` | "You made placemarks in Google Earth and need a shapefile for ArcGIS or QGIS. Here's the quickest way." |
+| 0:05–0:12 | 打开 geounpack.com/kml-to-shapefile/（印尼语版录 geounpack.com/id/），鼠标指 “Files stay on your device” | `Free · runs in your browser · no upload` / `Gratis · di browser · tanpa upload` | "Open GeoUnpack. It runs in your browser, so the file never leaves your computer." |
+| 0:12–0:22 | 把 .kml 拖进框里；图层列表出现 “Trailheads”“Routes & areas (lines)”“(polygons)” | `One layer per folder · points, lines, polygons split` / `Satu layer per folder · titik, garis, poligon dipisah` | "Drop the KML in. Each folder becomes a layer, and points, lines and polygons are split, because a shapefile can hold only one geometry type." |
+| 0:22–0:32 | 点 Preview，地图显示；点一个点，弹出 name / description / capacity | `Attributes kept (ExtendedData)` / `Atribut tetap ada (ExtendedData)` | "Click a feature: the name, the description and your own fields are all kept." |
+| 0:32–0:42 | 只勾多边形图层 → 格式 SHP → Convert & download；解压显示 .shp .shx .dbf .prj 在 zip 根目录 | `.shp .shx .dbf .prj in one zip (WGS84)` / `.shp .shx .dbf .prj dalam satu zip (WGS84)` | "Pick Shapefile and click Convert and download. You get one zip with the four shapefile files, in WGS84." |
+| 0:42–0:50 | QGIS 里拖入 .shp，和 Google Earth 位置一致 | `Opens in QGIS and ArcGIS` / `Bisa dibuka di QGIS dan ArcGIS` | "It opens straight in QGIS or ArcGIS. KMZ files work the same way." |
+| 0:50–0:55 | 结尾卡：网址 + “I built this tool” | `geounpack.com/kml-to-shapefile · geounpack.com/id` | "I built this tool. The link is in the description." |
+
+**Description（英文版）:**
+```
+Convert KML or KMZ from Google Earth / Google My Maps to a Shapefile (SHP), free, in your browser: https://geounpack.com/kml-to-shapefile/
+
+0:05 Open GeoUnpack (no sign-up, nothing to install, file not uploaded)
+0:12 Drop the KML: one layer per folder, points/lines/polygons split
+0:22 Attributes (name, description, ExtendedData) are kept
+0:32 Download a zip with .shp .shx .dbf .prj (WGS84)
+
+Prefer QGIS? Drag the .kml into the map, right-click the layer > Export > Save Features As > ESRI Shapefile.
+
+Also: KMZ to SHP https://geounpack.com/kmz-to-shapefile/ · SHP to KML https://geounpack.com/shapefile-to-kml/
+Bahasa Indonesia: https://geounpack.com/id/
+
+Disclosure: I'm Jiayi, an independent developer, and I built GeoUnpack. Not affiliated with Google or Esri.
+```
+
+**Description（印尼语版）:**
+```
+Cara convert KML atau KMZ dari Google Earth / Google My Maps ke Shapefile (SHP), gratis, langsung di browser: https://geounpack.com/id/
+
+0:05 Buka GeoUnpack (tanpa daftar, tanpa instal, file tidak diunggah)
+0:12 Masukkan file KML: satu layer per folder, titik/garis/poligon dipisah
+0:22 Atribut (nama, deskripsi, ExtendedData) tetap ada
+0:32 Unduh .zip berisi .shp .shx .dbf .prj (WGS84)
+
+Pakai QGIS? Seret file .kml ke peta, klik kanan layer > Export > Save Features As > ESRI Shapefile.
+
+KMZ ke SHP: https://geounpack.com/id/kmz-ke-shp/ · SHP ke KML: https://geounpack.com/id/shp-ke-kml/
+
+Saya Jiayi, pengembang independen, dan saya yang membuat GeoUnpack. Tidak berafiliasi dengan Google atau Esri.
+```
+（印尼语简介和字幕上传前请 GPT 顺一遍。）
+
+**Tags:** `kml to shp, convert kml to shp, kml to shapefile, kmz to shp, google earth to shapefile, convert kml ke shp, konversi kml ke shp, kml ke shp, qgis, arcgis`
+
+**Thumbnail text:** 大字 `KML → SHP` + 小字 `Free · No upload`（印尼语版小字 `Gratis · Tanpa upload`）
+
+---
+
 ## 录制前核对清单（中文）
 - [ ] 视频 1、3 用到的样本文件能在 geounpack.com 正常打开和导出。
 - [ ] 视频 3 的 KMZ 在 Google Earth Pro 里能打开、点要素能看到属性（录之前试一次）。
 - [ ] 视频 3 简介里 `ogr2ogr -f LIBKML` 这条命令需要 GDAL 带 LIBKML 驱动；QGIS 自带的 GDAL 一般有。不确定可以把这一行删掉，只留 QGIS 的方法。
 - [ ] 画面里没有你的个人邮箱、桌面上其他文件、浏览器书签。
 - [ ] 标题都 ≤70 个字符（已数过）。
+- [ ] 视频 4：录之前在 geounpack.com 实际走一遍（12-01 的界面：单图层 Shapefile 导出时 zip 里直接是四个文件）；印尼语版用 geounpack.com/id/ 录，界面会是印尼语。

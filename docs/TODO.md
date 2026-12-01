@@ -51,6 +51,7 @@
 ### 8. 印尼语版 /id/：校对和观察
 - 背景：12-01 上线 /id/、/id/kmz-ke-shp/、/id/shp-ke-kml/（见 DEV_NOTES 12-01）。印尼是 GeoUnpack 最大的潜在市场（kml to shp 词组 49,100/月，大多用英文搜；印尼语 kml ke shp 词组 3,570）。印尼广告单价低于美国。
 - 待办：① 校对：12-01 用 GPT 校对了一遍（Claude 写提示词，列出全部 123 条印尼语文字），GPT 提出 59 处修改，已全部采纳上线（只把第 91 条“mesin konversi 已缓存”那句改得更顺），标题和 meta 描述 GPT 建议不动。真人母语者校对以后看数据再决定；② Google 请求编入索引：12-01 已在 Search Console 对 /id/、/id/kmz-ke-shp/、/id/shp-ke-kml/ 各请求一次，三页都显示“Indexing requested（已加入优先抓取队列）”。③ 12-19 对比时在 Search Console 按国家筛“印度尼西亚”，看 /id/ 和 /kml-to-shapefile/ 的展示、排名；④ 收录正常、有展示后，再考虑印尼语第二批（kmz ke kml、gpx 等）。
+- 12-01 推广材料：`docs/promotion/geounpack/indonesia.md`（OSS/KKPR 的 SHP 多边形需求、两家印尼语教程作者的外联邮件、Facebook 群组回答模板）；YouTube 视频 4（KML to SHP，英文 + 印尼语版）在 `youtube-scripts.md`。建议 12-19 后做一页 OSS/KKPR 印尼语页面，待 Jiayi 决定。
 - 注意：印尼用户多数直接用英文词搜（kml to shp），英文页 /kml-to-shapefile/ 也在竞争这些词；标题里已有“KML to SHP”。
 - 日期：2026-12-01 记录
 
