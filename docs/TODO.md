@@ -34,7 +34,8 @@
 - 状态：11-25 Jiayi 已提交两个 PR：sacridini/Awesome-Geospatial（Tools 节）和 sshuair/awesome-gis（SaaS 节），分支都是她 fork 里的 `add-geounpack`。
 - 12-01 查：**Awesome-Geospatial**：11-13 的旧 PR #364 其实在 11-18 被合并了，但维护者同一天做了一次清理（提交 7e2fa77），把“新域名、没有社区、自己提交的 SaaS”全部删掉，GeoUnpack 也被删了，现在列表里没有。11-25 的 #390 还开着、没评论，内容和被删的那条一样，大概率会以同样理由被拒。**awesome-gis**：#333（11-13）和 #348（11-25）都开着、没评论，是重复的两个 PR；这个仓库 7-21 以后就没合并过任何东西，维护者不活跃。
 - 建议（等 Jiayi 决定）：关掉重复的 awesome-gis #348，只留 #333；Awesome-Geospatial #390 可以关掉（维护者已明确不收这类），不再重提。等站有了 GitHub 开源仓库或社区反馈后再考虑。
-- 下一步：12-9 再看一次 #333 和 #390；没动静就不再追。
+- 12-01 Jiayi 同意后已关掉 awesome-gis #348 和 Awesome-Geospatial #390（没留评论），只剩 awesome-gis #333 开着。
+- 下一步：12-9 再看一次 #333；没动静就不再追。Awesome-Geospatial 不再提交。
 - 日期：2026-12-01 更新
 
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
