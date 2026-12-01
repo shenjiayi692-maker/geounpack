@@ -7,15 +7,16 @@
 
 ## 待办
 
-定时提醒（都发回 GeoUnpack 对话）：12-2 周检（PR + D1，之后每周二续）、12-6 图书馆跟进草稿、12-19 4 周标题对比。
+定时提醒（都发回 GeoUnpack 对话）：周检已在 12-01 提前做，下次 12-9（PR + D1，之后每周二续）、12-6 图书馆跟进草稿、12-19 4 周标题对比。
 
 ### 1. /mpk-viewer/ 导出和预览失败
 - 证据：D1 统计，2026-11-23 当天 export_fail（other）35 次、preview_fail（other）4 次，同一天打开 .mpk 13 次。
 - 状态：11-23 已加容错和细分统计（a775048），一个图层失败不再中断整个导出。用 8 个真实样本测试，没能复现问题。
 - 11-27 查 D1（11-22 到 11-26）：11-23 之后 /mpk-viewer/ 和 /mpk-to-shapefile/ 再没有任何记录（没人再打开 .mpk），所以还没有分类后的失败数据，无从修。11-23 的 35 次失败集中在同一天、13 次打开，很可能是同一个人反复重试。
 - 同期其他打开失败（少量，供参考）：首页 too_big（超过 150 MB）3 次；/lpk-viewer/ 50–150 MB 的 .lpk 里没有矢量图层 2 次；gdb、kmz、空 zip 解包失败各 1 次。too_big 从 11-27 起按 `too_big:扩展名:超出分段` 记录（见下方最近完成）。
+- 12-01 查 D1（11-26 到 11-30）：全站没有任何 export_fail / preview_fail。.mpk 打开成功 3 次（/mpk-viewer/ 2 次、首页 1 次，都是 10–50 MB）；新分段的 too_big 只有 1 次：/mpk-viewer/ 上一个超过 1 GB 的 .zip。新加的 KML/GPX/CSV/Excel 页面还没有失败记录。
 - 下一步：不变，继续等 .mpk 的分类失败记录；有用户发来的文件就先用它复现。下次查 D1 时顺便看这一项。
-- 日期：2026-11-27 更新
+- 日期：2026-12-01 更新
 
 ### 2. 有展示、点击很少的页面：12-19 前后做 4 周对比
 - 证据：Search Console 3 个月数据（截至 11-21）：mpkx 有 25 次展示、0 次点击；gdb to kml 约 5 次、gdb to csv 2 次、gdb to shp 2 次展示，都没有点击。
@@ -31,8 +32,10 @@
 
 ### 5. Awesome 列表 PR 和其他外链
 - 状态：11-25 Jiayi 已提交两个 PR：sacridini/Awesome-Geospatial（Tools 节）和 sshuair/awesome-gis（SaaS 节），分支都是她 fork 里的 `add-geounpack`。
-- 下一步：每周看一次 PR 有没有评论或被合并；维护者要求改动就在同一分支上改。合并后记在这里。
-- 日期：2026-11-27 记录
+- 12-01 查：**Awesome-Geospatial**：11-13 的旧 PR #364 其实在 11-18 被合并了，但维护者同一天做了一次清理（提交 7e2fa77），把“新域名、没有社区、自己提交的 SaaS”全部删掉，GeoUnpack 也被删了，现在列表里没有。11-25 的 #390 还开着、没评论，内容和被删的那条一样，大概率会以同样理由被拒。**awesome-gis**：#333（11-13）和 #348（11-25）都开着、没评论，是重复的两个 PR；这个仓库 7-21 以后就没合并过任何东西，维护者不活跃。
+- 建议（等 Jiayi 决定）：关掉重复的 awesome-gis #348，只留 #333；Awesome-Geospatial #390 可以关掉（维护者已明确不收这类），不再重提。等站有了 GitHub 开源仓库或社区反馈后再考虑。
+- 下一步：12-9 再看一次 #333 和 #390；没动静就不再追。
+- 日期：2026-12-01 更新
 
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
 - 背景：`docs/promotion/geounpack/other-channels.md`（11-21 核实）准备好了文案：① QGIS Canada 用户组自我介绍（1A）→ 1–2 周后问能否做 5 分钟演示（1B）；② Mapstodon 注册、养一周再发工具介绍；③ Show HN（只发一次，要有 1–2 小时守着回复）；④ HANDOFF B4 的 AlternativeTo 收录。Geography Realm、Geoawesome 可选。
@@ -52,7 +55,7 @@
 - 背景：12-01 上线 /id/、/id/kmz-ke-shp/、/id/shp-ke-kml/（见 DEV_NOTES 12-01）。印尼是 GeoUnpack 最大的潜在市场（kml to shp 词组 49,100/月，大多用英文搜；印尼语 kml ke shp 词组 3,570）。印尼广告单价低于美国。
 - 待办：① 校对：12-01 用 GPT 校对了一遍（Claude 写提示词，列出全部 123 条印尼语文字），GPT 提出 59 处修改，已全部采纳上线（只把第 91 条“mesin konversi 已缓存”那句改得更顺），标题和 meta 描述 GPT 建议不动。真人母语者校对以后看数据再决定；② Google 请求编入索引：12-01 已在 Search Console 对 /id/、/id/kmz-ke-shp/、/id/shp-ke-kml/ 各请求一次，三页都显示“Indexing requested（已加入优先抓取队列）”。③ 12-19 对比时在 Search Console 按国家筛“印度尼西亚”，看 /id/ 和 /kml-to-shapefile/ 的展示、排名；④ 收录正常、有展示后，再考虑印尼语第二批（kmz ke kml、gpx 等）。
 - 12-01 推广材料：`docs/promotion/geounpack/indonesia.md`（OSS/KKPR 的 SHP 多边形需求、两家印尼语教程作者的外联邮件、Facebook 群组回答模板）；YouTube 视频 4（KML to SHP，英文 + 印尼语版）在 `youtube-scripts.md`。OSS/KKPR 印尼语页面 Jiayi 决定先做，12-01 已上线 /id/shp-polygon-oss/。
-- 12-01 外联：印尼两家博客复核后不值得联系（见 indonesia.md）；改给 Georgia DNR 环境审查（Nongame.Review@dnr.ga.gov）发邮件，建议在其 shapefile 制作说明里加 GeoUnpack，链接已给 Jiayi，待她发送。Facebook：12-01 Jiayi 已在内置浏览器登录；但 Facebook 被列为高风险网站，Claude 每读一次页面都要她点一次批准，而且页面文字被打乱，效率很低。只找到 1 个候选：群组“Grup Belajar Arcgis”里有人问 KML 转 SHP（发帖日期看不到，可能是旧帖）。改为 Jiayi 自己加入 2–3 个印尼 GIS 群、在群内搜 “kml ke shp”“shp oss”，用 indonesia.md 第 3 节的模板回答。Mapstodon：注册页已在内置浏览器打开，Jiayi 自己注册（站规禁止 AI 代理注册）。
+- 12-01 外联：印尼两家博客复核后不值得联系（见 indonesia.md）；改给 Georgia DNR 环境审查（Nongame.Review@dnr.ga.gov）发邮件，建议在其 shapefile 制作说明里加 GeoUnpack，Jiayi 12-01 已发送，等回复。Facebook：12-01 Jiayi 已在内置浏览器登录；但 Facebook 被列为高风险网站，Claude 每读一次页面都要她点一次批准，而且页面文字被打乱，效率很低。只找到 1 个候选：群组“Grup Belajar Arcgis”里有人问 KML 转 SHP（发帖日期看不到，可能是旧帖）。改为 Jiayi 自己加入 2–3 个印尼 GIS 群、在群内搜 “kml ke shp”“shp oss”，用 indonesia.md 第 3 节的模板回答。Mapstodon：Jiayi 12-01 已注册，还没收到确认邮件，她稍后再看。
 - 注意：印尼用户多数直接用英文词搜（kml to shp），英文页 /kml-to-shapefile/ 也在竞争这些词；标题里已有“KML to SHP”。
 - 日期：2026-12-01 记录
 
