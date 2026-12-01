@@ -4,7 +4,7 @@
 - “GEO”指的是：当人们在 ChatGPT、Perplexity、Google AI 概览等 AI 工具里提问时，AI 的回答有没有提到、链接到我们的网站。越来越多人不再点 Google 的蓝色链接，而是直接看 AI 的回答，所以要定期检查。
 - 这里有两个网站各 **10 个固定问题**（英文，模仿真实用户的问法），一张记录表，以及“怎么看结果”“没被引用怎么办”。
 - **你要做的事（每月 1 次，约 60–90 分钟）：**
-  1. 每月第一个周一，按下面的顺序把 20 个问题分别问 4 个 AI 工具（共 80 次）。时间不够时，至少做 **Perplexity + Google**（这两个最常显示来源链接）。
+  1. 每月第一个周一，按下面的顺序把 23 个问题分别问 4 个 AI 工具（共 80 次）。时间不够时，至少做 **Perplexity + Google**（这两个最常显示来源链接）。
   2. **每次都开新的对话**，用**无痕/隐私窗口**，不要登录有历史记录的账号（避免 AI 记得你问过）。问题**一字不改**地复制粘贴，这样每个月才能比较。
   3. 把结果填进记录表（可以复制到 Google 表格）。
   4. 每次花 1 分钟看一下 AI 引用了谁（竞争对手），记下来。
@@ -57,8 +57,11 @@
 | O8 | How do I downgrade a Premiere Pro Production (folder of projects) to an older version? | /premiere-production-downgrade/ |
 | O9 | How do I open a Premiere Pro 2026 project in Premiere 2023 or 2022? | /premiere-2026-to-2023/ |
 | O10 | How can I open an Ableton Live 12 set in Ableton Live 11? | /ableton-12-to-11/ |
+| O11 | How can I see which Premiere Pro version a .prproj file was saved in, without opening Premiere? | /prproj-viewer/ |
+| O12 | How do I import a Final Cut Pro .fcpxml timeline into Premiere Pro? | /fcpxml-to-xml/ |
+| O13 | How do I move a Premiere Pro timeline to Final Cut Pro? | /xml-to-fcpxml/ |
 
-（O10 只是监测；Ableton 页面按许可证必须保持非商业，**不要**因为监测结果去推广它。）
+（O11–O13 是 2026-12-01 加的 OpenOlder 新页面。O10 只是监测；Ableton 页面按许可证必须保持非商业，**不要**因为监测结果去推广它。）
 
 ---
 
@@ -76,7 +79,7 @@
 
 每月汇总（填 1 行）：
 
-| 月份 | GeoUnpack 被引用次数 /40 | OpenOlder 被引用次数 /40 | 最常被引用的竞争对手（前 3） | 本月改了什么 |
+| 月份 | GeoUnpack 被引用次数 /40 | OpenOlder 被引用次数 /52 | 最常被引用的竞争对手（前 3） | 本月改了什么 |
 |---|---|---|---|---|
 | 2026-12 | | | | |
 
@@ -115,7 +118,7 @@
 
 ## 6. 每月操作清单（打勾用）
 - [ ] 无痕窗口，新对话
-- [ ] 20 个问题 × 4 个工具（至少 Perplexity + Google）
+- [ ] 23 个问题 × 4 个工具（至少 Perplexity + Google）
 - [ ] 填记录表，写下竞争对手
 - [ ] 有“引用但写错”的情况 → 当天告诉 Claude
 - [ ] 汇总行填好，把表格发给 Claude 做月度对比
