@@ -93,7 +93,9 @@ summary { cursor: pointer; font-weight: 600; }
 .prose { max-width: 720px; padding-top: 24px; padding-bottom: 24px; }
 
 @media (max-width: 560px) {
-  .topnav { gap: 12px; font-size: .85rem; }
+  .topnav { gap: 12px; font-size: .85rem; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .topnav::-webkit-scrollbar { display: none; }
+  .brand { flex-shrink: 0; }
   .hero { padding-top: 22px; }
   .layers th:nth-child(5), .layers td:nth-child(5) { display: none; }
 }
@@ -123,3 +125,6 @@ body { font-size: 15.5px; }
 
 .report { text-align: center; margin: 12px 0 0; }
 .notfound { text-align: center; padding: 60px 0; }
+
+.linkgroup { font-size: .95rem; margin: 18px 0 8px; }
+.linkgrid .current { display: block; padding: 9px 12px; border-radius: var(--radius); font-size: .9rem; color: var(--muted, #666); border: 1px dashed var(--line); }

@@ -55,6 +55,7 @@
 - 日期：2026-12-01 记录
 
 ## 最近完成
+- 2026-12-01 底部转换器列表按类别分组；新增 /changelog/ 更新记录页；修了 360px 手机屏顶部导航撑出横向滚动的问题。
 - 2026-12-01 印尼语版 3 页上线（第 8 项）。11-29 那 5 页的线上实测（GPX 打开和导出）和 IndexNow 已补做。
 - 2026-11-29 GPX 输入/输出、KML 点转 CSV 的经纬度列，新增 5 页（kml-to-gpx、gpx-to-kml、kml-to-csv、open-kml-file、shapefile-viewer），见 DEV_NOTES 11-29。
 - 2026-11-28 IndexNow 推送了 5 个新页面和改过的 about、licenses、lpk-to-shapefile、lpkx-to-shapefile（浏览器 GET）。上线时发现浏览器缓存会让新页面配旧 app.js/worker，已改成所有脚本和样式带内容哈希，线上用 KMZ 实测打开正常（拦截了统计，没写入假数据）。

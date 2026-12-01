@@ -98,6 +98,7 @@ const ID_UI = [
   ['<p class="muted small">Open and convert Esri, KML and Shapefile data in your browser.</p>', '<p class="muted small">Buka dan konversi data Esri, KML, dan Shapefile di browser Anda.</p>'],
   ['<a href="/about/">About</a>', '<a href="/about/" hreflang="en">Tentang GeoUnpack (bahasa Inggris)</a>'],
   ['<a href="/privacy/">Privacy</a>', '<a href="/privacy/" hreflang="en">Privasi (bahasa Inggris)</a>'],
+  ['<a href="/changelog/">Changelog</a>', '<a href="/changelog/" hreflang="en">Catatan pembaruan (bahasa Inggris)</a>'],
   ['<a href="/licenses/">Open-source licenses</a>', '<a href="/licenses/" hreflang="en">Lisensi sumber terbuka (bahasa Inggris)</a>'],
   ['GeoUnpack is an independent tool, not affiliated with or endorsed by Esri. ArcGIS, ArcMap and ArcGIS Pro are trademarks of Esri. Keep a copy of your original file and check converted data before relying on it.', 'GeoUnpack dikembangkan secara independen, tanpa afiliasi atau dukungan dari Esri. ArcGIS, ArcMap, dan ArcGIS Pro adalah merek dagang Esri. Simpan salinan file asli Anda dan periksa data hasil konversi sebelum digunakan.'],
 ];
@@ -107,13 +108,39 @@ const ID_OF = Object.fromEntries(pages.filter((p) => p.lang === 'id' && p.alt).m
 const FROM_LABEL_ID = { KML: 'KML / KMZ', KMZ: 'KMZ', SHP: 'Shapefile' };
 const DROP_META_ID = { SHP: '.shp + .shx + .dbf + .prj, atau .zip berisi semuanya' };
 
+// "Other converters": every page, grouped by category (PLAYBOOK 5: list all entries by category)
+const CATEGORIES = [
+  ['Esri layer and map packages (LPK, MPK)', (o) => /^(LPKX?|MPKX?)$/.test(o.from) || /^open-lpk/.test(o.slug)],
+  ['File geodatabase (GDB)', (o) => o.from === 'GDB' && !/not-a-valid/.test(o.slug)],
+  ['KML and KMZ', (o) => o.from === 'KML' || o.from === 'KMZ'],
+  ['Shapefile', (o) => o.from === 'SHP'],
+  ['GPX', (o) => o.from === 'GPX'],
+  ['Fix an error message', (o) => /error|not-a-valid|invalid/.test(o.slug)],
+  ['More', () => true],
+];
+function relatedGroups(current) {
+  const left = pages.filter((o) => o.slug && o.lang !== 'id');
+  const groups = [];
+  for (const [title, test] of CATEGORIES) {
+    const items = left.filter((o) => !o._grouped && test(o));
+    items.forEach((o) => { o._grouped = true; });
+    if (items.length) groups.push([title, items]);
+  }
+  left.forEach((o) => { delete o._grouped; });
+  const ids = pages.filter((o) => o.lang === 'id');
+  if (ids.length) groups.push(['Bahasa Indonesia', ids]);
+  return groups.map(([title, items]) => `<h3 class="linkgroup">${esc(title)}</h3><div class="linkgrid">${items.map((o) => (o.slug === current
+    ? `<span class="current" aria-current="page">${esc(o.h1.replace(/ Converter$/, ''))}</span>`
+    : `<a href="/${o.slug}/"${o.lang === 'id' ? ' hreflang="id" lang="id"' : ''}>${esc(o.h1.replace(/ Converter$/, ''))}</a>`)).join('')}</div>`).join('\n');
+}
+
 for (const p of pages) {
   const isId = p.lang === 'id';
   const faqHtml = p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n');
   const steps = p.steps.map((s) => `<li>${esc(s)}</li>`).join('');
   const related = isId
-    ? pages.filter((o) => o.lang === 'id' && o.slug !== p.slug).map((o) => `<a href="/${o.slug}/">${esc(o.h1)}</a>`).join('') + '<a href="/" hreflang="en">GeoUnpack (English): LPK, MPK, GDB, KML, GPX</a>'
-    : pages.filter((o) => o.slug !== p.slug && o.slug && o.lang !== 'id').map((o) => `<a href="/${o.slug}/">${esc(o.h1.replace(/ Converter$/, ''))}</a>`).join('');
+    ? `<div class="linkgrid">${pages.filter((o) => o.lang === 'id' && o.slug !== p.slug).map((o) => `<a href="/${o.slug}/">${esc(o.h1)}</a>`).join('')}<a href="/" hreflang="en">GeoUnpack (English): LPK, MPK, GDB, KML, GPX</a></div>`
+    : relatedGroups(p.slug);
   // hreflang pairs (English page <-> Indonesian page)
   const enSlug = isId ? p.alt : p.slug;
   const idSlug = isId ? p.slug : ID_OF[p.slug];
@@ -176,7 +203,7 @@ for (const p of pages) {
       .replaceAll('<a class="brand" href="/">', '<a class="brand" href="/id/">')
       .replace('<meta property="og:type" content="website">', '<meta property="og:type" content="website">\n<meta property="og:locale" content="id_ID">');
   } else if (idSlug) {
-    html = html.replace(/(<nav class="topnav"[^>]*>[\s\S]*?)(<\/nav>)/, `$1<a href="/${idSlug}/" hreflang="id" lang="id">Bahasa Indonesia</a>$2`);
+    html = html.replace(/(<nav class="topnav"[^>]*>[\s\S]*?)(<\/nav>)/, `$1<a href="/${idSlug}/" hreflang="id" lang="id" title="Bahasa Indonesia" aria-label="Bahasa Indonesia">ID</a>$2`);
   }
   const dir = path.join(dist, p.slug);
   fs.mkdirSync(dir, { recursive: true });
@@ -193,7 +220,7 @@ for (const p of prose) {
 <header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">GeoUnpack</a><nav class="topnav">${nav}</nav></div></header>
 <main class="wrap prose"><h1>${esc(p.title)}</h1>${p.html}</main>
 <footer class="footer"><div class="wrap footer-in"><div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="20" height="20">GeoUnpack</a></div>
-<div class="footer-links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/licenses/">Open-source licenses</a></div></div>
+<div class="footer-links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/licenses/">Open-source licenses</a><a href="/changelog/">Changelog</a></div></div>
 <div class="wrap"><p class="small muted legal">GeoUnpack is an independent tool, not affiliated with or endorsed by Esri.</p></div></footer></body></html>`;
   fs.mkdirSync(path.join(dist, p.slug), { recursive: true });
   fs.writeFileSync(path.join(dist, p.slug, 'index.html'), html);
