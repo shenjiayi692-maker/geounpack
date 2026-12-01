@@ -52,12 +52,12 @@
 - 背景：12-01 上线 /id/、/id/kmz-ke-shp/、/id/shp-ke-kml/（见 DEV_NOTES 12-01）。印尼是 GeoUnpack 最大的潜在市场（kml to shp 词组 49,100/月，大多用英文搜；印尼语 kml ke shp 词组 3,570）。印尼广告单价低于美国。
 - 待办：① 校对：12-01 用 GPT 校对了一遍（Claude 写提示词，列出全部 123 条印尼语文字），GPT 提出 59 处修改，已全部采纳上线（只把第 91 条“mesin konversi 已缓存”那句改得更顺），标题和 meta 描述 GPT 建议不动。真人母语者校对以后看数据再决定；② Google 请求编入索引：12-01 已在 Search Console 对 /id/、/id/kmz-ke-shp/、/id/shp-ke-kml/ 各请求一次，三页都显示“Indexing requested（已加入优先抓取队列）”。③ 12-19 对比时在 Search Console 按国家筛“印度尼西亚”，看 /id/ 和 /kml-to-shapefile/ 的展示、排名；④ 收录正常、有展示后，再考虑印尼语第二批（kmz ke kml、gpx 等）。
 - 12-01 推广材料：`docs/promotion/geounpack/indonesia.md`（OSS/KKPR 的 SHP 多边形需求、两家印尼语教程作者的外联邮件、Facebook 群组回答模板）；YouTube 视频 4（KML to SHP，英文 + 印尼语版）在 `youtube-scripts.md`。OSS/KKPR 印尼语页面 Jiayi 决定先做，12-01 已上线 /id/shp-polygon-oss/。
-- 12-01 外联：印尼两家博客复核后不值得联系（见 indonesia.md）；改给 Georgia DNR 环境审查（Nongame.Review@dnr.ga.gov）发邮件，建议在其 shapefile 制作说明里加 GeoUnpack，链接已给 Jiayi，待她发送。Facebook 群组需要 Jiayi 在内置浏览器登录 Facebook 后 Claude 才能找帖子。Mapstodon：注册页已在内置浏览器打开，Jiayi 自己注册（站规禁止 AI 代理注册）。
+- 12-01 外联：印尼两家博客复核后不值得联系（见 indonesia.md）；改给 Georgia DNR 环境审查（Nongame.Review@dnr.ga.gov）发邮件，建议在其 shapefile 制作说明里加 GeoUnpack，链接已给 Jiayi，待她发送。Facebook：12-01 Jiayi 已在内置浏览器登录；但 Facebook 被列为高风险网站，Claude 每读一次页面都要她点一次批准，而且页面文字被打乱，效率很低。只找到 1 个候选：群组“Grup Belajar Arcgis”里有人问 KML 转 SHP（发帖日期看不到，可能是旧帖）。改为 Jiayi 自己加入 2–3 个印尼 GIS 群、在群内搜 “kml ke shp”“shp oss”，用 indonesia.md 第 3 节的模板回答。Mapstodon：注册页已在内置浏览器打开，Jiayi 自己注册（站规禁止 AI 代理注册）。
 - 注意：印尼用户多数直接用英文词搜（kml to shp），英文页 /kml-to-shapefile/ 也在竞争这些词；标题里已有“KML to SHP”。
 - 日期：2026-12-01 记录
 
 ## 最近完成
-- 待补（12-01）：Excel 那 6 页上线后的线上实测和 IndexNow 推送——部署成功，但当时 Jiayi 的电脑断开，下次连上补做（12-2 周检时顺手做）。
+- 2026-12-01 Excel 那 6 页已在线上实测（印尼语 Excel 转 KML 页打开 CSV 正常，统计已拦截）并推送 IndexNow。
 - 2026-12-01 Excel 输出、Excel/CSV（带经纬度列）输入，新增 6 页（英文 kml-to-kmz / kml-to-excel / excel-to-kml，印尼语对应 3 页），依据 mygeodata 在印尼的流量页面顺序。
 - 2026-12-01 底部转换器列表按类别分组；新增 /changelog/ 更新记录页；修了 360px 手机屏顶部导航撑出横向滚动的问题。
 - 2026-12-01 印尼语版 3 页上线（第 8 项）。11-29 那 5 页的线上实测（GPX 打开和导出）和 IndexNow 已补做。
