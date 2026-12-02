@@ -146,7 +146,8 @@ for (const p of pages) {
   // hreflang pairs (English page <-> Indonesian page)
   const enSlug = isId ? p.alt : p.slug;
   const idSlug = isId ? p.slug : ID_OF[p.slug];
-  const hreflang = enSlug != null && idSlug ? `<link rel="alternate" hreflang="en" href="${url(enSlug)}"><link rel="alternate" hreflang="id" href="${url(idSlug)}"><link rel="alternate" hreflang="x-default" href="${url(enSlug)}">` : '';
+  const pairHeld = [enSlug, idSlug].some((sl) => pages.find((o) => o.slug === sl)?.noindex);
+  const hreflang = enSlug != null && idSlug && !pairHeld ? `<link rel="alternate" hreflang="en" href="${url(enSlug)}"><link rel="alternate" hreflang="id" href="${url(idSlug)}"><link rel="alternate" hreflang="x-default" href="${url(enSlug)}">` : '';
   let compare = '';
   if (p.compare) {
     const [head, ...rows] = p.compare;
@@ -193,7 +194,7 @@ for (const p of pages) {
     .replace('{{compare}}', compare)
     .replace('{{faq}}', faqHtml)
     .replace('{{related}}', related)
-    .replace('<meta name="viewport"', NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"' : '<meta name="viewport"')
+    .replace('<meta name="viewport"', NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"' : p.noindex ? '<meta name="robots" content="noindex, follow">\n<meta name="viewport"' : '<meta name="viewport"')
     .replace('{{config}}', JSON.stringify({ defaultFormat: p.defaultFormat, localGdal: LOCAL_GDAL, ...(isId ? { lang: 'id' } : {}) }));
   if (hreflang) html = html.replace(/(<link rel="canonical" href="[^"]*">)/, `$1\n${hreflang}`);
   if (isId) {
@@ -236,12 +237,14 @@ fs.writeFileSync(path.join(dist, '404.html'), `<!doctype html><html lang="en"><h
 <div class="linkgrid">${pages.filter((p) => p.slug).map((p) => `<a href="/${p.slug}/">${esc(p.h1.replace(/ Converter$/, ''))}</a>`).join('')}</div></main></body></html>`);
 
 // sitemap, robots, llms.txt
-const all = [...pages, ...prose];
+// pages held back with noindex stay out of the sitemap and llms.txt
+const listed = pages.filter((p) => !p.noindex);
+const all = [...listed, ...prose];
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((p) => `  <url><loc>${url(p.slug)}</loc><lastmod>${p.updated || CONTENT_UPDATED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'llms.txt'),
-  `# GeoUnpack\n\n> Free browser-based tool to open and convert Esri ArcGIS layer packages (.lpk, .lpkx), map packages (.mpk, .mpkx) and zipped file geodatabases (.gdb), plus KML/KMZ, GPX and shapefiles, to Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV and GPX without ArcGIS. Conversion runs locally in the browser with GDAL compiled to WebAssembly; files are never uploaded.\n\n## Converters\n${pages.map((p) => `- [${p.h1}](${url(p.slug)}): ${p.description}`).join('\n')}\n\n## About\n- [About GeoUnpack](${url('about')}): who makes it, how it works, contact\n\n## Limits\n- Vector layers and tables only (no raster, tile or scene packages yet)\n- Files up to 150 MB\n`);
+  `# GeoUnpack\n\n> Free browser-based tool to open and convert Esri ArcGIS layer packages (.lpk, .lpkx), map packages (.mpk, .mpkx) and zipped file geodatabases (.gdb), plus KML/KMZ, GPX and shapefiles, to Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV and GPX without ArcGIS. Conversion runs locally in the browser with GDAL compiled to WebAssembly; files are never uploaded.\n\n## Converters\n${listed.map((p) => `- [${p.h1}](${url(p.slug)}): ${p.description}`).join('\n')}\n\n## About\n- [About GeoUnpack](${url('about')}): who makes it, how it works, contact\n\n## Limits\n- Vector layers and tables only (no raster, tile or scene packages yet)\n- Files up to 150 MB\n`);
 
 // Browsers keep app.js / styles.css / togeojson for a while: reference them with a content hash so every
 // page always loads the matching files (an old app.js with a new page, or the reverse, breaks the tool).

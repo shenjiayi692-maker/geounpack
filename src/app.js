@@ -241,7 +241,7 @@
         onEachFeature: (f, lyr) => {
           const props = f.properties || {};
           const rows = Object.entries(props).slice(0, 12)
-            .map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(String(v ?? ''))}</td></tr>`).join('');
+            .map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(String(v ?? '').replace(/<[^>]*>/g, ''))}</td></tr>`).join('');
           lyr.bindPopup(`<table class="attr">${rows}</table>`);
         },
       }).addTo(map);
