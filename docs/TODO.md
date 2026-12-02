@@ -49,6 +49,7 @@
 ### 7. 相邻格式页面：下一批（等这 10 页收录、有点击后再做）
 - 背景：按选词线《页面路线图-geounpack-2026-11-28》，11-28/11-29 上线了 10 页，正好是 PLAYBOOK 第 5 节“新站先放 10 页”的一批：kml-to-shapefile、kmz-to-shapefile、kmz-to-kml、shapefile-to-kml、shapefile-to-kmz、kml-to-gpx、gpx-to-kml、kml-to-csv、open-kml-file、shapefile-viewer。这些词 CPC 多为 0，价值在于把站做成 GIS 文件一站式入口、带动已有页面。
 - 下一批候选：csv-to-shapefile（170/10，需要读带坐标列的 CSV）、geojson 相关互转、gpx-to-shapefile 等（到时再按 Search Console 出词和选词线数据定）。“mpg to kml”是行车记录仪轨迹，不做。
+- 12-02 注意：12-01 又加了 3 个英文页和 7 个印尼语页，超出了这一批 10 页，见第 9 项。
 - 下一步：12-19 对比时看这 10 页的收录、展示、点击（Search Console 网页表 + site:geounpack.com）。按手册：10 页都收录且有点击再放 20 页；收录差就停下来查。
 - 日期：2026-11-29 更新
 
@@ -59,6 +60,27 @@
 - 12-01 外联：印尼两家博客复核后不值得联系（见 indonesia.md）；改给 Georgia DNR 环境审查（Nongame.Review@dnr.ga.gov）发邮件，建议在其 shapefile 制作说明里加 GeoUnpack，Jiayi 12-01 已发送，等回复。Facebook：12-01 Jiayi 已在内置浏览器登录；但 Facebook 被列为高风险网站，Claude 每读一次页面都要她点一次批准，而且页面文字被打乱，效率很低。只找到 1 个候选：群组“Grup Belajar Arcgis”里有人问 KML 转 SHP（发帖日期看不到，可能是旧帖）。改为 Jiayi 自己加入 2–3 个印尼 GIS 群、在群内搜 “kml ke shp”“shp oss”，用 indonesia.md 第 3 节的模板回答。Mapstodon：Jiayi 12-01 已注册，12-02 仍没收到确认邮件（注册页显示邮箱正确、已重发）；不是关键渠道，收不到就先放着。12-02 决定：Facebook 群回帖降为可选——Jiayi 也没找到那条帖子，印尼流量主要靠 Google 搜索页面，不再专门花时间找帖子。
 - 注意：印尼用户多数直接用英文词搜（kml to shp），英文页 /kml-to-shapefile/ 也在竞争这些词；标题里已有“KML to SHP”。
 - 日期：2026-12-01 记录
+
+### 9. 批量上页面风险自评（12-02，只评估，改动等 Jiayi 确认）
+- 依据：哥飞“新站批量上页面必死”+ 2026-03 核心更新（只换关键词的模板页被当成规模化内容滥用）；每批最多 10 页，见收录和点击再上下一批。
+- 是不是新站：是。仓库 11-03 建，Search Console 数据从 11-11 开始（上线不到 1 个月）；域名注册日期未知（WHOIS 这次没查成）；引荐域名和 DR 未知（没查 Ahrefs），已知外链只有 QGIS Canada 论坛帖，Awesome-Geospatial 已被删、AlternativeTo 还在排队，几乎可以肯定远少于 100、DR 远低于 40。
+- 收录（GSC 页面报告，数据截至 11-27）：已编入索引 24；未编入 4，全部是“Page with redirect”（跳转网址，正常）；“已抓取-尚未编入索引”0；“已发现-尚未编入索引”没有出现。当时上线的约 25 页基本全部收录。
+- 效果（GSC 按网页，11-11 到 11-29；站不满 28 天，所以 28 天 = 3 个月）：27 次点击、606 次展示、平均排名 8.5。11-21 前上线的 21 个工具页**每一页都有展示**，13 页有点击。11-28 以后上线的 20 页还没有数据。
+- 页面分组（41 个工具页 + about/licenses/privacy/changelog 4 个说明页，共 45 个可收录网址）：
+  - ① Esri 包（首页、lpk/lpkx/mpk/mpkx 各页、open-lpk-*）15 页，11-03～11-21：功能相同，差别是输入格式和默认输出；正文约 700 词，两页之间重复约 3～4 成（主要是公共的格式表）。
+  - ② GDB → 各格式 5 页，11-03～11-21：同一功能只换输出格式，是全站最像模板的一组（重复约 4 成）。
+  - ③ 报错信息页 3 页 + mygeodata 对比页 1 页：内容各不相同（重复约 2.5 成）。
+  - ④ KML/KMZ/SHP/GPX/Excel 互转 13 页：11-28/29 的 10 页是计划中的一批；12-01 又加了 kml-to-kmz、kml-to-excel、excel-to-kml 3 页，**超出了“每批 10 页、见数据再上”的规则**。有真实新功能（新读了 KML/GPX/Excel），但页面形式就是“格式 A to 格式 B”。
+  - ⑤ 印尼语 7 页，12-01：/id/、kmz-ke-shp、shp-ke-kml、kml-ke-kmz、kml-ke-excel、excel-ke-kml 是英文页的翻译（hreflang 对应）；shp-polygon-oss 是独立需求、没有英文版。
+- 多语言：kml ke shp 一组印尼语搜索约 3,570/月（选词线），OSS/KKPR 要 SHP 多边形是真实的本地需求；kmz ke shp、shp ke kml 量未知；kml ke kmz / kml ke excel / excel ke kml 印尼语量未知、很可能很小。文字是 Claude 写、GPT 校对，没有母语者看过，属于翻译版而不是独立内容。
+- 分类：
+  - A 保留：①②③全部 21 页（都有展示）；/id/、/id/shp-polygon-oss/。
+  - B 改进（不删）：展示多、0 点击的 open-lpk-in-qgis（116 展示 1 点击）、open-lpk-without-arcgis（50/0）、gdb-to-kml（42/0）、mpkx-viewer（33/0）、首页（21/0）→ 12-19 按第 2 项改标题和描述；② GDB 组如果以后要加内容，优先给每页补该格式独有的问题（如 KML 的样式、CSV 的坐标列），不再加同类页。
+  - 待定（还不到 4 周，不能判 C）：④ 11-28/29 的 10 页、/id/kmz-ke-shp/、/id/shp-ke-kml/，12-19 看收录和展示，01-09 前后（上线 6 周）仍 0 展示的再判 C。
+  - C 候选（建议现在就 noindex，等 Jiayi 确认）：12-01 超批次加的 kml-to-kmz、kml-to-excel、excel-to-kml，以及 /id/kml-ke-kmz/、/id/kml-ke-excel/、/id/excel-ke-kml/ 共 6 页。理由：超出本批 10 页、需求小或未知、最像只换关键词的模板页。做法是加 noindex 并移出 sitemap，页面和功能保留、站内链接不动，随时可以改回。
+- 结论：风险等级**中**。老页面（11-21 前）基本没风险：收录完整、页页有展示；风险来自 11-28 到 12-01 四天里一口气加的 20 页。
+- 建议顺序（都等 Jiayi 确认）：① 现在对上面 6 个 C 候选页加 noindex、移出 sitemap；② 12-19 前不再加任何新页面；③ 12-19 看 11-28/29 那 10 页和 /id/ 页的收录与展示，同时按第 2 项改 B 组标题；④ 以后每批最多 10 页，上一批大部分收录且有展示才上下一批，优先做有独特功能或独特需求的页（像 shp-polygon-oss），不做只换格式名的页。
+- 日期：2026-12-02 记录
 
 ## 最近完成
 - 2026-12-01 Excel 那 6 页已在线上实测（印尼语 Excel 转 KML 页打开 CSV 正常，统计已拦截）并推送 IndexNow。
