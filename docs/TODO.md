@@ -85,6 +85,7 @@
 - 日期：2026-12-02 更新
 
 ## 最近完成
+- 2026-12-02 YouTube 视频 4（KML 转 SHP，42 秒）英文版已公开发布：https://youtu.be/KqENYUtoEbg ；印尼语版待上传。12-19 复盘时看这两条的观看和网站来源点击。
 - 2026-12-01 Excel 那 6 页已在线上实测（印尼语 Excel 转 KML 页打开 CSV 正常，统计已拦截）并推送 IndexNow。
 - 2026-12-01 Excel 输出、Excel/CSV（带经纬度列）输入，新增 6 页（英文 kml-to-kmz / kml-to-excel / excel-to-kml，印尼语对应 3 页），依据 mygeodata 在印尼的流量页面顺序。
 - 2026-12-01 底部转换器列表按类别分组；新增 /changelog/ 更新记录页；修了 360px 手机屏顶部导航撑出横向滚动的问题。
