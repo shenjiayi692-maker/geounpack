@@ -35,7 +35,7 @@
 Open an ArcGIS layer package (.lpk / .lpkx) without ArcGIS, for free, in your browser: https://geounpack.com/open-lpk-without-arcgis/
 
 Steps:
-0:05 Open GeoUnpack (no sign-up, nothing to install)
+0:06 Open GeoUnpack (no sign-up, nothing to install)
 0:12 Drop the .lpk file in
 0:20 Preview the layers and attributes on a map
 0:30 Export to Shapefile, GeoPackage, GeoJSON, KML/KMZ or CSV
@@ -148,7 +148,7 @@ Disclosure: I'm Jiayi, an independent developer in Canada, and I built GeoUnpack
 **Title（英文，53 字符）:** `Convert KML to SHP (Shapefile) Free, No Upload, No Install`
 **Title（印尼语版，52 字符）:** `Cara Convert KML ke SHP Gratis Tanpa Aplikasi (Online)`
 
-**长度：** 约 55 秒。样本用仓库里的 `scripts/fixtures/trails.kml`（自己做的，两个文件夹，点线面都有），录之前把它改名成 `survey-points.kml` 也可以。
+**长度：** 约 55 秒。**12-02 实际成片：42 秒**（地球空镜 6 秒 + 网站录屏 30 秒 + 结尾卡 6 秒；没有 Google Earth 和 QGIS 镜头；Jiayi 提供的 AI 配音；画面放大、分步骤标签、字幕已烧进画面，不用再传 .srt）。简介里的时间点已按成片改过。样本用仓库里的 `scripts/fixtures/trails.kml`（自己做的，两个文件夹，点线面都有），录之前把它改名成 `survey-points.kml` 也可以。
 
 | 时间 | 画面（镜头） | 屏幕字幕（英文 / 印尼语） | 旁白（英文） |
 |---|---|---|---|
@@ -164,10 +164,10 @@ Disclosure: I'm Jiayi, an independent developer in Canada, and I built GeoUnpack
 ```
 Convert KML or KMZ from Google Earth / Google My Maps to a Shapefile (SHP), free, in your browser: https://geounpack.com/kml-to-shapefile/
 
-0:05 Open GeoUnpack (no sign-up, nothing to install, file not uploaded)
-0:12 Drop the KML: one layer per folder, points/lines/polygons split
-0:22 Attributes (name, description, ExtendedData) are kept
-0:32 Download a zip with .shp .shx .dbf .prj (WGS84)
+0:06 Open GeoUnpack (no sign-up, nothing to install, file not uploaded)
+0:13 Drop the KML: one layer per folder, points/lines/polygons split
+0:23 Attributes (name, description, ExtendedData) are kept
+0:28 Download a zip with .shp .shx .dbf .prj (WGS84)
 
 Prefer QGIS? Drag the .kml into the map, right-click the layer > Export > Save Features As > ESRI Shapefile.
 
@@ -181,10 +181,10 @@ Disclosure: I'm Jiayi, an independent developer, and I built GeoUnpack. Not affi
 ```
 Cara convert KML atau KMZ dari Google Earth / Google My Maps ke Shapefile (SHP), gratis, langsung di browser: https://geounpack.com/id/
 
-0:05 Buka GeoUnpack (tanpa daftar, tanpa instal, file tidak diunggah)
-0:12 Masukkan file KML: satu layer per folder, titik/garis/poligon dipisah
-0:22 Atribut (nama, deskripsi, ExtendedData) tetap ada
-0:32 Unduh .zip berisi .shp .shx .dbf .prj (WGS84)
+0:06 Buka GeoUnpack (tanpa daftar, tanpa instal, file tidak diunggah)
+0:13 Masukkan file KML: satu layer per folder, titik/garis/poligon dipisah
+0:23 Atribut (nama, deskripsi, ExtendedData) tetap ada
+0:28 Unduh .zip berisi .shp .shx .dbf .prj (WGS84)
 
 Pakai QGIS? Seret file .kml ke peta, klik kanan layer > Export > Save Features As > ESRI Shapefile.
 
