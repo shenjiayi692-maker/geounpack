@@ -15,7 +15,7 @@
 
   // Anonymous usage count (see functions/api/e.js): event name and a short category only.
   const track = (e, d) => { try { navigator.sendBeacon('/api/e', JSON.stringify({ e, d: d || '', p: location.pathname })); } catch (_) { /* ignore */ } };
-  const errKind = (m) => (/memory/i.test(m) ? 'memory' : /valid (KML|GPX)/i.test(m) ? 'bad_kml' : /\.xls files/i.test(m) ? 'old_xls' : /unpacked|damaged/i.test(m) ? 'unpack' : /No geodatabase|raster|No points, lines|No KML file|No \.shp|No waypoints|No longitude/i.test(m) ? 'no_vector' : /companion files/i.test(m) ? 'shp_parts' : /engine/i.test(m) ? 'engine' : 'other');
+  const errKind = (m) => (/memory/i.test(m) ? 'memory' : /tile package/i.test(m) ? 'tiles' : /contains raster data/i.test(m) ? 'raster' : /only the layer settings/i.test(m) ? 'ref_only' : /no shapes in it/i.test(m) ? 'shp_empty' : /valid (KML|GPX)/i.test(m) ? 'bad_kml' : /\.xls files/i.test(m) ? 'old_xls' : /unpacked|damaged/i.test(m) ? 'unpack' : /No geodatabase|raster|No points, lines|No KML file|No \.shp|No waypoints|No longitude/i.test(m) ? 'no_vector' : /companion files/i.test(m) ? 'shp_parts' : /engine/i.test(m) ? 'engine' : 'other');
   // For diagnosing failed opens without knowing the file: its extension and what its first bytes say it really is.
   const extOf = (name) => { const m = /\.([a-z0-9]{1,6})$/i.exec(name); return m ? m[1].toLowerCase() : 'none'; };
   async function signature(file) {
@@ -432,13 +432,18 @@
       }
       viewingSample = sample;
       const okExt = /^(lpkx?|mpkx?|zip|7z|kml|kmz|gpx|shpset|shp|csv|xlsx)$/.test(ext) ? ext : 'other';
-      track('open_ok', sample ? 'sample' : `${okExt}:${sizeBucket(mb)}`);
+      track('open_ok', sample ? 'sample' : `${okExt}:${sizeBucket(mb)}${layers.some((l) => l.rebuilt) ? ':rebuilt-' + [...new Set(layers.flatMap((l) => l.rebuilt || []))].sort().join('-') : ''}`);
       renderLayers();
       panel.hidden = false;
       const geomCount = layers.filter((l) => l.geometryType).length;
       const noPrj = layers.some((l) => l.geometryType && !l.crs);
-      setStatus(`${label}: ${layers.length} ${layers.length === 1 ? 'layer' : 'layers'} found (${geomCount} with geometry). Tick the ones you need, then convert.`
-        + (noPrj ? ' No coordinate system was found (missing .prj file): KML, KMZ and GeoJSON output will assume the coordinates are already longitude/latitude.' : ''), 'ok');
+      setStatus(`${label}: ${layers.length} ${layers.length === 1 ? 'layer' : 'layers'} found (${geomCount} with geometry). Tick the ones you need, then convert.`, 'ok');
+      // missing shapefile parts: say so on its own line, so the map preview's messages don't replace it
+      const rebuiltNote = layers.some((l) => l.rebuilt?.includes('dbf'))
+        ? 'The .dbf file was missing, so there are no attributes: only the shapes and a record number. To keep the attribute table, select the .dbf (and .shx) together with the .shp.'
+        : layers.some((l) => l.rebuilt?.includes('shx')) ? 'The .shx index file was missing and has been rebuilt from the .shp.' : '';
+      const prjNote = noPrj ? 'No coordinate system was found (missing .prj file): KML, KMZ and GeoJSON output will assume the coordinates are already longitude/latitude. If the shapes end up in the wrong place, add the .prj file.' : '';
+      for (const note of [prjNote, rebuiltNote].filter(Boolean).reverse()) { const p = document.createElement('p'); p.className = 'status extra'; p.textContent = note; status.after(p); }
       if (originalKml) {
         // shown in its own line so the map preview's status messages don't replace it
         const p = document.createElement('p');
@@ -456,8 +461,10 @@
     } catch (err) {
       const kind = errKind(err.message);
       track('open_fail', `${kind}:${ext}:${files.length > 1 ? 'set' : await signature(file)}:${sizeBucket(mb)}`);
-      setStatus(err.message + (kind === 'memory' ? '' : ' If you can share this file, we will look into why it does not open:'), 'error');
-      if (kind !== 'memory') addReportLink('file', err.message);
+      // memory limits and packages without vector data are not bugs: no "send us the file"
+      const expected = /^(memory|ref_only|raster|tiles)$/.test(kind);
+      setStatus(err.message + (expected ? '' : ' If you can share this file, we will look into why it does not open:'), 'error');
+      if (!expected) addReportLink('file', err.message);
     }
   }
 

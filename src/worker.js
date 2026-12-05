@@ -53,6 +53,8 @@ function walk(FS, dir, acc) {
       else walk(FS, p, acc);
     } else if (name.toLowerCase().endsWith('.shp')) {
       acc.shps.push(p);
+    } else if (/\.(gpkg|geojson|kml|gpx)$/i.test(name) && !/\/esriinfo\//i.test(p)) {
+      acc.others.push(p);
     }
   }
   return acc;
@@ -112,7 +114,55 @@ function makeRegister(G, result) {
     }
   };
   fn.next = () => i++;
+  fn.count = () => result.length;
+  fn.mark = (from, extra) => { for (let k = from; k < result.length; k++) Object.assign(result[k], extra); };
   return fn;
+}
+
+// A .shx is only an index of the .shp: rebuild it from the .shp record headers.
+function shpRecords(shp) {
+  const v = new DataView(shp.buffer, shp.byteOffset, shp.byteLength);
+  const recs = [];
+  let off = 100;
+  while (off + 8 <= shp.length) {
+    const len = v.getInt32(off + 4, false) * 2; // content length in bytes
+    if (len < 0 || off + 8 + len > shp.length) break;
+    recs.push([off, len]);
+    off += 8 + len;
+  }
+  return recs;
+}
+function buildShx(shp) {
+  const recs = shpRecords(shp);
+  const out = new Uint8Array(100 + 8 * recs.length);
+  out.set(shp.subarray(0, 100));
+  const v = new DataView(out.buffer);
+  v.setInt32(24, out.length / 2, false); // file length in 16-bit words
+  recs.forEach(([o, len], i) => { v.setInt32(100 + i * 8, o / 2, false); v.setInt32(104 + i * 8, len / 2, false); });
+  return { bytes: out, count: recs.length };
+}
+// Without a .dbf there are no attributes; a minimal table with a record number lets GDAL read the shapes.
+function buildDbf(count) {
+  const width = 10;
+  const headerLen = 32 + 32 + 1;
+  const out = new Uint8Array(headerLen + count * (1 + width) + 1);
+  const v = new DataView(out.buffer);
+  const d = new Date();
+  out[0] = 0x03; out[1] = d.getFullYear() - 1900; out[2] = d.getMonth() + 1; out[3] = d.getDate();
+  v.setUint32(4, count, true); v.setUint16(8, headerLen, true); v.setUint16(10, 1 + width, true);
+  const name = 'RECORD';
+  for (let i = 0; i < name.length; i++) out[32 + i] = name.charCodeAt(i);
+  out[32 + 11] = 0x4e; // 'N'
+  out[32 + 16] = width;
+  out[64] = 0x0d;
+  for (let r = 0; r < count; r++) {
+    const at = headerLen + r * (1 + width);
+    out[at] = 0x20;
+    const s = String(r + 1).padStart(width, ' ');
+    for (let i = 0; i < width; i++) out[at + 1 + i] = s.charCodeAt(i);
+  }
+  out[out.length - 1] = 0x1a;
+  return out;
 }
 
 // Copy every part of each shapefile (.shp .shx .dbf .prj .cpg …) next to each other and open it.
@@ -124,11 +174,18 @@ async function registerShapefiles(G, srcFS, shps, base, register) {
     G.Module.FS.mkdirTree(dstDir);
     const parts = srcFS.readdir(dir).filter((n) => n.toLowerCase().startsWith(stem.toLowerCase() + '.'));
     const has = (ext) => parts.some((n) => n.toLowerCase() === `${stem.toLowerCase()}.${ext}`);
-    if (!has('dbf') || !has('shx')) {
-      throw new Error(`${stem}.shp needs its companion files. Select the .shp together with the .shx and .dbf (and .prj) files that have the same name, or put them all in one .zip.`);
-    }
     for (const n of parts) G.Module.FS.writeFile(`${dstDir}/${n}`, srcFS.readFile(`${dir}/${n}`));
-    await register(`${dstDir}/${stem}.shp`, `${stem}.shp`);
+    const shpName = parts.find((n) => n.toLowerCase() === `${stem.toLowerCase()}.shp`) || `${stem}.shp`;
+    const rebuilt = [];
+    if (!has('shx') || !has('dbf')) {
+      const built = buildShx(srcFS.readFile(`${dir}/${shpName}`));
+      if (!built.count) throw new Error(`${stem}.shp has no shapes in it, or it is damaged. Select the .shp together with the .shx and .dbf files that have the same name, or put them all in one .zip.`);
+      if (!has('shx')) { G.Module.FS.writeFile(`${dstDir}/${stem}.shx`, built.bytes); rebuilt.push('shx'); }
+      if (!has('dbf')) { G.Module.FS.writeFile(`${dstDir}/${stem}.dbf`, buildDbf(built.count)); rebuilt.push('dbf'); }
+    }
+    const before = register.count();
+    await register(`${dstDir}/${shpName}`, `${stem}.shp`);
+    if (rebuilt.length) register.mark(before, { rebuilt });
   }
 }
 
@@ -137,6 +194,7 @@ async function openFile(file) {
   await resetSources(G);
 
   progress(`Unpacking ${file.name}…`);
+  const done = new Set();
   const sz = await SevenZip({ locateFile: (f) => `/vendor/${f}`, print: () => {}, printErr: () => {} });
   const buf = new Uint8Array(await file.arrayBuffer());
   sz.FS.writeFile('/in.pkg', buf);
@@ -147,12 +205,20 @@ async function openFile(file) {
   }
   if (!sz.FS.analyzePath('/out').exists) sz.FS.mkdir('/out');
 
-  const found = walk(sz.FS, '/out', { gdbs: [], shps: [] });
+  // archives inside the archive (portal downloads often nest a .zip in a .zip): unpack up to two more levels
+  for (let level = 0; level < 2; level++) {
+    const inner = listFiles(sz.FS, '/out').filter((p) => /\.(zip|7z|lpkx?|mpkx?)$/i.test(p) && !done.has(p));
+    if (!inner.length) break;
+    for (const p of inner) {
+      done.add(p);
+      try { sz.callMain(['x', p, `-o${p}__unpacked`, '-y']); } catch (_) { /* a damaged inner archive is skipped */ }
+    }
+  }
+  const found = walk(sz.FS, '/out', { gdbs: [], shps: [], others: [] });
   const gdbs = dedupe(found.gdbs);
   const shps = dedupe(found.shps);
-  if (!gdbs.length && !shps.length) {
-    throw new Error('No geodatabase or shapefile was found inside this file. If it is a raster or tile package, it is not supported yet.');
-  }
+  const others = found.others;
+  if (!gdbs.length && !shps.length && !others.length) throw new Error(whyNoVector(listFiles(sz.FS, '/out')));
 
   progress('Reading layers…');
   const result = [];
@@ -165,7 +231,40 @@ async function openFile(file) {
     await register(dst, name);
   }
   await registerShapefiles(G, sz.FS, shps, base, register);
+  for (const o of others) {
+    const name = o.split('/').pop();
+    const dst = `${base}/${register.next()}`;
+    G.Module.FS.mkdirTree(dst);
+    G.Module.FS.writeFile(`${dst}/${name}`, sz.FS.readFile(o));
+    try { await register(`${dst}/${name}`, name); } catch (_) { /* not readable as vector data: skip it */ }
+  }
+  if (!result.length) throw new Error(whyNoVector(listFiles(sz.FS, '/out')));
   return result;
+}
+
+function listFiles(FS, dir, acc = []) {
+  for (const name of FS.readdir(dir)) {
+    if (name === '.' || name === '..') continue;
+    const p = `${dir}/${name}`;
+    if (FS.isDir(FS.stat(p).mode)) listFiles(FS, p, acc); else acc.push(p);
+  }
+  return acc;
+}
+
+// Say what the package holds instead of only "nothing found", so people know what to do next.
+function whyNoVector(paths) {
+  const data = paths.filter((p) => !/\/esriinfo\//i.test(p));
+  const has = (re) => data.some((p) => re.test(p));
+  if (has(/\.(tpkx?|vtpk|bundlx?|pbf)$/i) || has(/\/(tile|_alllayers)\//i)) {
+    return 'This is a tile package (map tiles, not editable features). Tile packages are not supported yet: GeoUnpack converts vector layers (points, lines, polygons) and tables.';
+  }
+  if (has(/\.(tiff?|img|jp2|sid|ecw|crf|mrf|dem|asc|bil|dt[0-2])$/i)) {
+    return 'This package contains raster data (imagery or elevation), not vector layers. Raster packages are not supported yet: GeoUnpack converts points, lines, polygons and tables.';
+  }
+  if (has(/\.(lyrx?|mxd|mapx|aprx|pagx)$/i)) {
+    return 'This package contains only the layer settings (symbology) and a link to data stored somewhere else, such as a server, an enterprise geodatabase or the sender\'s computer, not the data itself. Ask the sender to create the package again with the data included.';
+  }
+  return 'No geodatabase or shapefile was found inside this file. If it is a raster or tile package, it is not supported yet.';
 }
 
 // Several loose files picked together, e.g. roads.shp + roads.shx + roads.dbf + roads.prj.
