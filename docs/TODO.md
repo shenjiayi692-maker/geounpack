@@ -44,12 +44,19 @@
 - 11-28 Jiayi 决定：AlternativeTo 不付费插队，留在普通队列。其余按 ①→③ 每周一项，Claude 每次先核实文案和规则还适用，发帖由 Jiayi 点发送。
 - 11-29：Jiayi 已在 QGIS Canada 介绍帖发了自我介绍。下一步：12-6 前后看有没有人回应，1–2 周后决定是否发 1B（月度会议 5 分钟演示）。
 - 11-28：① 的文案 1A 已复核（帖子开放、规则没变），城市已填，另加了法语版，在 other-channels.md。等 Jiayi 用自己的 OSGeo 账号发；发了告诉 Claude，1–2 周后再看要不要发 1B。
-- 日期：2026-11-28 记录
+- 12-05 外链现状和计划（按 PLAYBOOK 6.2 + 哥飞“新站也要做外链、做有用的免费小工具吸引真实外链”）：现在真正算数的引荐域名只有 QGIS Canada 论坛帖 1 个左右；Awesome-Geospatial 被删的理由是“新域名、没有社区、没有开源仓库”。建议顺序（每周 1～2 项，等 Jiayi 确认）：
+  ① 开源一个小仓库（例如把“不用 ArcGIS 解开 .lpk/.mpk 并转 Shapefile”的 7-Zip + ogr2ogr 脚本做成 `esri-package-unpack`，MIT），README 和仓库 Website 链回 geounpack.com（LESSONS 51 的建仓步骤）；有了它再回 awesome-gis/Awesome-Geospatial 提交，正好回应被删的理由。
+  ② GIS Stack Exchange：gis-se-and-forums.md 里 8 条草稿，每周最多 2 条，先发不带链接的（需 Jiayi 确认之前发过几条）。
+  ③ 目录：Product Hunt（哥飞推荐，一次性外链 + 会被很多导航站转录，周末发）；SaaSHub、Uneed、Fazier 提交前先看是否还有免费 dofollow（LESSONS：清单常过时，DevHunt 不做）。AlternativeTo 继续排队。
+  ④ 内容型外链：YouTube 两条视频（描述里的链接要先做频道验证才可点击）；QGIS Canada 1B 演示；图书馆指南页（第 4 项）。
+  ⑤ 不做：PBN、买链接、几个站互相加链。爬虫和垃圾外链不用管（哥飞：谷歌早把它们打入冷宫）。
+- 日期：2026-12-05 更新
 
 ### 7. 相邻格式页面：下一批（等这 10 页收录、有点击后再做）
 - 背景：按选词线《页面路线图-geounpack-2026-11-28》，11-28/11-29 上线了 10 页，正好是 PLAYBOOK 第 5 节“新站先放 10 页”的一批：kml-to-shapefile、kmz-to-shapefile、kmz-to-kml、shapefile-to-kml、shapefile-to-kmz、kml-to-gpx、gpx-to-kml、kml-to-csv、open-kml-file、shapefile-viewer。这些词 CPC 多为 0，价值在于把站做成 GIS 文件一站式入口、带动已有页面。
 - 下一批候选：csv-to-shapefile（170/10，需要读带坐标列的 CSV）、geojson 相关互转、gpx-to-shapefile 等（到时再按 Search Console 出词和选词线数据定）。“mpg to kml”是行车记录仪轨迹，不做。
 - 12-02 注意：12-01 又加了 3 个英文页和 7 个印尼语页，超出了这一批 10 页，见第 9 项。
+- 12-05 新候选（选词线）：kml viewer，Ahrefs KD 10，第一名 kmzview.com 约 600 流量/月，第二名约 140，优先级低于格式互转页。注意站里已有 /open-kml-file/（"How to Open a KML File: View KML Online…"，11-28 上线），意图很接近：12-19 先看 /open-kml-file/ 拿到的查询，如果多是 “kml viewer / view kml online” 类，就改它的标题和 H1 去接这个词（不新建页，避免两页抢同一个词）；如果它只拿到 “how to open kml” 类，再在下一批里新建 /kml-viewer/（KML/KMZ 查看器，重点在地图 + 属性表，和 open-kml-file 的“怎么打开”区分开）。
 - 下一步：12-19 对比时看这 10 页的收录、展示、点击（Search Console 网页表 + site:geounpack.com）。按手册：10 页都收录且有点击再放 20 页；收录差就停下来查。
 - 日期：2026-11-29 更新
 
