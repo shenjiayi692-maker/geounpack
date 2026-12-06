@@ -60,11 +60,11 @@
   },
   {
     "slug": "lpk-to-shapefile",
-    "updated": "2026-11-28",
+    "updated": "2026-12-06",
     "title": "LPK to Shapefile Converter: ArcGIS Layer Package to SHP Online | GeoUnpack",
     "h1": "LPK to Shapefile Converter",
     "description": "Convert .lpk and .lpkx layer packages to Shapefile (.shp) online without ArcGIS. Free, runs in your browser, files are never uploaded.",
-    "lead": "An .lpk file is a compressed package that holds a layer's data (usually a file geodatabase) and its styling. GeoUnpack unpacks it and exports the data as a zipped Shapefile you can open in QGIS, AutoCAD Map 3D, Global Mapper or any GIS.",
+    "lead": "To convert LPK to Shapefile, drop the .lpk or .lpkx below. GeoUnpack unpacks the layer package, finds the data inside (usually a file geodatabase) and exports it as a zipped Shapefile you can open in QGIS, AutoCAD Map 3D, Global Mapper or any GIS.",
     "defaultFormat": "shp",
     "steps": [
       "Drop the .lpk or .lpkx file into the box.",
@@ -99,7 +99,7 @@
         ]
       },
       {
-        "h2": "What changes when you convert to Shapefile",
+        "h2": "What changes from LPK to Shapefile",
         "p": [
           "Shapefile is an old format with hard limits. GeoUnpack applies the usual workarounds and tells you about them:"
         ],
@@ -107,14 +107,15 @@
           "Field names are cut to 10 characters. `POPULATION_2020` becomes `POPULATION` and a second similar field becomes `POPULATI_1`.",
           "Date-and-time fields keep only the date.",
           "Text longer than 254 characters is truncated, and very large whole numbers can lose digits.",
-          "Z values are dropped (`-dim XY`), because mixed 2D/3D geometry makes the export fail.",
+          "Z values are dropped, because mixed 2D/3D geometry makes the export fail.",
+          "Each `.shp` holds one geometry type, so a package with point and polygon layers gives one Shapefile per layer. Each `.shp` and `.dbf` is capped at 2 GB.",
           "The coordinate system is kept as is and written to the `.prj` file; text is stored as UTF-8 with a `.cpg` file."
         ]
       },
       {
         "h2": "Shapefile or GeoPackage?",
         "p": [
-          "If the person or program receiving the data accepts GeoPackage, use it: none of the limits above apply. Pick Shapefile for older software, for upload forms that ask for a zipped shapefile, and for AutoCAD Map 3D or Civil 3D workflows."
+          "If the person or program receiving the data accepts GeoPackage, use it: none of the limits above apply. Pick LPK to Shapefile for older software, for upload forms that ask for a zipped shapefile, and for AutoCAD Map 3D or Civil 3D workflows."
         ]
       }
     ]
@@ -124,7 +125,7 @@
     "title": "LPK to KML Converter: Open ArcGIS Layer Packages in Google Earth | GeoUnpack",
     "h1": "LPK to KML Converter",
     "description": "Turn an ArcGIS .lpk or .lpkx layer package into a KML file you can open in Google Earth. Free online, no ArcGIS, no upload.",
-    "lead": "Got an .lpk but only have Google Earth? GeoUnpack extracts the layer, reprojects it to WGS84 and writes a KML file Google Earth can open.",
+    "lead": "To convert LPK to KML, drop the .lpk or .lpkx below. GeoUnpack extracts the layer, reprojects it to WGS84 and writes a KML file Google Earth can open.",
     "defaultFormat": "kml",
     "steps": [
       "Drop the .lpk or .lpkx file into the box.",
@@ -137,37 +138,45 @@
         "Yes. KML must use WGS84 longitude/latitude, so GeoUnpack reprojects the data automatically from the package's coordinate system."
       ],
       [
-        "Does KML keep the attributes?",
-        "Yes, attributes are stored as extended data and show in the feature balloon in Google Earth."
+        "Can I get a KMZ instead?",
+        "Yes. Choose KMZ in the output list. It contains the same KML, compressed, and opens in Google Earth and Google My Maps."
       ]
     ],
     "subtitle": "Convert ArcGIS layer packages to KML and open them in Google Earth.",
     "from": "LPK",
     "body": [
       {
-        "h2": "How the conversion works",
+        "h2": "How LPK to KML conversion works",
         "p": [
-          "KML only supports latitude and longitude on the WGS84 datum, while layer packages are usually in a projected system such as a UTM zone or State Plane. GeoUnpack reads the layer's coordinate system from the geodatabase and reprojects every vertex to WGS84 (EPSG:4326) before writing the KML, which is why the result lands in the right place in Google Earth."
+          "KML only supports latitude and longitude on the WGS84 datum, while layer packages are usually in a projected system such as a UTM zone or State Plane. GeoUnpack reads the layer's coordinate system from the geodatabase inside the package and reprojects every vertex to WGS84 (EPSG:4326) before writing the KML, which is why the result lands in the right place in Google Earth. If the layer has no coordinate system defined, its coordinates are kept as they are and you get a warning."
         ]
       },
       {
-        "h2": "What to expect in Google Earth",
+        "h2": "What changes from LPK to KML",
         "p": [],
         "list": [
-          "Every attribute is written into the feature's pop-up balloon.",
-          "Colours, line widths and labels from ArcGIS are not carried over; Google Earth applies its default style, which you can change per folder.",
-          "Google Earth Pro on a computer handles tens of thousands of features. Google My Maps is much stricter: about 2,000 features per layer and a 5 MB file limit, so export smaller layers for it.",
-          "KML is verbose. Expect the file to be several times larger than the same data as a Shapefile."
+          "Attributes are written as ExtendedData and appear in each feature's balloon. KML stores them as text, so numbers and dates lose their type.",
+          "A field called `Name` becomes the placemark label in Google Earth.",
+          "The symbology in the package's `.lyr` or `.lyrx` file is not carried over. Google Earth shows its default pins and outlines, which you can change per folder.",
+          "Coded-value domains and subtypes appear as their stored codes, not their descriptions.",
+          "Tables without geometry are added to the download as CSV."
+        ]
+      },
+      {
+        "h2": "Large layers in Google Earth",
+        "p": [
+          "KML is verbose: expect the file to be several times larger than the same data as a Shapefile, and big polygon layers to pan slowly in Google Earth. Choose KMZ in the output list for the same KML zipped into a much smaller file. Google Earth Pro on a computer handles tens of thousands of features; Google My Maps takes about 2,000 features per layer and 5 MB per file."
         ]
       }
-    ]
+    ],
+    "updated": "2026-12-06"
   },
   {
     "slug": "lpk-to-geojson",
     "title": "LPK to GeoJSON Converter Online: Free, No Upload | GeoUnpack",
     "h1": "LPK to GeoJSON Converter",
     "description": "Convert ArcGIS .lpk and .lpkx layer packages to GeoJSON for web maps (Leaflet, Mapbox, deck.gl). Free and private: runs in your browser.",
-    "lead": "GeoJSON is the easiest format for web maps and scripts. GeoUnpack converts the layer inside your .lpk to GeoJSON in WGS84 with six-decimal precision.",
+    "lead": "To convert LPK to GeoJSON, drop the .lpk or .lpkx below. GeoUnpack converts each layer inside to GeoJSON in WGS84 with six-decimal precision, ready for web maps and scripts.",
     "defaultFormat": "geojson",
     "steps": [
       "Drop the .lpk or .lpkx file into the box.",
@@ -188,25 +197,32 @@
     "from": "LPK",
     "body": [
       {
-        "h2": "What the GeoJSON looks like",
+        "h2": "What LPK to GeoJSON output looks like",
         "p": [
-          "The output is one `FeatureCollection` per layer, following RFC 7946: coordinates are longitude, latitude in WGS84, rounded to six decimals (about 10 cm on the ground). Attribute fields become `properties` with their full names, since GeoJSON has no 10-character limit. Single and multi-part geometries are written as multi-part (`MultiPolygon`, `MultiLineString`) so every feature in a layer has the same type, which keeps Leaflet, Mapbox GL and geopandas code simple."
+          "The output is one `FeatureCollection` per layer, following RFC 7946: coordinates are WGS84 with longitude first, then latitude, so a point in Denver is `[-104.9903, 39.7392]`. Layers stored in UTM, State Plane or another projected system are reprojected during export. Attribute fields become `properties` with their full names, since GeoJSON has no 10-character limit. Geometries are written as multi-part types (`MultiPolygon`, `MultiLineString`) so every feature in a layer has the same type, which keeps Leaflet, Mapbox GL and geopandas code simple."
         ]
       },
       {
-        "h2": "When GeoJSON is the wrong choice",
+        "h2": "Precision and file size",
         "p": [
-          "GeoJSON is plain text, so a layer with detailed boundaries can reach hundreds of megabytes and become slow to load in a web map. For large layers export GeoPackage instead, or simplify the geometry afterwards with a tool such as mapshaper. If you need the original projected coordinates rather than WGS84, GeoPackage and Shapefile keep them."
+          "Coordinates are rounded to six decimals, about 10 cm on the ground. GeoJSON is still plain text, so a layer with detailed boundaries can reach hundreds of megabytes and load slowly in a web map. For large layers, export GeoPackage instead, or simplify the geometry afterwards with a tool such as mapshaper. If you need the original projected coordinates rather than WGS84, GeoPackage and Shapefile keep them."
+        ]
+      },
+      {
+        "h2": "Tables and other content in the package",
+        "p": [
+          "Standalone tables in the package have no geometry, so they are delivered as CSV next to the GeoJSON files. The layer's symbology from the `.lyr` or `.lyrx` file is not part of LPK to GeoJSON output; style the data in your web map instead. Raster and tile layers are not converted."
         ]
       }
-    ]
+    ],
+    "updated": "2026-12-06"
   },
   {
     "slug": "lpk-viewer",
     "title": "LPK Viewer: Open .lpk Files Online, Free, No ArcGIS | GeoUnpack",
     "h1": "LPK Viewer",
     "description": "What's inside that .lpk file? Open an ArcGIS layer package in your browser: layer names, attributes, coordinate system and a map preview. Free, nothing uploaded.",
-    "lead": "Find out what's inside an .lpk file in seconds: layer names, feature counts, coordinate system, attributes and a map preview. No ArcGIS licence required.",
+    "lead": "To open an .lpk file, drop it below: this LPK viewer unpacks it in your browser and shows the layer names, feature counts, coordinate system, attributes and a map preview. No ArcGIS licence required.",
     "defaultFormat": "geojson",
     "steps": [
       "Drop the .lpk or .lpkx file into the box.",
@@ -219,15 +235,15 @@
         "An ArcGIS layer package. It bundles a layer's styling (.lyr) with a copy of its data, usually in a file geodatabase, compressed into a single file for sharing."
       ],
       [
-        "How do I open an .lpk in QGIS?",
-        "Extract it with 7-Zip, open the 'v10' or 'v108' folder and drag the .gdb folder into QGIS. Or convert it to Shapefile or GeoPackage here."
+        "Can I keep the data after viewing it?",
+        "Yes. Select a layer and export it to Shapefile, GeoPackage, KML or CSV. The LPK viewer itself does not change or upload the file."
       ]
     ],
     "subtitle": "See the layers, attributes and map inside an .lpk file. No ArcGIS needed.",
     "from": "LPK",
     "body": [
       {
-        "h2": "What the viewer shows",
+        "h2": "What the LPK viewer shows",
         "p": [
           "After you drop a file, GeoUnpack lists every layer and table in the package with:"
         ],
@@ -239,20 +255,26 @@
         ]
       },
       {
+        "h2": "Other ways to open an .lpk file",
+        "p": [
+          "In ArcMap or ArcGIS Pro, double-click the `.lpk`. Without ArcGIS, extract it with 7-Zip (Windows) or Keka (Mac): it is a 7-Zip archive, so renaming it to `.zip` does not help. Inside are version folders such as `v10`, `v105` or `v108`, one per ArcMap version the package supports. Open the highest one, find the folder ending in `.gdb` and drag it onto the QGIS map window."
+        ]
+      },
+      {
         "h2": "Limits of viewing without ArcGIS",
         "p": [
-          "You see the data, not the cartography. The colours, classifications and labels the author set up are stored in the `.lyr` file inside the package, in a format only ArcGIS draws. Raster layers (imagery, elevation) are not shown. If no layers are found, the package probably references data on a server rather than containing a copy; ask the sender to re-create it with the data included."
+          "You see the data, not the cartography. The colours, classifications and labels the author set up are stored in the `.lyr` file inside the package, in a format only ArcGIS draws. Raster layers (imagery, elevation) are not shown, and data stored as `.sdc` (Smart Data Compression, used by some street and reference data) can only be read by ArcGIS. If no layers are found, the package probably references data on a server rather than containing a copy; ask the sender to re-create it with the data included."
         ]
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-06"
   },
   {
     "slug": "open-lpk-without-arcgis",
     "title": "How to Open an LPK File Without ArcGIS: 3 Free Ways | GeoUnpack",
     "h1": "Open an LPK File Without ArcGIS",
     "description": "No ArcGIS licence? Open an .lpk layer package for free: convert it online in your browser, unpack it with 7-Zip and use QGIS, or run GDAL. Works on Windows and Mac.",
-    "lead": "You don't need an ArcGIS licence to get the data out of an .lpk. Use the tool below, or follow one of the free manual methods further down.",
+    "lead": "To open an LPK file without ArcGIS, drop it into the tool below and export the layers, or extract it with 7-Zip (Keka on Mac), open the highest version folder such as v108 and drag the .gdb folder into QGIS.",
     "defaultFormat": "shp",
     "steps": [
       "Easiest: drop the .lpk below and export to Shapefile, GeoPackage or KML.",
@@ -277,7 +299,7 @@
     "from": "LPK",
     "body": [
       {
-        "h2": "Method 1: convert it in the browser",
+        "h2": "Method 1: open the LPK file without ArcGIS, in your browser",
         "p": [
           "Drop the file into the tool at the top of this page. It lists the layers, previews them and exports Shapefile, GeoPackage, GeoJSON, KML or CSV. Nothing is installed and nothing is uploaded. This is the quickest route if you only need the data once."
         ]
@@ -285,7 +307,7 @@
       {
         "h2": "Method 2: unpack it with 7-Zip and open it in QGIS",
         "p": [
-          "An `.lpk` is a 7-Zip archive. Install the free 7-Zip (Windows) or Keka (Mac), right-click the file and extract it. Renaming it to `.zip` does not help: Windows reports “The Compressed (zipped) Folder … is invalid”, because the built-in zip tools expect zip compression; recent Windows 11 versions can open it if you rename it to `.7z`. Inside, open the version folder with the highest number (for example `v108`) and find the folder ending in `.gdb`. In QGIS, drag that folder onto the map window, or use Layer › Add Layer › Add Vector Layer with source type Directory."
+          "An `.lpk` is a 7-Zip archive. Install the free 7-Zip (Windows) or Keka (Mac), right-click the file and extract it. Renaming it to `.zip` does not help: Windows reports “The Compressed (zipped) Folder … is invalid”, because the built-in zip tools expect zip compression. Inside, open the version folder with the highest number (`v108` for ArcMap packages, `p30` for ArcGIS Pro `.lpkx`) and find the folder ending in `.gdb`. In QGIS, drag that folder onto the map window, or use Layer › Add Layer › Add Vector Layer with source type Directory. Raster data and `.sdc` files cannot be opened this way."
         ]
       },
       {
@@ -297,18 +319,18 @@
       {
         "h2": "What about ArcGIS Online or ArcGIS Earth?",
         "p": [
-          "You can upload a layer package to ArcGIS Online as an item, but that only stores it so others can download it into ArcGIS desktop software; it is not drawn on a web map. In practice the three methods above are the ones that work without a licence."
+          "You can upload a layer package to ArcGIS Online as an item, but that only stores it so others can download it into ArcGIS desktop software; it is not drawn on a web map. In practice the three methods above are the ways to open an LPK file without ArcGIS."
         ]
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-06"
   },
   {
     "slug": "open-lpk-in-qgis",
     "title": "Open an LPK File in QGIS: 2 Free Ways (Step by Step) | GeoUnpack",
     "h1": "Open an LPK File in QGIS",
     "description": "QGIS can't open .lpk files directly. Convert the layer package to GeoPackage in your browser in one step, or unpack it with 7-Zip and load the .gdb. Both methods explained.",
-    "lead": "QGIS doesn't recognise .lpk or .mpk files, but the data inside is a normal file geodatabase. Convert it to GeoPackage with the tool above and drag the result into QGIS, or unpack it by hand with the steps below.",
+    "lead": "To open an LPK file in QGIS, extract the .lpk with 7-Zip or Keka, go into the highest version folder (such as v108) and drag the .gdb folder onto the QGIS map. Or skip the unpacking: convert it to GeoPackage with the tool above and drag the .gpkg in.",
     "defaultFormat": "gpkg",
     "steps": [
       "Fastest: drop the .lpk above, choose GPKG and click Convert & download. Drag the .gpkg into QGIS.",
@@ -372,35 +394,36 @@
     "from": "LPK",
     "body": [
       {
-        "h2": "The manual way, step by step",
+        "h2": "Open an LPK in QGIS by hand, step by step",
         "p": [],
         "list": [
           "Install 7-Zip (Windows) or Keka (Mac). Right-click the `.lpk` or `.mpk` and extract it. Renaming to `.zip` does not work: Windows answers “The Compressed (zipped) Folder … is invalid”, because the package is a 7-Zip archive.",
-          "Open the extracted folder. You will see `esriinfo`, a `.lyr` or `.mxd` file, and version folders such as `v10` and `v108`. Go into the highest version.",
+          "Open the extracted folder. You will see `esriinfo`, a `.lyr` or `.mxd` file, and version folders such as `v10` and `v108` (ArcMap packages) or `p20` and `p30` (ArcGIS Pro `.lpkx`). Go into the highest version.",
           "Find the folder whose name ends in `.gdb`. That is the file geodatabase.",
           "In QGIS choose Layer › Add Layer › Add Vector Layer, set Source type to Directory, pick OpenFileGDB, browse to the `.gdb` folder and click Add. Or simply drag the `.gdb` folder onto the QGIS window.",
           "Tick the layers you want in the dialog that appears."
         ]
       },
       {
-        "h2": "Common problems",
+        "h2": "Common problems when you open an LPK in QGIS",
         "p": [],
         "list": [
           "“Invalid Data Source: … is not a valid or recognized data source”: you selected a file inside the `.gdb` folder instead of the folder itself, or dragged in the `.lpk` itself. QGIS needs the extracted `.gdb` folder.",
           "Every layer appears twice: you loaded the geodatabases from two version folders. Use only the newest.",
           "Layers load but are empty or missing: the package references data that was not included, or the layer is a raster.",
+          "Data stored as `.sdc` (Smart Data Compression) does not open in QGIS or GeoUnpack; only ArcGIS reads it.",
           "The `.lyr` file does nothing in QGIS: it is Esri's symbology format. You will need to style the layer again."
         ]
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-06"
   },
   {
     "slug": "error-reading-package-contents",
     "title": "Error Reading Package Contents (LPK/MPK): What to Try | GeoUnpack",
     "h1": "“Error Reading Package Contents”",
     "description": "ArcMap says “Invalid package. Error reading package contents.” when opening an .lpk or .mpk? See the usual causes, and get the data out in your browser without ArcGIS.",
-    "lead": "This message comes from the ArcGIS package handler, not from the data itself. Drop the package below: GeoUnpack opens it without the ArcGIS file handler and lists the layers inside.",
+    "lead": "“Error reading package contents” comes from the ArcGIS package handler, not from the data itself. Drop the package below: GeoUnpack opens it without the ArcGIS file handler and lists the layers inside.",
     "subtitle": "ArcGIS won’t open the package? Check the causes below, or extract the layers here.",
     "from": "ANY",
     "defaultFormat": "gpkg",
@@ -426,7 +449,7 @@
     ],
     "body": [
       {
-        "h2": "What the message means",
+        "h2": "What “Error reading package contents” means",
         "p": [
           "In ArcMap (ArcGIS Desktop) the exact text is usually `Invalid package` followed by `Error reading package contents.` It appears when the ArcGIS package handler (`ArcGISFileHandler.exe`) cannot unpack a layer or map package. Esri’s support articles name several causes: the package was made in a newer ArcGIS version, or one with service packs the recipient lacks; the unpacking folder is not writable or the Documents folder is redirected; or, in ArcMap 10.8.2, Windows Security’s Controlled folder access blocks the handler. Note also that ArcMap cannot open the newer .lpkx and .mpkx packages from ArcGIS Pro at all."
         ],
@@ -445,19 +468,19 @@
       {
         "h2": "What GeoUnpack can and cannot fix",
         "p": [
-          "GeoUnpack does not use the ArcGIS handler. It opens the package as a 7-Zip archive and reads the file geodatabase or shapefiles inside with GDAL, so version mismatches, blocked handlers and folder settings don’t matter. It cannot help when the download is truncated or corrupted, when the package holds only rasters or tiles, or when the package only references data on a server or enterprise geodatabase instead of including it: in that case the data simply isn’t in the file."
+          "GeoUnpack does not use the ArcGIS handler. It opens the package as a 7-Zip archive, takes the newest version folder (such as `v108` in ArcMap packages or `p30` in ArcGIS Pro packages) and reads the file geodatabase or shapefiles inside with GDAL, so version mismatches, blocked handlers and folder settings don’t matter. It cannot help when the download is truncated or corrupted, when the package holds only rasters, tiles or `.sdc` data, or when it only references data on a server or enterprise geodatabase: in that case the data simply isn’t in the file, and GeoUnpack tells you which case it found."
         ],
         "list": []
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-06"
   },
   {
     "slug": "qgis-gdb-not-a-valid-data-source",
     "title": "QGIS: GDB “Is Not a Valid or Recognized Data Source” Fix | GeoUnpack",
     "h1": "QGIS: “Is Not a Valid or Recognized Data Source”",
     "description": "QGIS says a .gdb or .lpk “is not a valid or recognized data source”? Learn the common causes, the right way to add a file geodatabase, and a browser converter to GeoPackage.",
-    "lead": "QGIS shows this message when no driver can read what you gave it. Often the fix is just choosing the .gdb folder the right way; if not, convert the data to GeoPackage below and drag that into QGIS.",
+    "lead": "QGIS says a .gdb “is not a valid or recognized data source” when no driver can read what you gave it. Often the fix is just choosing the .gdb folder the right way; if not, convert the data to GeoPackage below and drag that into QGIS.",
     "subtitle": "QGIS won’t load the geodatabase or package? Check the causes, or convert it to GeoPackage here.",
     "from": "GDB",
     "defaultFormat": "gpkg",
@@ -490,11 +513,11 @@
         "list": []
       },
       {
-        "h2": "Common causes",
+        "h2": "Why QGIS says “not a valid or recognized data source”",
         "p": [],
         "list": [
           "You picked a file inside the `.gdb` folder (such as a `.gdbtable`), or used the File source type. Use Layer › Add Layer › Add Vector Layer, set Source type to Directory, choose OpenFileGDB and select the `.gdb` folder itself.",
-          "You dragged in an `.lpk`, `.mpk` or a `.zip` that wraps the folder in another folder. QGIS needs the extracted `.gdb`.",
+          "You dragged in an `.lpk`, `.mpk` or a `.zip` that wraps the folder in another folder. QGIS needs the extracted `.gdb`, which in a package sits inside a version folder such as `v108` or `p30`.",
           "The geodatabase holds raster datasets. GDAL, which QGIS uses, reads file geodatabase rasters only from version 3.7; check Help › About for your GDAL version.",
           "On macOS, a QGIS bug report (#18178) describes this error for a `.gdb` on an external exFAT drive that opened after copying it to another drive.",
           "The folder is incomplete, for example copied without all its files, or still being synced."
@@ -508,14 +531,14 @@
         "list": []
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-06"
   },
   {
     "slug": "compressed-zipped-folder-is-invalid-lpk",
     "title": "“Compressed (Zipped) Folder Is Invalid” for LPK or MPK Files | GeoUnpack",
     "h1": "“The Compressed (Zipped) Folder Is Invalid” for .lpk and .mpk",
     "description": "Renamed an .lpk or .mpk to .zip and Windows says the compressed (zipped) folder is invalid? These packages are 7-Zip archives. Open them with 7-Zip or convert them in your browser.",
-    "lead": "Esri layer and map packages are usually 7-Zip archives, not zip files, so renaming them to .zip makes Windows refuse them. Drop the original file below to get the layers out without renaming anything.",
+    "lead": "Windows says “the Compressed (zipped) Folder is invalid” because Esri layer and map packages are usually 7-Zip archives, not zip files. Drop the original file below to get the layers out without renaming anything.",
     "subtitle": "Windows won’t open the renamed package? Drop the original file here instead.",
     "from": "ANY",
     "defaultFormat": "shp",
@@ -547,11 +570,20 @@
         "list": []
       },
       {
-        "h2": "Why renaming to .zip doesn’t work",
+        "h2": "Why the Compressed (zipped) Folder is invalid for packages",
         "p": [
           "A zip file starts with the bytes `PK`; the layer and map packages we have tested start with `7z`, the signature of a 7-Zip archive. A post on the Esri Community Python blog reached the same conclusion for an ArcGIS Pro `.lpkx`, and a commenter notes that Esri uses zip for some other package types. Explorer’s “Compressed (zipped) Folder” feature only understands zip, so it calls the file invalid even though nothing is wrong with it. The same message can also appear for a real zip whose paths are too long for Windows; 7-Zip handles that case too."
         ],
         "list": []
+      },
+      {
+        "h2": "Opening the package with 7-Zip instead",
+        "p": [],
+        "list": [
+          "Only the built-in Windows zip tool says the Compressed (zipped) Folder is invalid; 7-Zip reads the package as it is. Install it, right-click the `.lpk` or `.mpk` and choose 7-Zip › Extract Here. Keka does the same on a Mac.",
+          "Open the version folder with the highest number: `v10` to `v108` in ArcMap packages, `p20` or `p30` in ArcGIS Pro `.lpkx` and `.mpkx`.",
+          "Drag the folder ending in `.gdb` onto the QGIS map. Raster data and `.sdc` files inside cannot be read outside ArcGIS."
+        ]
       },
       {
         "h2": "What GeoUnpack can and cannot fix",
@@ -561,15 +593,15 @@
         "list": []
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-06"
   },
   {
     "slug": "lpkx-to-shapefile",
-    "updated": "2026-11-28",
+    "updated": "2026-12-06",
     "title": "LPKX to Shapefile: Convert ArcGIS Pro Layer Packages Online | GeoUnpack",
     "h1": "LPKX to Shapefile Converter",
     "description": "Convert ArcGIS Pro .lpkx layer packages to Shapefile, GeoPackage or GeoJSON online. No ArcGIS Pro needed, files are not uploaded.",
-    "lead": ".lpkx is the ArcGIS Pro version of the layer package. GeoUnpack reads the vector layers inside and exports them to Shapefile or other formats.",
+    "lead": "To convert LPKX to Shapefile, drop the ArcGIS Pro .lpkx below. GeoUnpack reads the vector layers inside and exports each one as a zipped Shapefile, or to GeoPackage, GeoJSON or KML.",
     "defaultFormat": "shp",
     "steps": [
       "Drop the .lpkx file into the box.",
@@ -596,17 +628,26 @@
         ]
       },
       {
-        "h2": "Things to know before converting",
+        "h2": "What changes from LPKX to Shapefile",
         "p": [],
         "list": [
           {
-            "text": "ArcGIS Pro layer names and field names are often long. Shapefile cuts field names to 10 characters; choose GeoPackage if you want them intact.",
+            "text": "ArcGIS Pro field names are often long. Shapefile cuts them to 10 characters; choose GeoPackage if you want them intact.",
             "href": "/lpk-to-shapefile/#survey-example",
             "label": "See how two fields with the same prefix appear in a Shapefile."
           },
-          "3D layers lose their Z values in Shapefile export. GeoPackage and GeoJSON keep them.",
+          "Text longer than 254 characters is cut, and date-and-time fields keep only the date.",
+          "In LPKX to Shapefile export, 3D layers lose their Z values. GeoPackage and GeoJSON keep them.",
+          "Each `.shp` holds one geometry type, so every layer becomes its own Shapefile; each `.shp` and `.dbf` is capped at 2 GB.",
+          "The coordinate system is not changed: it goes into the `.prj` file as stored in the package."
+        ]
+      },
+      {
+        "h2": "When an .lpkx has nothing to convert",
+        "p": [],
+        "list": [
           "An `.lpkx` made from a raster, mosaic, scene or tile layer has no vector data to export, and GeoUnpack will tell you so.",
-          "Packages created with “reference all data” contain only pointers to a network drive or enterprise database; ask the author to share it with the data included."
+          "Packages created with “reference all data” contain only the `.lyrx` and pointers to a network drive or enterprise database. GeoUnpack reports that only the layer settings are inside; ask the author to share the package with the data included."
         ]
       }
     ]
@@ -616,7 +657,7 @@
     "title": "MPK Viewer: Open .mpk Map Packages Online, Free | GeoUnpack",
     "h1": "MPK Viewer",
     "description": "Open an ArcGIS .mpk map package in your browser without ArcGIS. See every layer and table, feature counts and a map preview, then export to Shapefile, KML or CSV.",
-    "lead": "A map package bundles a whole map. Several layers and their data. GeoUnpack lists all the layers inside and lets you preview and export them.",
+    "lead": "To open an .mpk file without ArcGIS, drop it below: this MPK viewer unpacks the map package in your browser, lists every layer and table, and previews them on a map. In ArcMap or ArcGIS Pro you simply double-click it.",
     "defaultFormat": "gpkg",
     "steps": [
       "Drop the .mpk or .mpkx file into the box.",
@@ -643,7 +684,13 @@
         ]
       },
       {
-        "h2": "What you can and cannot see",
+        "h2": "How to open an MPK file in QGIS",
+        "p": [
+          "QGIS does not read `.mpk` files directly. Extract the package with 7-Zip (Windows) or Keka (Mac); it is a 7-Zip archive, so renaming it to `.zip` fails. Inside you will find the `.mxd` map document and version folders such as `v10` or `v108`. Open the highest one, find each folder ending in `.gdb` and drag it onto the QGIS map. Raster layers and data stored as `.sdc` (Smart Data Compression) cannot be read outside ArcGIS. If you would rather skip the unpacking, use the MPK viewer above and export the layers to GeoPackage."
+        ]
+      },
+      {
+        "h2": "What you can see in the MPK viewer",
         "p": [],
         "list": [
           "You can see every vector layer, its feature count and coordinate system, and preview it on a map.",
@@ -653,14 +700,14 @@
         ]
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-06"
   },
   {
     "slug": "mpk-to-shapefile",
     "title": "MPK to Shapefile Converter: Extract Layers from ArcGIS Map Packages | GeoUnpack",
     "h1": "MPK to Shapefile Converter",
     "description": "Extract every layer from an ArcGIS .mpk or .mpkx map package and convert it to Shapefile, GeoPackage, KML or CSV. Free online, no ArcGIS.",
-    "lead": "Export the layers of a map package to Shapefiles in one go. Each layer is exported to its own folder inside a single .zip download.",
+    "lead": "To convert MPK to Shapefile, drop the .mpk or .mpkx below and tick the layers you need. Each layer is exported as its own Shapefile, all in a single .zip download.",
     "defaultFormat": "shp",
     "steps": [
       "Drop the .mpk or .mpkx file into the box.",
@@ -681,7 +728,7 @@
     "from": "MPK",
     "body": [
       {
-        "h2": "Exporting several layers at once",
+        "h2": "Exporting several layers from MPK to Shapefile",
         "p": [
           "Tick as many layers as you need and click Convert. GeoUnpack writes one Shapefile per layer and puts them in a single `.zip`, with one folder per layer holding its `.shp`, `.shx`, `.dbf`, `.prj` and `.cpg` files. Tables without geometry cannot be Shapefiles, so they are added to the same download as CSV."
         ]
@@ -693,19 +740,26 @@
         ]
       },
       {
-        "h2": "Field and value limits",
+        "h2": "MPK to Shapefile field and value limits",
         "p": [
-          "Field names are shortened to 10 characters, date-times keep only the date, and text over 254 characters is cut. The message shown after export reminds you of these."
+          "The message shown after export reminds you of these:"
+        ],
+        "list": [
+          "Field names are shortened to 10 characters, so `INSPECTION_DATE` becomes `INSPECTION`.",
+          "Date-and-time fields keep only the date, and text over 254 characters is cut.",
+          "Z values are dropped, and each `.shp` and `.dbf` is capped at 2 GB.",
+          "Each layer keeps its own coordinate system in its `.prj`. ArcGIS reprojects layers on the fly, so two layers that lined up in the map can still be in different systems after export; check the `.prj` files before combining them."
         ]
       }
-    ]
+    ],
+    "updated": "2026-12-06"
   },
   {
     "slug": "gdb-to-shapefile",
     "title": "GDB to Shapefile Converter: File Geodatabase to SHP Online | GeoUnpack",
     "h1": "GDB to Shapefile Converter",
     "description": "Convert Esri file geodatabase feature classes to Shapefile online. Zip your .gdb folder, drop it in, export. No ArcGIS, no upload.",
-    "lead": "A file geodatabase is a folder, not a single file. Compress the whole .gdb folder to a .zip, drop it below, and export any feature class to Shapefile.",
+    "lead": "To convert GDB to Shapefile, zip the whole .gdb folder, drop it below and export any feature class. A file geodatabase is a folder, not a single file, so the zip keeps its parts together.",
     "defaultFormat": "shp",
     "steps": [
       "Right-click the .gdb folder and compress it to a .zip file.",
@@ -732,10 +786,10 @@
         ]
       },
       {
-        "h2": "What converts and what doesn't",
+        "h2": "What converts from GDB to Shapefile",
         "p": [],
         "list": [
-          "Feature classes, including those inside feature datasets, are listed as layers.",
+          "Feature classes, including those inside feature datasets, are listed as layers. Each has one geometry type, so each becomes exactly one `.shp` with its `.shx`, `.dbf`, `.prj` and `.cpg`.",
           "Standalone tables are listed and export as CSV.",
           "Domains and subtypes are not applied: you get the stored codes, not the descriptions.",
           "Topologies, network datasets, relationship classes and raster datasets are skipped.",
@@ -743,19 +797,34 @@
         ]
       },
       {
-        "h2": "Shapefile limits to keep in mind",
+        "h2": "GDB to Shapefile limits to keep in mind",
         "p": [
-          "Geodatabase field names can be 64 characters; Shapefile allows 10, so long names are shortened. Shapefiles also top out at 2 GB per file and drop the time part of date fields. For anything large or with long field names, GeoPackage is the better target."
+          "A file geodatabase has almost none of the limits of the 1990s Shapefile format, so some things change on the way:"
+        ],
+        "list": [
+          "Field names: up to 64 characters in a geodatabase, 10 in a Shapefile. `OWNER_ADDRESS` and `OWNER_ADDR_2` both shrink to similar names, with `_1` added to tell them apart.",
+          "Text longer than 254 characters is cut, and very large whole numbers can lose digits.",
+          "Date-and-time fields keep only the date.",
+          "Z and M values are dropped; the geometry is written as 2D.",
+          "Each `.shp` and `.dbf` file is capped at 2 GB.",
+          "The coordinate system is not changed: it is written to the `.prj` file exactly as stored in the geodatabase. Text is stored as UTF-8, declared in the `.cpg` file."
+        ]
+      },
+      {
+        "h2": "When to pick GeoPackage instead",
+        "p": [
+          "If the receiving software accepts GeoPackage, it avoids every limit above and keeps all feature classes in one file. Shapefile remains the right choice for older software and for upload forms that ask for a zipped shapefile."
         ]
       }
-    ]
+    ],
+    "updated": "2026-12-06"
   },
   {
     "slug": "gdb-to-kml",
     "title": "GDB to KML Converter: Open File Geodatabases in Google Earth | GeoUnpack",
     "h1": "GDB to KML Converter",
     "description": "Convert feature classes from an Esri file geodatabase to KML for Google Earth. Free online, private, no ArcGIS required.",
-    "lead": "Zip your .gdb folder, drop it below and export any feature class to KML, reprojected to WGS84 for Google Earth.",
+    "lead": "To convert GDB to KML, zip the .gdb folder, drop it below and export any feature class. GeoUnpack reprojects it to WGS84 so it lands in the right place in Google Earth.",
     "defaultFormat": "kml",
     "steps": [
       "Compress the .gdb folder to a .zip.",
@@ -766,37 +835,47 @@
       [
         "Can I make a KMZ?",
         "Yes. Choose KMZ in the output list, or use the GDB to KMZ converter. A KMZ is the same KML compressed into a smaller file."
+      ],
+      [
+        "Will the colours from ArcGIS show in Google Earth?",
+        "No. Only geometry and attributes are converted. Google Earth applies its default style, which you can change per folder."
       ]
     ],
     "subtitle": "Convert file geodatabase feature classes to KML for Google Earth.",
     "from": "GDB",
     "body": [
       {
-        "h2": "From geodatabase to Google Earth",
+        "h2": "How GDB to KML conversion works",
         "p": [
-          "Feature classes in a file geodatabase are usually stored in a projected coordinate system. KML needs WGS84 latitude and longitude, so GeoUnpack reprojects each feature class during export. Zip the `.gdb` folder, drop it in, tick a feature class, choose KML and open the downloaded file in Google Earth."
+          "KML stores only longitude and latitude on WGS84 (EPSG:4326). Feature classes in a file geodatabase are usually in a projected system such as State Plane, UTM or a national grid, so GeoUnpack reads each feature class's coordinate system and reprojects every vertex during export. If a feature class has no coordinate system defined, the coordinates are written unchanged and GeoUnpack warns you; unless they were already longitude and latitude, the data will land in the wrong place, so assign the correct system in a GIS first."
         ]
       },
       {
-        "h2": "Practical tips",
+        "h2": "What changes from GDB to KML",
         "p": [],
         "list": [
-          "Export one feature class per KML file; it keeps Google Earth's Places panel readable.",
-          "Attributes appear in each feature's balloon. Coded-value domains show as codes, not descriptions.",
-          "For Google My Maps, stay under about 2,000 features and 5 MB per file.",
-          "Need a smaller file? Choose KMZ in the output list: it is the same KML, compressed.",
-          "If a feature class has no coordinate system defined, reprojection is not possible; export it as Shapefile and assign the system in a GIS first."
+          "Attributes become ExtendedData. Every field is written into the placemark and shows in the Google Earth balloon, but KML stores the values as text, so numbers and dates are no longer typed.",
+          "A field called `Name` becomes the placemark label in Google Earth's Places panel.",
+          "ArcGIS symbology, labels and layer order are not carried over. Google Earth draws its default pins and outlines; you can restyle each folder there.",
+          "Coded-value domains and subtypes come through as their stored codes (for example `2` instead of `Paved`), not the descriptions.",
+          "Standalone tables have no geometry, so they are added to the download as CSV."
+        ]
+      },
+      {
+        "h2": "Big layers: KML or KMZ?",
+        "p": [
+          "KML is verbose XML, and Google Earth gets slow with large polygon layers such as parcels or soil maps with tens of thousands of detailed shapes. Choose KMZ in the output list to get the same data zipped, usually several times smaller, and export one feature class per file so the Places panel stays readable. Google My Maps is stricter still: about 2,000 features and 5 MB per file. If a layer is still too heavy, simplify it in a GIS before converting."
         ]
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-06"
   },
   {
     "slug": "gdb-to-geojson",
     "title": "GDB to GeoJSON Converter Online: File Geodatabase to GeoJSON | GeoUnpack",
     "h1": "GDB to GeoJSON Converter",
     "description": "Convert Esri file geodatabase feature classes to GeoJSON (WGS84) online. Free, runs in your browser, nothing uploaded.",
-    "lead": "Export feature classes from a zipped .gdb to GeoJSON for web maps, Python or JavaScript.",
+    "lead": "To convert GDB to GeoJSON, zip the .gdb folder, drop it below and export feature classes for web maps, Python or JavaScript. Coordinates are reprojected to WGS84 longitude and latitude.",
     "defaultFormat": "geojson",
     "steps": [
       "Compress the .gdb folder to a .zip.",
@@ -813,25 +892,38 @@
     "from": "GDB",
     "body": [
       {
-        "h2": "What you get",
+        "h2": "What GDB to GeoJSON output looks like",
         "p": [
-          "Each feature class becomes one GeoJSON `FeatureCollection` in WGS84 longitude/latitude with six-decimal precision, as RFC 7946 requires. Field names are kept in full. If you tick several feature classes they are delivered together in one `.zip`, one `.geojson` per feature class."
+          "Each feature class becomes one GeoJSON `FeatureCollection`. RFC 7946, the GeoJSON standard, allows only WGS84 with longitude first and latitude second, so a point in Paris is written `[2.3522, 48.8566]`. Feature classes stored in State Plane, UTM or another projected system are reprojected during export. Field names are kept in full, and geometries are written as multi-part types (`MultiPolygon`, `MultiLineString`) so every feature in a file has the same type. If a feature class has no coordinate system defined, its coordinates are kept as they are and GeoUnpack warns you; such a file is not valid RFC 7946 GeoJSON."
         ]
       },
       {
-        "h2": "Using the result in code",
+        "h2": "Precision and file size",
         "p": [
-          "The files load directly with `L.geoJSON()` in Leaflet, as a `geojson` source in Mapbox GL or MapLibre, and with `geopandas.read_file()` in Python. Geodatabase date fields are written as ISO 8601 strings, and coded-value domains come through as their stored codes. For feature classes with hundreds of thousands of features, GeoJSON gets large and slow; GeoPackage is the better exchange format in that case, and geopandas reads it the same way."
+          "Coordinates are rounded to six decimals, about 10 cm on the ground, which is enough for almost any web map and keeps files smaller. GeoJSON is still plain text: a detailed parcel or boundary layer can reach hundreds of megabytes and load slowly in Leaflet or Mapbox GL. For large feature classes, export GeoPackage instead, or simplify the shapes afterwards with a tool such as mapshaper."
+        ]
+      },
+      {
+        "h2": "Tables without geometry",
+        "p": [
+          "GeoJSON is a format for features with shapes. Standalone tables and attachment tables in the geodatabase have none, so GeoUnpack adds them to the same download as CSV. You can join them back to the GeoJSON in code using their key field. Coded-value domains come through as their stored codes."
+        ]
+      },
+      {
+        "h2": "Using GDB to GeoJSON output in code",
+        "p": [
+          "The files load directly with `L.geoJSON()` in Leaflet, as a `geojson` source in Mapbox GL or MapLibre, and with `geopandas.read_file()` in Python. If you need the original projected coordinates rather than WGS84, export GeoPackage or Shapefile, which keep them."
         ]
       }
-    ]
+    ],
+    "updated": "2026-12-06"
   },
   {
     "slug": "gdb-to-csv",
     "title": "GDB to CSV / Excel: Export File Geodatabase Attribute Tables | GeoUnpack",
     "h1": "GDB to CSV Converter",
     "description": "Export Esri file geodatabase feature classes and tables to CSV you can open in Excel or Google Sheets. Geometry included as WKT. Free, private.",
-    "lead": "Need the attribute table in Excel? Export any feature class or standalone table from a zipped .gdb to CSV. Geometry is added as a WKT column.",
+    "lead": "To convert GDB to CSV, zip the .gdb folder, drop it below and export any feature class or standalone table. You get one CSV per layer with every attribute field, ready for Excel or Google Sheets.",
     "defaultFormat": "csv",
     "steps": [
       "Compress the .gdb folder to a .zip.",
@@ -844,31 +936,37 @@
         "Delete the WKT column in Excel after opening, or ignore it. All attribute columns are kept as they are."
       ],
       [
-        "Accents or special characters look wrong in Excel?",
-        "Open the CSV with Data > From Text/CSV and choose UTF-8 encoding."
+        "Why are the coordinates such large numbers?",
+        "They are in the feature class's own projected system, often feet or metres. Choose Excel (XLSX) for point layers to get longitude and latitude instead."
       ]
     ],
     "subtitle": "Export geodatabase attribute tables to CSV for Excel or Google Sheets.",
     "from": "GDB",
     "body": [
       {
-        "h2": "What the CSV contains",
+        "h2": "What the GDB to CSV file contains",
         "p": [
-          "One row per feature and one column per attribute field, with the field names in the first row. For feature classes, an extra first column named `WKT` holds the geometry as text, for example `POINT (-75.16 39.95)`, in the layer's original coordinate system. Standalone tables have no geometry and export exactly as stored."
+          "One row per feature and one column per attribute field, with the field names in the first row. For feature classes the first column, `WKT`, holds the geometry as text in the layer's original coordinate system: a point in State Plane feet looks like `POINT (2483520.4 241367.9)`, a parcel like `MULTIPOLYGON (((…)))`. Standalone tables have no geometry and export exactly as stored. Coded-value domains and subtypes appear as their stored codes, not their descriptions."
         ]
       },
       {
-        "h2": "Opening it in Excel",
+        "h2": "Need longitude and latitude columns? Choose Excel",
+        "p": [
+          "CSV keeps the original coordinates, which is what you want when the file goes back into a GIS. If you need separate longitude and latitude columns, for example to plot points in a spreadsheet tool, choose Excel (XLSX) instead: point layers are reprojected to WGS84 and get `longitude` and `latitude` columns, while lines and polygons keep their shape as WKT text in a `geometry_wkt` column. A line or polygon cannot be reduced to a single X/Y pair in either format."
+        ]
+      },
+      {
+        "h2": "Opening GDB to CSV output in Excel",
         "p": [],
         "list": [
           "The file is UTF-8. If accented letters look wrong after a double-click, use Data › From Text/CSV in Excel and pick 65001: Unicode (UTF-8).",
-          "Excel shows at most 1,048,576 rows. Larger tables are complete in the file but Excel will not display them all.",
-          "Excel may turn long ID numbers into scientific notation or drop leading zeros; import those columns as Text.",
-          "Polygon WKT can exceed Excel's 32,767-character cell limit. If you only need attributes, delete the `WKT` column or ignore it.",
-          "Coded-value domains appear as codes, not descriptions."
+          "Excel drops leading zeros and turns long IDs into scientific notation: parcel number `00123` becomes `123`. In the import dialog, set those columns to Text.",
+          "Date fields are written as text. Check how Excel reads them, especially if your regional settings put the day first.",
+          "Excel shows at most 1,048,576 rows, and polygon WKT can exceed its 32,767-character cell limit. The file itself is complete; delete the `WKT` column if you only need attributes."
         ]
       }
-    ]
+    ],
+    "updated": "2026-12-06"
   },
   {
     "slug": "mygeodata-alternative",
@@ -949,10 +1047,10 @@
     "h1": "GDB to KMZ Converter",
     "from": "GDB",
     "defaultFormat": "kmz",
-    "updated": "2026-11-21",
+    "updated": "2026-12-06",
     "description": "Convert Esri file geodatabase feature classes to KMZ for Google Earth and Google My Maps. Runs in your browser, nothing uploaded, no ArcGIS needed.",
     "subtitle": "Convert file geodatabase feature classes to compressed KMZ for Google Earth and My Maps.",
-    "lead": "Zip your .gdb folder, drop it below and export any feature class as a .kmz: reprojected to WGS84 and compressed, ready for Google Earth or Google My Maps.",
+    "lead": "To convert GDB to KMZ, zip your .gdb folder, drop it below and export any feature class as a .kmz: reprojected to WGS84 and compressed, ready for Google Earth or Google My Maps.",
     "steps": [
       "Compress the .gdb folder to a .zip.",
       "Drop the .zip into the box.",
@@ -964,31 +1062,33 @@
         "A KMZ is a zip file containing a KML named doc.kml. The content is identical; the KMZ is several times smaller, which matters for e-mail attachments and for Google My Maps' 5 MB import limit."
       ],
       [
-        "Are symbology and labels kept?",
-        "No. GeoUnpack exports the geometry and attributes. Colours and labels from ArcGIS are not carried over; Google Earth applies its default style."
+        "Can I bring the KMZ back into a GIS?",
+        "Yes. QGIS opens .kmz files directly, and ArcGIS Pro has a KML To Layer tool. The attributes come back as text fields."
       ]
     ],
     "body": [
       {
-        "h2": "Why KMZ instead of KML",
+        "h2": "Why GDB to KMZ instead of KML",
         "p": [
-          "KML is verbose XML text, so a detailed polygon layer quickly reaches tens of megabytes. Compressed as KMZ, the same data is typically 5 to 10 times smaller. Google Earth Pro, Google Earth on the web and Google My Maps all open KMZ directly, and it is the format most people mean when they ask for a 'Google Earth file'."
+          "A KMZ is a zip file holding one KML named `doc.kml`, which is exactly what GeoUnpack writes. KML is verbose XML text, so a detailed polygon layer quickly reaches tens of megabytes; zipped, the same data is typically 5 to 10 times smaller. Google Earth Pro, Google Earth on the web and Google My Maps all open KMZ directly, and it is the format most people mean when they ask for a 'Google Earth file'."
         ]
       },
       {
-        "h2": "What happens during the conversion",
+        "h2": "What happens during GDB to KMZ conversion",
         "p": [],
         "list": [
-          "Each feature class is reprojected from its stored coordinate system to WGS84 latitude and longitude, which KML requires.",
-          "All attribute fields are written into the feature's pop-up balloon. Coded-value domains appear as their stored codes.",
-          "Several feature classes are delivered as one .zip containing one .kmz per feature class.",
-          "Feature classes without a defined coordinate system cannot be reprojected; assign one in a GIS first."
+          "Each feature class is reprojected from its stored coordinate system (State Plane, UTM and so on) to WGS84 latitude and longitude, which KML requires.",
+          "All attribute fields are written as ExtendedData and appear in the feature's balloon as text. A field called `Name` becomes the placemark label.",
+          "Coded-value domains and subtypes appear as their stored codes, not their descriptions.",
+          "ArcGIS colours, symbols and labels are not carried over; Google Earth shows its default pins and outlines.",
+          "Several feature classes are delivered as one .zip containing one .kmz per feature class. Standalone tables are added as CSV.",
+          "A feature class without a defined coordinate system cannot be reprojected: its coordinates are kept as they are and GeoUnpack warns you."
         ]
       },
       {
-        "h2": "Importing into Google My Maps",
+        "h2": "Google Earth and My Maps limits",
         "p": [
-          "My Maps accepts at most about 2,000 features per layer and 5 MB per file. For bigger feature classes use Google Earth Pro on a computer, which handles hundreds of thousands of features, or split the data first."
+          "Compression makes the file smaller to send, but Google Earth still has to draw every vertex, so large polygon layers stay slow to pan. My Maps accepts at most about 2,000 features per layer and 5 MB per file. For bigger feature classes use Google Earth Pro on a computer, or split or simplify the data first."
         ]
       }
     ]
@@ -999,10 +1099,10 @@
     "h1": "MPKX File Viewer",
     "from": "MPKX",
     "defaultFormat": "gpkg",
-    "updated": "2026-11-21",
+    "updated": "2026-12-06",
     "description": "Open an ArcGIS Pro .mpkx map package in your browser without ArcGIS Pro. List every layer and table, preview it on a map, export to Shapefile, GeoPackage, KML or CSV.",
     "subtitle": "Open ArcGIS Pro map packages (.mpkx), browse every layer and export the data. No ArcGIS Pro needed.",
-    "lead": "An .mpkx file is a map package created by ArcGIS Pro. It bundles a map and a copy of every layer's data. Drop it below to see the layers inside and export them to formats any GIS can read.",
+    "lead": "To open an .mpkx file without ArcGIS Pro, drop it below: this MPKX viewer unpacks the map package in your browser, lists every layer and table and previews them on a map. In ArcGIS Pro, just double-click it.",
     "steps": [
       "Drop the .mpkx file into the box.",
       "Click Preview on any layer to see it on the map.",
@@ -1010,23 +1110,29 @@
     ],
     "faq": [
       [
-        "What is an .mpkx file?",
-        "A map package from ArcGIS Pro: a 7-Zip archive containing the map definition (.mapx) and the data of every layer, usually in file geodatabases. It replaced ArcMap's .mpk format."
+        "Can I convert an .mpkx to Shapefile or KML?",
+        "Yes. Tick the layers, choose the format and click Convert & download. Several layers come as one .zip."
       ],
       [
-        "How do I open an .mpkx file in ArcGIS Pro?",
-        "Double-click it, or drag it into a Pro project; Pro unpacks it into your Documents\\ArcGIS\\Packages folder. Without ArcGIS Pro, use this viewer to get the data out."
-      ],
-      [
-        "Can I open an .mpkx in ArcMap or QGIS?",
-        "Neither opens it directly. ArcMap cannot read Pro packages at all. For QGIS, export the layers to GeoPackage here, or unpack the .mpkx with 7-Zip and load the .gdb folder inside."
+        "Is the .mpkx uploaded anywhere?",
+        "No. It is unpacked and read inside your browser, up to 150 MB."
       ]
     ],
     "body": [
       {
-        "h2": "What is inside an .mpkx",
+        "h2": "What is an .mpkx file?",
         "p": [
-          "Unpacked, an `.mpkx` holds a `.mapx` file (the map, in JSON), an `esriinfo` folder with metadata, and the data in folders named after the ArcGIS Pro version, such as `p20` or `p30`, plus `commondata`. The data is almost always one or more file geodatabases. GeoUnpack reads them all, keeps only the newest copy when data is duplicated, and lists one row per layer or table."
+          "An `.mpkx` file is an ArcGIS Pro map package: a single file that bundles a whole map and a copy of the data behind every layer, made for sharing. The file type is a 7-Zip archive. Unpacked, it holds a `.mapx` file (the map, in JSON), an `esriinfo` folder with metadata, and the data in folders named after the ArcGIS Pro version, such as `p20` or `p30`, plus `commondata`. The data is almost always one or more file geodatabases. `.mpkx` replaced ArcMap's older `.mpk` format."
+        ]
+      },
+      {
+        "h2": "How to open an .mpkx file",
+        "p": [],
+        "list": [
+          "ArcGIS Pro: double-click it or drag it into a project. Pro unpacks it into your Documents\\ArcGIS\\Packages folder.",
+          "ArcMap: cannot open `.mpkx` packages at all.",
+          "QGIS: extract the `.mpkx` with 7-Zip (Windows) or Keka (Mac), open the `p20` or `p30` folder and drag each folder ending in `.gdb` onto the map.",
+          "No GIS software: drop it into the MPKX viewer above to see the layers and export them to GeoPackage, Shapefile, KML or CSV."
         ]
       },
       {
@@ -1036,9 +1142,9 @@
         ]
       },
       {
-        "h2": "If no layers appear",
+        "h2": "If the MPKX viewer shows no layers",
         "p": [
-          "Some `.mpkx` files reference data on a server or an enterprise geodatabase instead of containing a copy, and some contain only rasters or web layers. GeoUnpack will tell you when it finds no vector data. Ask the sender to re-create the package with the option to include the data."
+          "Some `.mpkx` files reference data on a server or an enterprise geodatabase instead of containing a copy, and some contain only rasters or web layers. GeoUnpack tells you which case it found. Ask the sender to re-create the package with the option to include the data."
         ]
       }
     ]
@@ -1049,10 +1155,10 @@
     "h1": "LPKX File Viewer",
     "from": "LPKX",
     "defaultFormat": "gpkg",
-    "updated": "2026-11-21",
+    "updated": "2026-12-06",
     "description": "Open an ArcGIS Pro .lpkx layer package in your browser: see the layers, attributes and coordinate system on a map, then export to Shapefile, GeoPackage, KML or CSV.",
     "subtitle": "See what's inside an ArcGIS Pro layer package (.lpkx) and export the data. No ArcGIS Pro needed.",
-    "lead": "An .lpkx file is a layer package from ArcGIS Pro: one or more layers plus a copy of their data. Drop it below to see the layers, preview them on a map and export them to a format you can use.",
+    "lead": "To open an .lpkx file without ArcGIS Pro, drop it below: this LPKX viewer unpacks the layer package in your browser, lists its layers and previews them on a map. In ArcGIS Pro you can simply double-click it; ArcMap cannot open .lpkx at all.",
     "steps": [
       "Drop the .lpkx file into the box.",
       "Check the layer list and click Preview to see it on the map.",
@@ -1076,13 +1182,19 @@
         ]
       },
       {
-        "h2": "What you can do with it here",
+        "h2": "Opening an .lpkx in QGIS",
+        "p": [
+          "QGIS cannot read the package itself, only the data inside. Extract the `.lpkx` with 7-Zip (Windows) or Keka (Mac); renaming it to `.zip` makes Windows report the folder as invalid. Open the highest Pro version folder, such as `p30`, find the folder ending in `.gdb` and drag it onto the QGIS map. Or export the layers to GeoPackage here and drag in the single `.gpkg` file."
+        ]
+      },
+      {
+        "h2": "What you can do in the LPKX viewer",
         "p": [],
         "list": [
           "Preview up to 2,000 features of any layer on a map and click them to read attributes.",
-          "Export to GeoPackage for QGIS (keeps long field names and Z values).",
-          "Export to Shapefile for older software, KML or KMZ for Google Earth, GeoJSON for web maps, or CSV for Excel.",
-          "Elevation, imagery and other raster layers inside an .lpkx are not supported yet."
+          "See each layer's geometry type, feature count and coordinate system.",
+          "Export to GeoPackage for QGIS (keeps long field names and Z values), Shapefile for older software, KML or KMZ for Google Earth, GeoJSON for web maps, or CSV for Excel.",
+          "The LPKX viewer does not show elevation, imagery or other raster layers yet, nor packages that only reference data on a server."
         ]
       }
     ]
