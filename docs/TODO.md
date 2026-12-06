@@ -55,7 +55,12 @@
   ③ 目录：Product Hunt（哥飞推荐，一次性外链 + 会被很多导航站转录，周末发）；SaaSHub、Uneed、Fazier 提交前先看是否还有免费 dofollow（LESSONS：清单常过时，DevHunt 不做）。AlternativeTo 继续排队。
   ④ 内容型外链：YouTube 两条视频（描述里的链接要先做频道验证才可点击）；QGIS Canada 1B 演示；图书馆指南页（第 4 项）。
   ⑤ 不做：PBN、买链接、几个站互相加链。爬虫和垃圾外链不用管（哥飞：谷歌早把它们打入冷宫）。
-- 日期：2026-12-05 更新
+- 12-06 执行（Jiayi 要求全部做，并行 agent + Chrome）：
+  ① 开源仓库 `esri-package-unpack`（MIT，26 个测试通过，真实 7-Zip + GDAL 跑通）已在云端工作区准备好；GitHub 新建仓库页已在 Chrome 预填，等 Jiayi 点 Create，之后 Claude 推代码、填 Website 和 Topics。仓库公开后再考虑重新提交 awesome 列表。
+  ② GIS SE：查 API 发现 Jiayi 11-22 已回答 #29501、#64309；本周两条已在 Chrome 填好待发：#470066（无链接，0 个回答，先发）、#12974（带链接，隔天发）。最近 60 天没有新的 lpk/mpk 问题。清单见 `docs/promotion/geounpack/gis-se-2026-12-06.md`。
+  ③ 目录（核实结果和英文文案见 `docs/promotion/geounpack/directories-2026-12.md`）：SaaSHub（已登录，提交框已填网址）、Launching Next（整张表已填好，只差“2+3”人机校验和提交）、Tiny Startups（第 1 步已填网址，后面要注册登录）。Fazier 免费版要在网站页脚放徽章（要改代码，等 Jiayi 决定）；Uneed 免费队列 2027-01-01 才恢复；Product Hunt 链接是 nofollow，低优先，周末发，需要 3–5 张截图；Peerlist、DevHunt、MicroLaunch 跳过。
+  ④ 跟进邮件：5 家图书馆的跟进草稿已在 Gmail 草稿箱（12-06 上午 OpenOlder 对话那边起草）；UNT 11-23 回信转给了 Deborah Caldwell，草稿写给她。Georgia DNR 未回（12-15 再跟进）。QGIS Canada 帖子 12-02 Camilo 回复“very useful”，回帖草稿已写，等 Jiayi 登录 OSGeo 后填入。
+- 日期：2026-12-06 更新
 
 ### 7. 相邻格式页面：下一批（等这 10 页收录、有点击后再做）
 - 背景：按选词线《页面路线图-geounpack-2026-11-28》，11-28/11-29 上线了 10 页，正好是 PLAYBOOK 第 5 节“新站先放 10 页”的一批：kml-to-shapefile、kmz-to-shapefile、kmz-to-kml、shapefile-to-kml、shapefile-to-kmz、kml-to-gpx、gpx-to-kml、kml-to-csv、open-kml-file、shapefile-viewer。这些词 CPC 多为 0，价值在于把站做成 GIS 文件一站式入口、带动已有页面。
