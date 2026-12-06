@@ -1093,10 +1093,10 @@
     "h1": "KML to Shapefile Converter",
     "from": "KML",
     "defaultFormat": "shp",
-    "updated": "2026-11-28",
+    "updated": "2026-12-06",
     "description": "Convert KML to Shapefile (SHP) in your browser. Keeps placemark names, descriptions and ExtendedData attributes, splits points, lines and polygons into separate shapefiles. Files are not uploaded.",
     "subtitle": "Turn a Google Earth or Google My Maps KML into shapefiles for ArcGIS or QGIS. The file never leaves your computer.",
-    "lead": "Drop a .kml (or .kmz) file below. GeoUnpack reads every folder and placemark, shows them on a map, and writes a Shapefile set (.shp, .shx, .dbf, .prj) you can open in ArcGIS, QGIS or any GIS.",
+    "lead": "Convert KML to Shapefile without installing anything: drop a .kml (or .kmz) file below. GeoUnpack reads every folder and placemark, shows them on a map, and writes a Shapefile set (.shp, .shx, .dbf, .prj) you can open in ArcGIS, QGIS or any GIS.",
     "steps": [
       "Drop the .kml file into the box (a .kmz works too).",
       "Check the layers: one per KML folder, split into points, lines and polygons where a folder mixes them.",
@@ -1109,7 +1109,7 @@
       ],
       [
         "Are my KML attributes kept?",
-        "Yes: the placemark name, the description and every ExtendedData field become columns in the .dbf. Shapefile column names are cut to 10 characters and text to 254 characters, so very long HTML descriptions are shortened; export to GeoPackage if you need them whole."
+        "Yes: the placemark name, the description and every ExtendedData field become columns in the .dbf. Text longer than 254 characters, such as long HTML descriptions, is cut; export to GeoPackage if you need it whole."
       ],
       [
         "What coordinate system does the shapefile use?",
@@ -1118,14 +1118,27 @@
     ],
     "body": [
       {
-        "h2": "What gets converted",
+        "h2": "What a KML to Shapefile conversion keeps",
         "p": [
           "Placemarks with points, lines (including GPS tracks) and polygons, the folder they are in, their name, description and ExtendedData values. Altitude is dropped because 2D shapefiles are what most programs expect.",
           "Not converted: styles (colours, icons, line widths), labels, ground overlays and other images, 3D models and network links. A shapefile stores geometry and attributes only; symbology is set again in your GIS."
         ]
       },
       {
-        "h2": "Other ways to convert KML to shapefile",
+        "h2": "How KML folders become shapefiles",
+        "p": [
+          "Each top-level folder in the KML becomes one layer, and any sub-folders inside it are merged into that layer. When Google Earth has wrapped everything in a single outer folder, GeoUnpack looks inside it. Placemarks that sit outside any folder go into a layer named after the file.",
+          "A folder that mixes points, lines and polygons gives up to three shapefiles. A placemark whose MultiGeometry mixes types is split the same way, with its attributes copied to each part. Every shapefile comes with a .cpg file that marks the text as UTF-8 so accents and non-Latin names survive."
+        ]
+      },
+      {
+        "h2": "KML to SHP: field names to expect",
+        "p": [
+          "Shapefile column names can be at most 10 characters, so the KML “description” field arrives as “descriptio”, and long ExtendedData names are cut short. If two names become identical after cutting, the second gets a number, for example “descript_1”."
+        ]
+      },
+      {
+        "h2": "Other ways to convert KML to Shapefile",
         "p": [
           "In QGIS, drag the .kml into the map, then right-click each layer and choose Export > Save Features As > ESRI Shapefile. In ArcGIS Pro, use the KML To Layer tool and then Feature Class To Shapefile. On the command line, GDAL’s `ogr2ogr -f \"ESRI Shapefile\" out.shp in.kml` does the same; mixed geometry types need one command per type."
         ]
@@ -1138,10 +1151,10 @@
     "h1": "KMZ to Shapefile Converter",
     "from": "KMZ",
     "defaultFormat": "shp",
-    "updated": "2026-11-28",
+    "updated": "2026-12-06",
     "description": "Convert a KMZ file from Google Earth or Google My Maps to Shapefile (SHP) in your browser. Unzips the KMZ, keeps names and attributes, splits points, lines and polygons. No upload.",
     "subtitle": "Unzip a Google Earth KMZ and save its placemarks as shapefiles. Everything happens in your browser.",
-    "lead": "A .kmz is a zipped KML: a doc.kml file plus any icons or images it uses. Drop it below and GeoUnpack unzips it, reads the KML inside and converts each folder to a shapefile you can open in ArcGIS or QGIS.",
+    "lead": "A .kmz is a zipped KML: a doc.kml file plus any icons or images it uses. To convert KMZ to Shapefile, drop it below: GeoUnpack unzips it, reads the KML inside and converts each folder to a shapefile you can open in ArcGIS or QGIS.",
     "steps": [
       "Drop the .kmz file into the box.",
       "Preview the layers on the map: one per folder, split by points, lines and polygons.",
@@ -1150,7 +1163,7 @@
     "faq": [
       [
         "Can ArcGIS or QGIS open a KMZ directly?",
-        "QGIS opens most KMZ files by dragging them in. ArcGIS Pro can read them with the KML To Layer tool, which creates a file geodatabase; you then export to shapefile. This page does both steps in one, without installing anything."
+        "QGIS opens most KMZ files by dragging them in. ArcGIS Pro can read them with the KML To Layer tool, which creates a file geodatabase; you then export to shapefile. This page does the KMZ to SHP conversion in one step, without installing anything."
       ],
       [
         "Why does the KMZ give several shapefiles?",
@@ -1165,14 +1178,20 @@
       {
         "h2": "What is inside a KMZ",
         "p": [
-          "Rename a `.kmz` to `.zip` and you will see a `doc.kml` file, often with a `files` or `images` folder for icons and photos. All the map data is in the KML. GeoUnpack reads the main KML (the one at the top level, usually doc.kml) and ignores the images."
+          "Rename a `.kmz` to `.zip` and you will see a `doc.kml` file, often with a `files` or `images` folder for icons and photos. All the map data is in the KML. GeoUnpack reads the main KML (the one at the top level, preferring doc.kml) and ignores the images. Other KML files tucked into sub-folders of the KMZ, and network links that point to data online, are not read."
         ]
       },
       {
-        "h2": "Limits of the Shapefile format",
+        "h2": "How the KMZ to Shapefile conversion splits layers",
         "p": [
-          "Column names are at most 10 characters, text values at most 254 characters, and each file holds one geometry type. If your KMZ has long HTML descriptions or field names, choose GeoPackage instead: it keeps everything and both ArcGIS and QGIS open it.",
-          "The output uses WGS84 longitude/latitude (EPSG:4326), the coordinate system of every KML and KMZ."
+          "Every top-level folder of the KML becomes a layer; sub-folders are merged into it, and placemarks outside any folder form a layer named after the file. A folder with points, lines and polygons is split into up to three shapefiles, such as “Sites (points)” and “Sites (polygons)”. When you export several layers, each shapefile gets its own folder in the downloaded .zip."
+        ]
+      },
+      {
+        "h2": "Shapefile limits to know before you convert KMZ to SHP",
+        "p": [
+          "Column names are at most 10 characters (“description” becomes “descriptio”), text values at most 254 characters, and each file holds one geometry type. Altitude is dropped, because the shapefiles are written in 2D. If your KMZ has long HTML descriptions or field names, choose GeoPackage instead: it keeps everything and both ArcGIS and QGIS open it.",
+          "The output uses WGS84 longitude/latitude (EPSG:4326), the coordinate system of every KML and KMZ, and the .prj file says so."
         ]
       }
     ]
@@ -1183,10 +1202,10 @@
     "h1": "KMZ to KML Converter",
     "from": "KMZ",
     "defaultFormat": "kml",
-    "updated": "2026-11-28",
+    "updated": "2026-12-06",
     "description": "Convert KMZ to KML in your browser: download the original KML inside the KMZ, or a clean KML rebuilt from its placemarks and attributes. No upload, no sign-up.",
     "subtitle": "Get a plain .kml out of a .kmz from Google Earth or Google My Maps. Nothing is uploaded.",
-    "lead": "Some apps and websites accept KML but not KMZ. Drop the .kmz below: you can download the original KML stored inside it unchanged, or a clean KML rebuilt from its placemarks, one file per layer you select.",
+    "lead": "Some apps and websites accept KML but not KMZ. This KMZ to KML converter gives you two choices: download the original KML stored inside the .kmz unchanged, or a clean KML rebuilt from its placemarks, one file per layer you select.",
     "steps": [
       "Drop the .kmz file into the box.",
       "To keep everything as it was (styles, icons, folders), click “download the original KML” in the message that appears.",
@@ -1214,9 +1233,16 @@
         ]
       },
       {
-        "h2": "What the rebuilt KML contains",
+        "h2": "Original or rebuilt: two kinds of KMZ to KML output",
         "p": [
-          "One KML per selected layer with each placemark’s geometry, name, description and ExtendedData attributes, in WGS84 longitude/latitude. Folders with mixed points, lines and polygons are split by type. Styles, overlays and network links are left out."
+          "The original KML is the exact file stored in the KMZ, byte for byte. Styles, folders, descriptions, ground overlays and network links stay as the author wrote them. Icons and photos stay behind in the KMZ, though: the KML points to them by paths like `files/icon.png`, so extract that folder next to the .kml if you need them to show.",
+          "The rebuilt KML is one file per selected layer with each placemark’s geometry, name, description and ExtendedData attributes, in WGS84 longitude/latitude. Each top-level folder becomes a layer, and folders with mixed points, lines and polygons are split by type. Styles, overlays and network links are left out."
+        ]
+      },
+      {
+        "h2": "When a KMZ holds more than one KML",
+        "p": [
+          "A KMZ usually holds a single doc.kml. If there are several KML files, GeoUnpack uses the one at the top level (doc.kml first) for both the map and the original download. To reach the others, rename the .kmz to .zip and open the extra KML files one by one."
         ]
       }
     ]
@@ -1227,10 +1253,10 @@
     "h1": "Shapefile to KML Converter",
     "from": "SHP",
     "defaultFormat": "kml",
-    "updated": "2026-11-28",
+    "updated": "2026-12-06",
     "description": "Convert a shapefile (SHP) to KML for Google Earth or Google My Maps, in your browser. Reprojects to WGS84 from the .prj file and keeps the attributes. No upload.",
     "subtitle": "Open your .shp in Google Earth: select the shapefile’s files (or a .zip of them) and download a KML.",
-    "lead": "A shapefile is several files with the same name. Select the .shp, .shx and .dbf together (plus the .prj if there is one), or drop a .zip that contains them. GeoUnpack reprojects the data to longitude/latitude and writes a KML that Google Earth and Google My Maps open.",
+    "lead": "A shapefile is several files with the same name. To convert a Shapefile to KML, select the .shp, .shx and .dbf together (plus the .prj if there is one), or drop a .zip that contains them. GeoUnpack reprojects the data to longitude/latitude and writes a KML that Google Earth and Google My Maps open.",
     "steps": [
       "Select the shapefile’s files together (.shp, .shx, .dbf, .prj) or drop a .zip of them.",
       "Preview the layer on the map to check it lands in the right place.",
@@ -1239,7 +1265,7 @@
     "faq": [
       [
         "Which files do I need?",
-        "At least the .shp (shapes), .shx (index) and .dbf (attributes). The .prj (coordinate system) is needed to place the data correctly on the globe; .cpg tells the text encoding. Select them all at once, or zip them first."
+        "The .shp holds the shapes and is required. The .dbf holds the attributes and the .shx is an index. If the .shx is missing, GeoUnpack rebuilds it from the .shp; if the .dbf is missing you still get the shapes, but only with a record number instead of attributes. The .prj places the data on the globe; the .cpg gives the text encoding."
       ],
       [
         "My shapefile has no .prj file. Will it work?",
@@ -1252,13 +1278,20 @@
     ],
     "body": [
       {
-        "h2": "Coordinate systems",
+        "h2": "What the Shapefile to KML conversion writes",
         "p": [
-          "KML is always WGS84 longitude/latitude. Shapefiles are often in a projected system such as UTM or a State Plane zone, described in the .prj file. GeoUnpack reads the .prj and reprojects every coordinate with GDAL, so the KML lines up in Google Earth."
+          "One KML per shapefile, with one placemark per feature inside a folder named after the layer. If the attribute table has a column called Name, its value becomes the placemark name, which Google Earth shows as the label; every other column is stored as ExtendedData. Multipart shapes, such as a road in several pieces, stay as one placemark.",
+          "Colours and symbols from ArcGIS or QGIS are not part of a shapefile, so Google Earth draws the KML in its default style. Several shapefiles selected at once, or zipped together, are listed as separate layers."
         ]
       },
       {
-        "h2": "Other ways to do it",
+        "h2": "Coordinate systems in SHP to KML",
+        "p": [
+          "KML is always WGS84 longitude/latitude. Shapefiles are often in a projected system such as UTM or a State Plane zone, described in the .prj file. GeoUnpack reads the .prj and reprojects every coordinate with GDAL, so the KML lines up in Google Earth. Without a .prj, the numbers are written unchanged and a note warns you; if the shapes then appear in the wrong place or not at all, the original was projected and the .prj is needed."
+        ]
+      },
+      {
+        "h2": "Other ways to convert Shapefile to KML",
         "p": [
           "Google Earth Pro can import a shapefile directly (File > Import) and then save it as KML. In QGIS, right-click the layer, Export > Save Features As > Keyhole Markup Language. On the command line: `ogr2ogr -f KML out.kml in.shp`. This page needs no install and works on a Chromebook or a locked-down work computer."
         ]
@@ -1271,10 +1304,10 @@
     "h1": "Shapefile to KMZ Converter",
     "from": "SHP",
     "defaultFormat": "kmz",
-    "updated": "2026-11-28",
+    "updated": "2026-12-06",
     "description": "Convert a shapefile to KMZ for Google Earth and Google My Maps, in your browser. Select the .shp, .shx, .dbf and .prj files or a .zip; attributes are kept. No upload.",
     "subtitle": "Make a compact KMZ from a shapefile, ready for Google Earth or Google My Maps. Nothing is uploaded.",
-    "lead": "Select the shapefile’s files together (.shp, .shx, .dbf and .prj) or drop a .zip containing them. GeoUnpack reprojects the data to longitude/latitude, writes it as KML and zips it into a .kmz, which is smaller and easier to email or upload.",
+    "lead": "To convert a Shapefile to KMZ, select its files together (.shp, .shx, .dbf and .prj) or drop a .zip containing them. GeoUnpack reprojects the data to longitude/latitude, writes it as KML and zips it into a .kmz, which is smaller and easier to email or upload.",
     "steps": [
       "Select the .shp, .shx, .dbf and .prj files together, or drop a .zip of them.",
       "Preview the layer to check its position.",
@@ -1283,7 +1316,7 @@
     "faq": [
       [
         "KMZ or KML: which should I choose?",
-        "Both hold the same data. KMZ is the KML zipped, typically several times smaller, and is what Google Earth saves by default. Choose KML if the app you are sending it to does not accept KMZ."
+        "Both hold the same data. KMZ is the KML zipped, typically several times smaller, and is what Google Earth saves by default, which is why this page converts SHP to KMZ unless you pick KML. Choose KML if the app you are sending it to does not accept KMZ."
       ],
       [
         "How many features can Google My Maps import?",
@@ -1296,15 +1329,16 @@
     ],
     "body": [
       {
-        "h2": "What you get",
+        "h2": "What the Shapefile to KMZ download contains",
         "p": [
-          "A .kmz containing a single doc.kml, with each shape as a placemark and every attribute column as ExtendedData. The coordinates are reprojected from the system in the .prj to WGS84, as KML requires. Multipart shapes stay multipart."
+          "One .kmz per shapefile, each containing a single doc.kml, with every shape as a placemark and every attribute column as ExtendedData. A column called Name becomes the placemark label in Google Earth. The coordinates are reprojected from the system in the .prj to WGS84, as KML requires. Multipart shapes stay multipart. If you convert several shapefiles at once, the .kmz files arrive together in one .zip."
         ]
       },
       {
-        "h2": "When the shapefile will not open",
+        "h2": "SHP to KMZ with missing files",
         "p": [
-          "Make sure the .shp, .shx and .dbf have exactly the same name and are selected together; a .shp on its own cannot be read. If you received a .zip, drop the .zip itself. Shapefiles inside an Esri layer or map package (.lpk, .mpk) work too: drop the package on the home page."
+          "The .shp, .shx and .dbf must have exactly the same name. If you select only the .shp, GeoUnpack still opens it: the .shx index is rebuilt from the .shp, and without the .dbf you get the shapes with a record number but none of the attributes, so add the .dbf if you want them in the KMZ. A note under the status line tells you what was missing.",
+          "Without a .prj, the coordinates are copied unchanged, which is only right if they are already longitude/latitude. If you received a .zip, drop the .zip itself; a zip inside a zip is unpacked too. Shapefiles inside an Esri layer or map package (.lpk, .mpk) work as well: drop the package on the home page."
         ]
       }
     ]
@@ -1315,10 +1349,10 @@
     "h1": "KML to GPX Converter",
     "from": "KML",
     "defaultFormat": "gpx",
-    "updated": "2026-11-29",
+    "updated": "2026-12-06",
     "description": "Convert KML or KMZ from Google Earth or Google My Maps to GPX for GPS devices and hiking apps. Points become waypoints, lines become tracks. Runs in your browser, no upload.",
     "subtitle": "Take a route you drew in Google Earth or My Maps to your GPS or phone app. Nothing is uploaded.",
-    "lead": "Drop a .kml or .kmz below. GeoUnpack reads its placemarks, shows them on a map, and writes a GPX file that Garmin devices, Garmin BaseCamp and outdoor apps such as Gaia GPS, OsmAnd or AllTrails can import.",
+    "lead": "Drop a .kml or .kmz below to convert KML to GPX. GeoUnpack reads its placemarks, shows them on a map, and writes a GPX file that Garmin devices, Garmin BaseCamp and outdoor apps such as Gaia GPS, OsmAnd or AllTrails can import.",
     "steps": [
       "Drop the .kml or .kmz file into the box.",
       "Check the layers: points and lines from each folder are listed separately.",
@@ -1335,7 +1369,7 @@
       ],
       [
         "Can I upload the GPX to Strava or Garmin Connect as an activity?",
-        "Only recorded activities have timestamps, and a KML drawn in Google Earth has none. Use the GPX as a route or course to follow, which these apps and devices support, rather than as a finished activity."
+        "Only recorded activities have timestamps, and the GPX made here has none. Use it as a route or course to follow, which these apps and devices support, rather than as a finished activity."
       ]
     ],
     "body": [
@@ -1346,9 +1380,16 @@
         ]
       },
       {
-        "h2": "Details",
+        "h2": "KML to GPX: waypoints and tracks",
         "p": [
-          "Coordinates stay in WGS84 longitude/latitude, which both formats use. Altitude from the KML is kept when present. Folders that mix points and lines give one GPX of waypoints and one of tracks. Styles (colours, icons) are not part of GPX and are dropped."
+          "Each point placemark becomes a waypoint (`<wpt>`). Each line becomes a track (`<trk>`); a line made of several pieces becomes one track with several segments. Lines are always written as tracks, not GPX routes; many devices and apps can turn a track into a course or route to navigate.",
+          "You get one .gpx per layer: each top-level KML folder is a layer, and a folder that mixes points and lines gives one file of waypoints and one of tracks. Polygon layers cannot be written to GPX, so they are reported and skipped while the other layers still download."
+        ]
+      },
+      {
+        "h2": "What a KML to GPX conversion leaves out",
+        "p": [
+          "Coordinates stay in WGS84 longitude/latitude, which both formats use. Altitude and timestamps are not written to the GPX, even when the KML has them. Styles (colours, icons, line widths) are not part of GPX and are dropped. HTML in descriptions is kept as text, tags included."
         ]
       }
     ]
@@ -1359,10 +1400,10 @@
     "h1": "GPX to KML Converter",
     "from": "GPX",
     "defaultFormat": "kml",
-    "updated": "2026-11-29",
+    "updated": "2026-12-06",
     "description": "Convert GPX tracks, routes and waypoints to KML or KMZ for Google Earth and Google My Maps, in your browser. No upload, no sign-up.",
     "subtitle": "Turn a GPS recording or route into a KML you can view and share in Google Earth. Nothing is uploaded.",
-    "lead": "Drop a .gpx file from a GPS device, Strava, Garmin Connect or a hiking app. GeoUnpack shows its waypoints, tracks and routes on a map and converts them to KML or KMZ, or to Shapefile and GeoJSON for GIS work.",
+    "lead": "Drop a .gpx file from a GPS device, Strava, Garmin Connect or a hiking app to convert GPX to KML. GeoUnpack shows its waypoints, tracks and routes on a map and converts them to KML or KMZ, or to Shapefile and GeoJSON for GIS work.",
     "steps": [
       "Drop the .gpx file into the box.",
       "Preview the waypoints, tracks and routes, each listed as its own layer.",
@@ -1375,7 +1416,7 @@
       ],
       [
         "Are the track times kept?",
-        "No. Each track keeps its name and description, but the timestamps of the track points are not carried into KML. Keep the original GPX if you need the timing, for example to analyse pace or upload it as an activity."
+        "No. When you convert GPX to KML, each track keeps its name and description, but the timestamps of the track points are not carried into KML, so Google Earth's time slider will not replay the trip. A waypoint's own time is kept as an attribute. Keep the original GPX if you need the timing, for example to analyse pace or upload it as an activity."
       ],
       [
         "What about heart rate and other sensor data?",
@@ -1384,13 +1425,20 @@
     ],
     "body": [
       {
-        "h2": "What gets converted",
+        "h2": "What a GPX to KML conversion keeps",
         "p": [
-          "Waypoints become KML points; tracks and routes become lines, one layer each. Multi-segment tracks stay as one multipart line. Elevation is kept when the GPX has it. Everything is in WGS84 longitude/latitude, the coordinate system of both GPX and KML."
+          "Waypoints become KML points; tracks and routes become lines, each in its own layer. A track with several segments (for example after a pause) stays one placemark with several line parts. Elevation is kept as KML altitude when the GPX has it. Everything is in WGS84 longitude/latitude, the coordinate system of both GPX and KML.",
+          "The GPX name becomes the placemark name. Other fields, such as desc, cmt, type and a waypoint's symbol and time, become attributes (ExtendedData) that Google Earth shows in the placemark balloon."
         ]
       },
       {
-        "h2": "Other uses",
+        "h2": "Waypoints, tracks and routes",
+        "p": [
+          "A GPX file can hold three kinds of data. Waypoints are single named places, such as a parking spot or a summit. A track is the breadcrumb trail a device records as you move, usually with a time for every point. A route is a planned list of turn points that a device navigates between, usually without times. GeoUnpack lists them as three layers, Waypoints, Tracks and Routes, so you can convert GPX to KML for just the part you need."
+        ]
+      },
+      {
+        "h2": "Other formats from the same GPX",
         "p": [
           "Choose Shapefile or GeoPackage to bring GPS tracks into ArcGIS or QGIS, or CSV to get waypoint coordinates into a spreadsheet."
         ]
@@ -1403,10 +1451,10 @@
     "h1": "KML to CSV Converter",
     "from": "KML",
     "defaultFormat": "csv",
-    "updated": "2026-11-29",
+    "updated": "2026-12-06",
     "description": "Convert KML or KMZ placemarks to CSV for Excel or Google Sheets: one row per placemark with name, description, attributes and longitude/latitude columns. Runs in your browser.",
     "subtitle": "Get the placemarks from a Google Earth or My Maps file into a spreadsheet. Nothing is uploaded.",
-    "lead": "Drop a .kml or .kmz below. Each layer becomes a CSV with one row per placemark: its name, description and every ExtendedData attribute, plus X (longitude) and Y (latitude) columns for points.",
+    "lead": "Drop a .kml or .kmz below to convert KML to CSV. Each layer becomes a CSV with one row per placemark: X (longitude) and Y (latitude) columns for points, then its name, description and every ExtendedData attribute.",
     "steps": [
       "Drop the .kml or .kmz file into the box.",
       "Check the layers: one per folder, with points, lines and polygons listed separately.",
@@ -1415,7 +1463,7 @@
     "faq": [
       [
         "How are coordinates written?",
-        "Point layers get two columns, X (longitude) and Y (latitude), in decimal degrees. Lines and polygons get one WKT column describing the whole shape, for example LINESTRING (-73.56 45.50, ...)."
+        "In a KML to CSV export, point layers get two columns, X (longitude) and Y (latitude), in decimal degrees. Lines and polygons get one WKT column describing the whole shape, for example LINESTRING (-73.56 45.50, ...)."
       ],
       [
         "Will accents and non-English text show correctly in Excel?",
@@ -1428,15 +1476,21 @@
     ],
     "body": [
       {
-        "h2": "Typical uses",
+        "h2": "Typical KML to CSV uses",
         "p": [
           "Listing all the stops, sites or customers you pinned in Google My Maps; checking or cleaning attribute values in a spreadsheet; or loading points into another system that accepts CSV with latitude and longitude."
         ]
       },
       {
-        "h2": "What is in the CSV",
+        "h2": "Columns in the KML to CSV output",
         "p": [
-          "The first row holds the column names: name, description, then each ExtendedData field, then X and Y for points. HTML in descriptions is kept as text. Styles, folders and images are not part of the CSV; each folder becomes its own file."
+          "For point layers the first two columns are X (longitude) and Y (latitude), followed by name, description and one column per ExtendedData field. Line and polygon layers start with a WKT column instead. HTML in descriptions is kept as text, tags included, and values are written as they appear in the KML. Styles and images are not part of the CSV."
+        ]
+      },
+      {
+        "h2": "Why one KML gives several CSV files",
+        "p": [
+          "Each top-level folder of the KML becomes its own CSV, named after the folder. A folder that mixes points with lines or polygons is split into separate files, because points get X/Y columns while shapes need WKT. When you convert more than one layer, the CSV files come together in a .zip, one folder per file. For a single list of all points, tick only the point layers."
         ]
       }
     ]
@@ -1447,10 +1501,10 @@
     "h1": "How to Open a KML File",
     "from": "KML",
     "defaultFormat": "shp",
-    "updated": "2026-11-29",
+    "updated": "2026-12-06",
     "description": "Open a KML or KMZ file online and see it on a map, with every placemark's attributes, or open it in Google Earth, My Maps or QGIS. Free, no install, no upload.",
-    "subtitle": "See what is in a .kml or .kmz right now, on any computer, and convert it if you need another format.",
-    "lead": "Drop the .kml or .kmz below to see it on a map in your browser: every folder becomes a layer, and clicking a placemark shows its name, description and attributes. Nothing is uploaded. If you need it in another program, convert it to Shapefile, GeoJSON, GPX or CSV.",
+    "subtitle": "Open a KML file in Google Earth, Google My Maps or QGIS, or see what is in a .kml or .kmz right now, in this browser tab.",
+    "lead": "To open a KML file you can use Google Earth Pro, Google Earth on the web, Google My Maps or QGIS, or just drop the .kml or .kmz below to see it on a map in your browser: every folder becomes a layer, and clicking a placemark shows its name, description and attributes. Nothing is uploaded. If you need it in another program, convert it to Shapefile, GeoJSON, GPX or CSV.",
     "steps": [
       "Drop the .kml or .kmz into the box.",
       "Click a layer's Preview to see it on the map, then click a placemark to read its attributes.",
@@ -1459,7 +1513,7 @@
     "faq": [
       [
         "What program opens KML files?",
-        "Google Earth Pro (free desktop app: File > Open), Google Earth on the web (Projects > Import KML file), Google My Maps (Import), and GIS software such as QGIS or ArcGIS Pro. This page works in any browser without installing anything."
+        "Google Earth Pro (free desktop app), Google Earth on the web, Google My Maps, and GIS software such as QGIS or ArcGIS Pro. This page works in any browser without installing anything."
       ],
       [
         "What is the difference between KML and KMZ?",
@@ -1472,15 +1526,26 @@
     ],
     "body": [
       {
-        "h2": "What a KML file is",
-        "p": [
-          "KML (Keyhole Markup Language) is a text file in XML that Google Earth uses for placemarks, paths, shapes and their styles. You can open it in a text editor to see the raw content, but a map viewer is much easier to read."
+        "h2": "How to open a KML file in Google Earth, My Maps or QGIS",
+        "p": [],
+        "list": [
+          "Google Earth Pro: File > Open and pick the .kml or .kmz. It appears under Temporary Places; right-click it and choose Save to My Places to keep it.",
+          "Google Earth on the web: open Projects, create a new project and choose Import KML file from computer.",
+          "Google My Maps: create a map, click Import under a layer and choose the file. My Maps takes about 2,000 features per layer.",
+          "QGIS: drag the file into the map. When the KML has several folders, QGIS asks which ones to add, and each comes in as its own layer.",
+          "ArcGIS Pro: run the KML To Layer tool, which copies the data into a file geodatabase."
         ]
       },
       {
-        "h2": "Opening KML on a work or school computer",
+        "h2": "What a KML file is",
         "p": [
-          "If you cannot install Google Earth Pro, drop the file here: it is read by your browser and never sent to a server, which also matters for files with private locations."
+          "KML (Keyhole Markup Language) is a text file in XML that Google Earth uses for placemarks, paths, shapes and their styles. You can open KML files in a text editor to see the raw content, but a map viewer is much easier to read. A .kmz is the same KML zipped, sometimes with icons and photos."
+        ]
+      },
+      {
+        "h2": "Open KML files on a work or school computer",
+        "p": [
+          "If you cannot install Google Earth Pro, drop the file here: it is read by your browser and never sent to a server, which also matters for files with private locations. The layer list shows how many points, lines and polygons each folder holds, and the map draws up to 2,000 features per layer."
         ]
       }
     ]
@@ -1491,10 +1556,10 @@
     "h1": "Shapefile Viewer",
     "from": "SHP",
     "defaultFormat": "kml",
-    "updated": "2026-11-29",
+    "updated": "2026-12-06",
     "description": "View a shapefile online: see the shapes on a map and click to read attributes, without ArcGIS or QGIS. Select the .shp, .shx, .dbf and .prj files or a .zip. No upload.",
     "subtitle": "Look inside a shapefile in your browser: map, attributes and layer details. Nothing is installed or uploaded.",
-    "lead": "Select the shapefile's files together (.shp, .shx, .dbf and .prj) or drop a .zip that contains them. GeoUnpack draws it on a map, lists the number of features, the geometry type, the coordinate system and the fields, and shows a feature's attributes when you click it.",
+    "lead": "This shapefile viewer works in your browser: select the shapefile's files together (.shp, .shx, .dbf and .prj) or drop a .zip that contains them. GeoUnpack draws it on a map, lists the number of features, the geometry type, the coordinate system and the fields, and shows a feature's attributes when you click it.",
     "steps": [
       "Select the .shp, .shx, .dbf and .prj files together, or drop a .zip of them.",
       "Read the layer details (features, geometry, coordinate system, fields), then click Preview.",
@@ -1502,8 +1567,8 @@
     ],
     "faq": [
       [
-        "Why can't I open just the .shp file?",
-        "A shapefile is a set of files with the same name: .shp holds the shapes, .shx the index, .dbf the attribute table and .prj the coordinate system. All of them are needed to read it correctly, so select them together or zip them."
+        "Can I open just the .shp file?",
+        "Yes, but you see less. GeoUnpack rebuilds a missing .shx index from the .shp, so the shapes still appear. Without the .dbf there are no attributes, only a record number, and without the .prj the location is unknown. Select all the files together for the full picture."
       ],
       [
         "How many features can it show?",
@@ -1516,9 +1581,23 @@
     ],
     "body": [
       {
-        "h2": "What you can check here",
+        "h2": "Which files to select in the shapefile viewer",
         "p": [
-          "Whether a shapefile you received is the area you expect, how many features it has, what the attribute columns are called and what values they hold, and which coordinate system it uses. That is often all you need before deciding whether to open it in a full GIS."
+          "A shapefile is a set of files with the same name. Select them together in the file dialog (Ctrl-click on Windows, Cmd-click on a Mac), or drop a .zip of the folder; a zip inside a zip works too."
+        ],
+        "list": [
+          ".shp: the shapes. Required.",
+          ".shx: the index. Rebuilt from the .shp if it is missing.",
+          ".dbf: the attribute table you see when you click a shape.",
+          ".prj: the coordinate system, shown in the layer list (for example EPSG:32618).",
+          ".cpg: the text encoding, so accented names display correctly.",
+          ".sbn, .sbx and .shp.xml: optional, not needed to view the data."
+        ]
+      },
+      {
+        "h2": "What the shapefile viewer shows",
+        "p": [
+          "Whether a shapefile you received is the area you expect, how many features it has, whether it holds points, lines or polygons, what the attribute columns are called and what values they hold, and which coordinate system it uses. Several shapefiles selected at once appear as separate layers. That is often all you need before deciding whether to open it in a full GIS."
         ]
       },
       {
