@@ -61,7 +61,7 @@
   ③ 目录（核实结果和英文文案见 `docs/promotion/geounpack/directories-2026-12.md`）：SaaSHub（已登录，提交框已填网址）、Launching Next（整张表已填好，只差“2+3”人机校验和提交）、Tiny Startups（第 1 步已填网址，后面要注册登录）。Fazier 免费版要在网站页脚放徽章（要改代码，等 Jiayi 决定）；Uneed 免费队列 2027-01-01 才恢复；Product Hunt 链接是 nofollow，低优先，周末发，需要 3–5 张截图；Peerlist、DevHunt、MicroLaunch 跳过。
   ④ 跟进邮件：5 家图书馆的跟进草稿已在 Gmail 草稿箱（12-06 上午 OpenOlder 对话那边起草）；UNT 11-23 回信转给了 Deborah Caldwell，草稿写给她。Georgia DNR 未回（12-15 再跟进）。QGIS Canada 帖子 12-02 Camilo 回复“very useful”，回帖草稿已写，等 Jiayi 登录 OSGeo 后填入。
 - 12-06 晚：已完成——GitHub 仓库 https://github.com/shenjiayi692-maker/esri-package-unpack 已公开（代码已推，Website=geounpack.com，12 个 Topics）；GIS SE #470066、#12974 已发（答案 501822、501823）；Launching Next 已提交（编号 194905，等审核邮件）；SaaSHub 已免费提交（下一步在其管理页做域名验证）；Tiny Startups 填完 5 步后发现上架要付 £69（没有免费选项，资料只是“已保存”），按不付费原则放弃；QGIS Canada 给 Camilo 的回复已填好，等 Jiayi 点发送。
-- 12-06 晚续：Fazier 徽章已上线（页脚，宽 120px，隐私页已说明）；Fazier 免费上架还需 Jiayi 先在 Fazier 上给别人的产品写 3 条有用的评论，并且要求网站 DR>0（新站可能还是 0，到时再看），之后在 fazier.com/launch 点 Verify Badge。Product Hunt 草稿已建（名称、标语、描述、Free、标签 Maps/Productivity/Data Visualization、3 张截图、YouTube 视频、作者首评、“I made this”），只差 Logo（用 https://geounpack.com/logo-512.png，12-06 新加）和排期：选一个周六或周日 00:01 PT 发布。
+- 12-06 晚续：Fazier 徽章已上线（页脚，宽 120px，隐私页已说明）；Fazier 免费上架还需 Jiayi 先在 Fazier 上给别人的产品写 3 条有用的评论，并且要求网站 DR>0（新站可能还是 0，到时再看），之后在 fazier.com/launch 点 Verify Badge。Product Hunt 草稿已建，12-06 Jiayi 已填完 Logo 和排期（名称、标语、描述、Free、标签 Maps/Productivity/Data Visualization、3 张截图、YouTube 视频、作者首评、“I made this”），只差 Logo（用 https://geounpack.com/logo-512.png，12-06 新加）和排期：选一个周六或周日 00:01 PT 发布。
 - 原待定：Fazier（要加页脚徽章）、Product Hunt（要截图，周末发）、Uneed（2027-01-01 后）、QGIS Canada 回复 Camilo（等登录 OSGeo）。2 周后（12-20 前后）看 GIS SE 两条有没有追问、Launching Next/SaaSHub/Tiny Startups 是否上线。
 - 日期：2026-12-06 更新
 
@@ -108,6 +108,33 @@
 - 背景：12-02 /lpk-to-shapefile/ 有 4 次小于 1 MB 的 .lpkx 报“没找到矢量数据”，当时的统计看不出包里有什么。12-05 起这类失败会记成 `ref_only`（只有图层样式、数据在别处）、`raster`、`tiles`，或仍是 `no_vector`（真的不认识的结构）。
 - 下一步：12-19 复盘时看分类。如果 `no_vector` 仍有 .lpkx，说明有我们不认识的 ArcGIS Pro 打包结构，需要找样本；如果多是 `ref_only`，考虑在 lpk/lpkx 页面写一段“为什么包里没有数据、怎么让对方带数据打包”。
 - 日期：2026-12-05 记录
+
+### 10. 按哥飞《19 个 SEO 实战技巧》（2026-12-03）做的站内评估（12-06，只评估，改动等 Jiayi 确认；只改现有页面，不新增）
+- 数据：线上页面重新抓过（lpk-to-kml 642 词、gdb-to-kml 595 词，与外部体检 550–820 词一致），逐页统计见 `docs/seo-audit-2026-12-06.md`（本地构建与线上一致）。可收录 39 页，noindex 6 页。
+- 重复文字来源（工具页的共用词占比 45–67%）：底部“Other converters”链接块占共用词 45%（每页约 45 个站内链接，其中 6 个指向 noindex 页、7 个是印尼语标签）；“Supported formats”格式表占 25%；工具界面（格式选择器 8 个长标签、拖放框、信任行）占 13%；页脚占 13%。正文只有约 100–240 词是本页独有的。
+- 目标词：35 个工具页里有 24 页的目标词只出现在 title、H1 和链接块里，正文 0 次；只有 4 页的 H2 含目标词。/mygeodata-alternative/ 正文里一次都没出现 “MyGeodata”；首页 title 不含 H1 “Esri Package Converter”，首页平均排名 27。
+- GSC（过去 28 天，到 12-04）：29 点击、626 展示、平均排名 8.9；收录 27 页（报告到 11-30），未收录 4 个都是跳转网址。11-28 以后上线的 KML 类页和 /id/ 页还没有展示。展示多、点击少：open-lpk-in-qgis 125/1、mpk-viewer 72/3、lpk-viewer 57/3、lpkx-viewer 51/1、open-lpk-without-arcgis 51/0、gdb-to-csv 41/1、mpkx-viewer 33/0、gdb-to-kml 42/0（查询 “gdb to kml” 8、“gdp to kml” 9、“gdb to kml converter” 3，排名约 8）。查询 “mpkx” 34 次展示 0 点击，“mpkx file type” 排名 57，“how to open mpk file” 排名 31。
+- 改动清单（按优先级；都只改现有页面）：
+  - P1 模板层，一次改动影响全站（哥飞第 10、11、12 条）：
+    1. “Other converters”块只链同类页：Esri 包页只列 Esri 包 + 2–3 个 GDB 页；GDB 页只列 GDB 组；KML 组只列 KML 组；完整列表只留在首页。英文页去掉 7 个印尼语标签（顶栏已有 “ID” 链接）和指向 noindex 页的链接。预计每页少 25–35 个链接、约 120–150 个共用词。
+    2. “Supported formats”表只在首页完整显示；其他页只保留本页输入/输出两行，或者把说明文字用 CSS content 输出（第 12 条）。“Vector layers and tables only…” 这类限制说明改写进各页自己的正文里。
+    3. 格式选择器标签缩短为 “SHP”“GeoPackage”“GeoJSON”“KML”“KMZ”“CSV”“Excel”“GPX”，长说明移到 CSS content 或首页；拖放框里的扩展名列表、信任行用 CSS content。
+    4. 页脚：Esri 无关联声明必须保留（CLAUDE.md 规则）；“Open and convert Esri, KML…”“Keep a copy…” 两句可移到 /about/ 或用 CSS content。
+  - P2 有展示的页面先改（GSC 已有数据的）：
+    5. gdb-to-kml：标题、开头说明和一个 H2 直接用 “GDB to KML”；补只属于这一对格式的坑：KML 一律 WGS84，州平面等投影会被重投影；字段变成 ExtendedData 文本；ArcGIS 符号不会带过去，Google Earth 里是默认图钉；大面层在 Google Earth 里很卡，建议 KMZ；属性域/子类型只存代码值。
+    6. open-lpk-in-qgis、open-lpk-without-arcgis、lpk-viewer、lpkx-viewer、mpk-viewer、mpkx-viewer：开头一句直接回答“怎么打开”（QGIS 拖 .gdb、版本文件夹 v10x/p20/p30、.sdc 打不开、栅格不支持）；mpkx-viewer 加一个 H2 解释“What is an .mpkx file”（接 “mpkx”“mpkx file type” 查询）。
+    7. gdb-to-csv：点图层是 X/Y 列，线和面只能是 WKT；Excel 打开 CSV 会吃掉编号前导零、UTF-8；时间字段格式。
+    8. 首页：title 加入 “Esri Package Converter” 或把 H1 改成接近 title 的说法；/mygeodata-alternative/：正文和 H1 里写明 “MyGeodata alternative” 并做对比。
+  - P3 其余格式组合页（每页补 1–2 段独有内容，目标词进开头和 1–2 个 H2）：
+    9. gdb-to-shapefile / lpk-to-shapefile / lpkx-to-shapefile / mpk-to-shapefile：字段名 10 字符截断、文本 254 字符、2 GB 上限、日期丢时间、一个 shp 只能一种几何类型、.prj 坐标系。
+    10. gdb-to-geojson / lpk-to-geojson：RFC 7946 规定 WGS84、经纬度顺序、坐标精度和文件大小、空几何表。
+    11. lpk-to-kml、gdb-to-kmz：同第 5 条，并说明 KMZ 是压缩的 KML。
+    12. KML 组（kml-to-shapefile、kmz-to-shapefile、kmz-to-kml、shapefile-to-kml/kmz、kml-to-gpx、gpx-to-kml、kml-to-csv、open-kml-file、shapefile-viewer）：点线面要分成几个 shp、KML 文件夹变图层、样式丢失、ExtendedData 字段；GPX 的航点/轨迹/航线区别、时间和高程；shapefile 缺 .shx/.dbf 的处理。这组还没展示，等 12-19 数据再动，优先级最低。
+  - P4 印尼语页（第 16 条：按本地搜索词做，不只是翻译）：
+    13. 现在 /id/、/id/kmz-ke-shp/、/id/shp-ke-kml/ 基本是英文页的翻译：正文里 “kml ke shp” 只在一个 H2 出现，另两页正文 0 次；常用词 “convert”“cara convert kml ke shp”“mengubah file KML ke SHP”“shp oss” 都没有；正文多用 “shapefile”，而印尼用户多写 “shp”。只有 /id/shp-polygon-oss/ 是按本地需求（OSS/KKPR）写的。
+    14. 印尼语搜索结果前排是“cara mengubah file KML ke SHP”这类分步教程（QGIS 步骤 + 在线方法 + 常见问题，并提醒不要把敏感数据传到在线工具）。改法：/id/ 开头用 “Cara convert KML ke SHP” 讲清 2–3 步，H2 用 “Cara mengubah file KML ke SHP di QGIS” 和 “Tanpa upload: aman untuk data OSS/KKPR”，正文多用 “SHP”；模板 H2（Cara menggunakan GeoUnpack / Format yang didukung / Konverter lain）随 P1 一起精简。改完请母语者看一遍。
+- 建议顺序：P1（模板，一次提交，跑全部测试）→ 12-19 看数据 → P2 → P3 按每次 3–5 页分批 → P4。一次只动一类，改完 2–4 周回 GSC 看展示、查询词和排名再继续（哥飞：改完回 GSC 观察，不把一次变化直接当原因）。
+- 日期：2026-12-06 记录
 
 ## 最近完成
 - 2026-12-05 打开失败修复（11-24 至 12-04：打开失败 28 次、成功 35 次）：① 只选了 .shp（或缺 .shx/.dbf）不再拒绝，.shx 从 .shp 重建、缺 .dbf 时补一个只有记录编号的属性表，并单独一行提示少了什么（`shp_parts` 4 次，都在 /shapefile-to-kmz/）；② 压缩包里套压缩包会再拆两层，包里的 GeoPackage、GeoJSON、KML、GPX 也会读取；③ “没找到矢量数据”分开说明：只有图层样式（数据在服务器或别人电脑上，请对方带数据重新打包）、栅格包、瓦片包，这三种不再附“把文件发给我们”。缺 .prj 的提醒也改成单独一行，不再被地图预览覆盖。统计新类别：`ref_only`、`raster`、`tiles`、`shp_empty`，打开成功时补过零件记 `:rebuilt-dbf-shx`。7 种情况浏览器实测通过（导出 KMZ 坐标正确），6 个真实样本回归 failures: 0。
