@@ -63,6 +63,11 @@
   const mapEl = $('#map');
 
   formatEl.value = CFG.defaultFormat;
+  // the short description under the format menu is drawn by CSS from data-fmt (styles.css)
+  const fmtNote = $('.fmt-note');
+  const showFmtNote = () => { if (fmtNote) fmtNote.dataset.fmt = formatEl.value; };
+  showFmtNote();
+  formatEl.addEventListener('change', showFmtNote);
 
   let worker = null;
   let reqId = 0;

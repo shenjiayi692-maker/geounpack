@@ -130,3 +130,25 @@ body { font-size: 15.5px; }
 
 .linkgroup { font-size: .95rem; margin: 18px 0 8px; }
 .linkgrid .current { display: block; padding: 9px 12px; border-radius: var(--radius); font-size: .9rem; color: var(--muted, #666); border: 1px dashed var(--line); }
+
+/* 2026-12-06 (哥飞 SEO tip 12): repeated interface text is drawn by CSS from data-t / data-fmt, so it is
+   visible but not part of each page's indexable text. Real page content never goes here. */
+[data-t]::after { content: attr(data-t); }
+.fmt-note { margin: -10px 0 14px; text-align: center; color: var(--muted); font-size: .8rem; min-height: 1.2em; }
+.fmt-note[data-fmt="shp"]::after { content: "Shapefile (.zip with .shp, .shx, .dbf, .prj)"; }
+.fmt-note[data-fmt="gpkg"]::after { content: "GeoPackage: one file, best for QGIS"; }
+.fmt-note[data-fmt="geojson"]::after { content: "GeoJSON: web maps and code"; }
+.fmt-note[data-fmt="kml"]::after { content: "KML: Google Earth"; }
+.fmt-note[data-fmt="kmz"]::after { content: "KMZ: Google Earth, compressed"; }
+.fmt-note[data-fmt="csv"]::after { content: "CSV: table for spreadsheets"; }
+.fmt-note[data-fmt="xlsx"]::after { content: "Excel workbook (.xlsx)"; }
+.fmt-note[data-fmt="gpx"]::after { content: "GPX: GPS devices, Strava, Garmin"; }
+:lang(id) .fmt-note[data-fmt="shp"]::after { content: "Shapefile (.zip berisi .shp, .shx, .dbf, .prj)"; }
+:lang(id) .fmt-note[data-fmt="gpkg"]::after { content: "GeoPackage: satu file, cocok untuk QGIS"; }
+:lang(id) .fmt-note[data-fmt="geojson"]::after { content: "GeoJSON: peta web dan kode"; }
+:lang(id) .fmt-note[data-fmt="kmz"]::after { content: "KMZ: Google Earth, terkompresi"; }
+:lang(id) .fmt-note[data-fmt="csv"]::after { content: "CSV: tabel untuk spreadsheet"; }
+:lang(id) .fmt-note[data-fmt="xlsx"]::after { content: "Buku kerja Excel (.xlsx)"; }
+:lang(id) .fmt-note[data-fmt="gpx"]::after { content: "GPX: perangkat GPS, Strava, Garmin"; }
+.linkgrid a, .linkgrid .current { overflow-wrap: anywhere; }
+@media (max-width: 400px) { .linkgrid { grid-template-columns: 1fr; } }

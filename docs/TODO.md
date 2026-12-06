@@ -134,6 +134,7 @@
     13. 现在 /id/、/id/kmz-ke-shp/、/id/shp-ke-kml/ 基本是英文页的翻译：正文里 “kml ke shp” 只在一个 H2 出现，另两页正文 0 次；常用词 “convert”“cara convert kml ke shp”“mengubah file KML ke SHP”“shp oss” 都没有；正文多用 “shapefile”，而印尼用户多写 “shp”。只有 /id/shp-polygon-oss/ 是按本地需求（OSS/KKPR）写的。
     14. 印尼语搜索结果前排是“cara mengubah file KML ke SHP”这类分步教程（QGIS 步骤 + 在线方法 + 常见问题，并提醒不要把敏感数据传到在线工具）。改法：/id/ 开头用 “Cara convert KML ke SHP” 讲清 2–3 步，H2 用 “Cara mengubah file KML ke SHP di QGIS” 和 “Tanpa upload: aman untuk data OSS/KKPR”，正文多用 “SHP”；模板 H2（Cara menggunakan GeoUnpack / Format yang didukung / Konverter lain）随 P1 一起精简。改完请母语者看一遍。
 - 建议顺序：P1（模板，一次提交，跑全部测试）→ 12-19 看数据 → P2 → P3 按每次 3–5 页分批 → P4。一次只动一类，改完 2–4 周回 GSC 看展示、查询词和排名再继续（哥飞：改完回 GSC 观察，不把一次变化直接当原因）。
+- 12-06 P1（上面 1–4 条，加第 8 条的首页 title 和 mygeodata 页 H1/导语）已在分支 `seo-p1-template` 做完，测试全部 failures: 0，还没合并上线，等 Jiayi 确认。重复文字占比：Esri 包页 55% → 28%，GDB 页 61% → 27%，KML 组 55% → 26%；每页站内链接约 45 → 11–19 个。细节见 DEV_NOTES 12-06。
 - 日期：2026-12-06 记录
 
 ## 最近完成

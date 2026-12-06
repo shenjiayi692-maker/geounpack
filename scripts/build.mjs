@@ -67,43 +67,35 @@ const ID_UI = [
   ['<html lang="en">', '<html lang="id">'],
   ['aria-label="Converters"', 'aria-label="Konverter"'],
   ['<label class="sr-only" for="format">Output format</label>', '<label class="sr-only" for="format">Format hasil</label>'],
-  ['>SHP (Shapefile)<', '>SHP (Shapefile)<'],
-  ['>KML (Google Earth)<', '>KML (Google Earth)<'],
-  ['>KMZ (Google Earth, compressed)<', '>KMZ (Google Earth, terkompresi)<'],
-  ['>GPX (GPS devices, Strava, Garmin)<', '>GPX (perangkat GPS, Strava, Garmin)<'],
   ['aria-label="Choose a file"', 'aria-label="Pilih file"'],
   ['<span class="btn-choose">Choose file</span>', '<span class="btn-choose">Pilih file</span>'],
   ['<span class="drop-hint">or drop it here</span>', '<span class="drop-hint">atau seret ke sini</span>'],
-  [' · max 150 MB</span>', ' · maks. 150 MB</span>'],
+  [' · max 150 MB"></span>', ' · maks. 150 MB"></span>'],
   ['<span class="sr-only">Export</span>', '<span class="sr-only">Ekspor</span>'],
   ['<th>Layer</th><th>Type</th><th class="num">Features</th><th>CRS</th>', '<th>Layer</th><th>Jenis</th><th class="num">Objek</th><th>CRS</th>'],
   ['>Convert &amp; download</button>', '>Konversi &amp; unduh</button>'],
   ['<span class="actions-note">Selected layers are converted on this device.</span>', '<span class="actions-note">Layer yang Anda pilih akan dikonversi di perangkat ini.</span>'],
   ["A file that won't open? <a href=\"mailto:hello@geounpack.com?subject=%5BGeoUnpack%20feedback%5D%20File%20that%20does%20not%20open\">Tell us</a> and we'll look into it.", 'File tidak bisa dibuka? <a href="mailto:hello@geounpack.com?subject=%5BGeoUnpack%20feedback%5D%20File%20that%20does%20not%20open">Beri tahu kami</a> dan kami akan memeriksanya.'],
-  ['<li>Files stay on your device</li>', '<li>File tetap di perangkat Anda</li>'],
-  ['<li>No sign-up</li>', '<li>Tanpa perlu mendaftar</li>'],
-  ['<li>Free</li>', '<li>Gratis</li>'],
+  ['<li data-t="Files stay on your device"></li>', '<li data-t="File tetap di perangkat Anda"></li>'],
+  ['<li data-t="No sign-up"></li>', '<li data-t="Tanpa perlu mendaftar"></li>'],
+  ['<li data-t="Free"></li>', '<li data-t="Gratis"></li>'],
   ['<h2>How to use it</h2>', '<h2>Cara menggunakan GeoUnpack</h2>'],
   ['<h2>Supported formats</h2>', '<h2>Format yang didukung</h2>'],
-  ['<th>Input</th><th>What it is</th>', '<th>Input</th><th>Keterangan</th>'],
-  ['<td>ArcGIS layer package (ArcMap / ArcGIS Pro)</td>', '<td>Paket layer ArcGIS (ArcMap / ArcGIS Pro)</td>'],
-  ['<td>ArcGIS map package (ArcMap / ArcGIS Pro)</td>', '<td>Paket peta ArcGIS (ArcMap / ArcGIS Pro)</td>'],
-  ['<td>File geodatabase folder, compressed to .zip</td>', '<td>Folder file geodatabase (.gdb) yang dikemas dalam file .zip</td>'],
-  ['<td>Google Earth / Google My Maps file (KMZ is zipped KML)</td>', '<td>File KML atau KMZ dari Google Earth atau Google My Maps. KMZ adalah arsip ZIP yang berisi KML.</td>'],
-  ['<td>Table with longitude and latitude columns (or a WKT column)</td>', '<td>Tabel dengan kolom bujur dan lintang (atau kolom WKT)</td>'],
-  ['<td>GPS file: waypoints, tracks and routes</td>', '<td>File GPS: waypoint, track, dan rute</td>'],
-  ['<td>Shapefile: select all its files together, or a .zip of them</td>', '<td>Shapefile: pilih semua file penyusunnya sekaligus atau satu file .zip yang berisi semuanya</td>'],
-  ['Output: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, Excel, GPX. Vector layers and tables only; raster and tile packages, KML ground overlays and styles are not converted.', 'Format hasil: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, Excel, dan GPX. GeoUnpack mengonversi layer vektor dan tabel. Paket raster, paket tile, ground overlay KML, serta style tidak ikut dikonversi.'],
+  ['<th>Format</th><th>What it is</th>', '<th>Format</th><th>Keterangan</th>'],
   ['<h2>FAQ</h2>', '<h2>Pertanyaan umum</h2>'],
   ['<h2>Other converters</h2>', '<h2>Konverter lain</h2>'],
-  ['<p class="muted small">Open and convert Esri, KML and Shapefile data in your browser.</p>', '<p class="muted small">Buka dan konversi data Esri, KML, dan Shapefile di browser Anda.</p>'],
+  ['<p class="muted small" data-t="Open and convert Esri, KML and Shapefile data in your browser."></p>', '<p class="muted small" data-t="Buka dan konversi data Esri, KML, dan Shapefile di browser Anda."></p>'],
   ['<a href="/about/">About</a>', '<a href="/about/" hreflang="en">Tentang GeoUnpack (bahasa Inggris)</a>'],
   ['<a href="/privacy/">Privacy</a>', '<a href="/privacy/" hreflang="en">Privasi (bahasa Inggris)</a>'],
   ['<a href="/changelog/">Changelog</a>', '<a href="/changelog/" hreflang="en">Catatan pembaruan (bahasa Inggris)</a>'],
   ['<a href="/licenses/">Open-source licenses</a>', '<a href="/licenses/" hreflang="en">Lisensi sumber terbuka (bahasa Inggris)</a>'],
-  ['GeoUnpack is an independent tool, not affiliated with or endorsed by Esri. ArcGIS, ArcMap and ArcGIS Pro are trademarks of Esri. Keep a copy of your original file and check converted data before relying on it.', 'GeoUnpack dikembangkan secara independen, tanpa afiliasi atau dukungan dari Esri. ArcGIS, ArcMap, dan ArcGIS Pro adalah merek dagang Esri. Simpan salinan file asli Anda dan periksa data hasil konversi sebelum digunakan.'],
+  ['GeoUnpack is an independent tool, not affiliated with or endorsed by Esri. ArcGIS, ArcMap and ArcGIS Pro are trademarks of Esri. <span data-t="Keep a copy of your original file and check converted data before relying on it."></span>', 'GeoUnpack dikembangkan secara independen, tanpa afiliasi atau dukungan dari Esri. ArcGIS, ArcMap, dan ArcGIS Pro adalah merek dagang Esri. <span data-t="Simpan salinan file asli Anda dan periksa data hasil konversi sebelum digunakan."></span>'],
 ];
-const ID_NAV = '<a href="/id/">KML ke SHP</a><a href="/id/kmz-ke-shp/">KMZ ke SHP</a><a href="/id/shp-ke-kml/">SHP ke KML</a><a href="/id/kml-ke-kmz/">KML ke KMZ</a><a href="/id/kml-ke-excel/">KML ke Excel</a><a href="/id/excel-ke-kml/">Excel ke KML</a><a href="/id/shp-polygon-oss/">SHP untuk OSS</a>';
+// pages held back with noindex get no links from other pages' navigation or "Other converters" blocks
+const NOINDEX_SLUGS = new Set(pages.filter((p) => p.noindex).map((p) => p.slug));
+const indexable = (slug) => !NOINDEX_SLUGS.has(slug);
+const ID_NAV = [['id', 'KML ke SHP'], ['id/kmz-ke-shp', 'KMZ ke SHP'], ['id/shp-ke-kml', 'SHP ke KML'], ['id/kml-ke-kmz', 'KML ke KMZ'], ['id/kml-ke-excel', 'KML ke Excel'], ['id/excel-ke-kml', 'Excel ke KML'], ['id/shp-polygon-oss', 'SHP untuk OSS']]
+  .filter(([slug]) => indexable(slug)).map(([slug, label]) => `<a href="/${slug}/">${label}</a>`).join('');
 // English page -> its Indonesian version (from "alt" in pages.json)
 const ID_OF = Object.fromEntries(pages.filter((p) => p.lang === 'id' && p.alt).map((p) => [p.alt, p.slug]));
 const FROM_LABEL_ID = { KML: 'KML / KMZ', KMZ: 'KMZ', SHP: 'Shapefile' };
@@ -120,8 +112,15 @@ const CATEGORIES = [
   ['Fix an error message', (o) => /error|not-a-valid|invalid/.test(o.slug)],
   ['More', () => true],
 ];
-function relatedGroups(current) {
-  const left = pages.filter((o) => o.slug && o.lang !== 'id');
+// Each English page links only to its own group (plus a group with too few pages of its own borrows the
+// nearest one) and at most 3 hub pages; the full grouped list is only on the home page (哥飞 SEO tips 10-11:
+// less sitewide boilerplate). No links to noindex pages, and no Indonesian labels on English pages
+// (the top bar has an "ID" link where an Indonesian version exists).
+const FALLBACK_GROUP = { GPX: 'KML and KMZ', 'Shapefile': 'KML and KMZ', 'Excel and CSV': 'KML and KMZ', More: 'Esri layer and map packages (LPK, MPK)' };
+const HUBS = [['', 'All converters'], ['lpk-to-shapefile'], ['kml-to-shapefile']];
+const linkLabel = (o) => o.h1.replace(/ Converter$/, '');
+function groupsOf() {
+  const left = pages.filter((o) => o.slug && o.lang !== 'id' && indexable(o.slug));
   const groups = [];
   for (const [title, test] of CATEGORIES) {
     const items = left.filter((o) => !o._grouped && test(o));
@@ -129,19 +128,74 @@ function relatedGroups(current) {
     if (items.length) groups.push([title, items]);
   }
   left.forEach((o) => { delete o._grouped; });
-  const ids = pages.filter((o) => o.lang === 'id');
-  if (ids.length) groups.push(['Bahasa Indonesia', ids]);
-  return groups.map(([title, items]) => `<h3 class="linkgroup">${esc(title)}</h3><div class="linkgrid">${items.map((o) => (o.slug === current
-    ? `<span class="current" aria-current="page">${esc(o.h1.replace(/ Converter$/, ''))}</span>`
-    : `<a href="/${o.slug}/"${o.lang === 'id' ? ' hreflang="id" lang="id"' : ''}>${esc(o.h1.replace(/ Converter$/, ''))}</a>`)).join('')}</div>`).join('\n');
+  return groups;
 }
+const GROUPS = groupsOf();
+// a page belongs to the first category whose test it passes (same rule as groupsOf)
+const groupOfPage = (page) => CATEGORIES.find(([, test]) => test(page))[0];
+function relatedGroups(current) {
+  if (!current) {
+    return GROUPS.map(([title, items]) => `<h3 class="linkgroup">${esc(title)}</h3><div class="linkgrid">${items.map((o) => `<a href="/${o.slug}/">${esc(linkLabel(o))}</a>`).join('')}</div>`).join('\n');
+  }
+  const page = pages.find((o) => o.slug === current);
+  const own = groupOfPage(page);
+  let items = (GROUPS.find(([t]) => t === own)?.[1] || []).filter((o) => o.slug !== current);
+  if (items.length < 2 && FALLBACK_GROUP[own]) items = items.concat(GROUPS.find(([t]) => t === FALLBACK_GROUP[own])[1].filter((o) => o.slug !== current));
+  const links = items.map((o) => [o.slug, linkLabel(o)]);
+  for (const [slug, label] of HUBS) {
+    if (slug === current || links.some(([s]) => s === slug)) continue;
+    links.push([slug, label || linkLabel(pages.find((o) => o.slug === slug))]);
+  }
+  return `<div class="linkgrid">${links.map(([slug, label]) => `<a href="/${slug ? slug + '/' : ''}">${esc(label)}</a>`).join('')}</div>`;
+}
+
+// "Supported formats": the full table only on the home page; other pages show the rows for their own
+// input and output (哥飞 SEO tip 10). Each page writes its own limits in its text.
+const FORMAT_ROWS = {
+  lpk: ['<code>.lpk</code> / <code>.lpkx</code>', 'ArcGIS layer package (ArcMap / ArcGIS Pro)', 'Paket layer ArcGIS (ArcMap / ArcGIS Pro)'],
+  mpk: ['<code>.mpk</code> / <code>.mpkx</code>', 'ArcGIS map package (ArcMap / ArcGIS Pro)', 'Paket peta ArcGIS (ArcMap / ArcGIS Pro)'],
+  gdb: ['<code>.gdb</code> (zipped)', 'File geodatabase folder, compressed to .zip', 'Folder file geodatabase (.gdb) yang dikemas dalam file .zip'],
+  kml: ['<code>.kml</code> / <code>.kmz</code>', 'Google Earth / Google My Maps file (KMZ is zipped KML)', 'File KML atau KMZ dari Google Earth atau Google My Maps. KMZ adalah arsip ZIP yang berisi KML.'],
+  gpx: ['<code>.gpx</code>', 'GPS file: waypoints, tracks and routes', 'File GPS: waypoint, track, dan rute'],
+  xlsx: ['<code>.xlsx</code> / <code>.csv</code>', 'Table with longitude and latitude columns (or a WKT column)', 'Tabel dengan kolom bujur dan lintang (atau kolom WKT)'],
+  shp: ['<code>.shp</code> + <code>.shx</code> + <code>.dbf</code> (+ <code>.prj</code>)', 'Shapefile: select all its files together, or a .zip of them', 'Shapefile: pilih semua file penyusunnya sekaligus atau satu file .zip yang berisi semuanya'],
+};
+const ROWS_OF_FROM = { LPK: ['lpk'], LPKX: ['lpk'], MPK: ['mpk'], MPKX: ['mpk'], GDB: ['gdb'], KML: ['kml'], KMZ: ['kml'], SHP: ['shp'], GPX: ['gpx'], XLSX: ['xlsx'], ANY: ['lpk', 'mpk', 'gdb'] };
+const ROWS_OF_OUTPUT = { shp: 'shp', kml: 'kml', kmz: 'kml', gpx: 'gpx', xlsx: 'xlsx', csv: 'xlsx' };
+function formatRows(p) {
+  if (!p.slug) return Object.keys(FORMAT_ROWS);
+  const rows = [...(ROWS_OF_FROM[p.from] || ['lpk', 'mpk', 'gdb'])];
+  if (/(^|-)lpk/.test(p.slug) && p.from === 'ANY') rows.splice(2, 1); // .lpk/.mpk error pages: no GDB row
+  const out = ROWS_OF_OUTPUT[p.defaultFormat];
+  if (out && p.from !== 'ANY' && !rows.includes(out)) rows.push(out); // ANY: general or error pages, no output row
+  return rows.slice(0, 3);
+}
+function formatsSection(p, isId) {
+  const rows = formatRows(p).map((k) => `<tr><td>${FORMAT_ROWS[k][0]}</td><td>${esc(FORMAT_ROWS[k][isId ? 2 : 1])}</td></tr>`).join('\n          ');
+  const output = p.slug ? '' : '\n    <p class="muted">Output: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, Excel, GPX. Vector layers and tables only; raster and tile packages, KML ground overlays and styles are not converted.</p>';
+  return `  <section id="formats">
+    <h2>Supported formats</h2>
+    <div class="table-wrap">
+      <table class="spec">
+        <thead><tr><th>Format</th><th>What it is</th></tr></thead>
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>
+    </div>${output}
+  </section>`;
+}
+// links in prose pages to held-back (noindex) pages become plain text
+const unlinkNoindex = (html) => html.replace(/<a href="\/([^"]*?)\/?"[^>]*>([\s\S]*?)<\/a>/g, (m, slug, text) => (NOINDEX_SLUGS.has(slug) ? text : m));
 
 for (const p of pages) {
   const isId = p.lang === 'id';
   const faqHtml = p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n');
   const steps = p.steps.map((s) => `<li>${esc(s)}</li>`).join('');
   const related = isId
-    ? `<div class="linkgrid">${pages.filter((o) => o.lang === 'id' && o.slug !== p.slug).map((o) => `<a href="/${o.slug}/">${esc(o.h1)}</a>`).join('')}<a href="/" hreflang="en">GeoUnpack (English): LPK, MPK, GDB, KML, GPX</a></div>`
+    ? `<div class="linkgrid">${pages.filter((o) => o.lang === 'id' && o.slug !== p.slug && indexable(o.slug)).map((o) => `<a href="/${o.slug}/">${esc(o.h1)}</a>`).join('')}${p.alt && indexable(p.alt)
+      ? `<a href="/${p.alt}/" hreflang="en" lang="en">${esc(pages.find((o) => o.slug === p.alt).h1)} (English)</a>`
+      : '<a href="/" hreflang="en">GeoUnpack (English): LPK, MPK, GDB, KML, GPX</a>'}</div>`
     : relatedGroups(p.slug);
   // hreflang pairs (English page <-> Indonesian page)
   const enSlug = isId ? p.alt : p.slug;
@@ -194,6 +248,8 @@ for (const p of pages) {
     .replace('{{compare}}', compare)
     .replace('{{faq}}', faqHtml)
     .replace('{{related}}', related)
+    .replace('{{formats}}', formatsSection(p, isId))
+    .replace('{{defaultFormat}}', esc(p.defaultFormat))
     .replace('<meta name="viewport"', NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"' : p.noindex ? '<meta name="robots" content="noindex, follow">\n<meta name="viewport"' : '<meta name="viewport"')
     .replace('{{config}}', JSON.stringify({ defaultFormat: p.defaultFormat, localGdal: LOCAL_GDAL, ...(isId ? { lang: 'id' } : {}) }));
   if (hreflang) html = html.replace(/(<link rel="canonical" href="[^"]*">)/, `$1\n${hreflang}`);
@@ -205,7 +261,7 @@ for (const p of pages) {
     html = html.replace(/<nav class="topnav"([^>]*)>[\s\S]*?<\/nav>/, `<nav class="topnav"$1>${ID_NAV}<a href="/${p.alt || ''}${p.alt ? '/' : ''}" hreflang="en" lang="en">English</a></nav>`)
       .replaceAll('<a class="brand" href="/">', '<a class="brand" href="/id/">')
       .replace('<meta property="og:type" content="website">', '<meta property="og:type" content="website">\n<meta property="og:locale" content="id_ID">');
-  } else if (idSlug) {
+  } else if (idSlug && indexable(idSlug) && indexable(p.slug)) {
     html = html.replace(/(<nav class="topnav"[^>]*>[\s\S]*?)(<\/nav>)/, `$1<a href="/${idSlug}/" hreflang="id" lang="id" title="Bahasa Indonesia" aria-label="Bahasa Indonesia">ID</a>$2`);
   }
   const dir = path.join(dist, p.slug);
@@ -221,7 +277,7 @@ for (const p of prose) {
 <meta property="og:title" content="${esc(p.title)} | GeoUnpack"><meta property="og:description" content="${esc(p.description)}"><meta property="og:type" content="website"><meta property="og:url" content="${url(p.slug)}"><meta property="og:site_name" content="GeoUnpack"><meta property="og:image" content="${OG_IMAGE}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body>
 <header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">GeoUnpack</a><nav class="topnav">${nav}</nav></div></header>
-<main class="wrap prose"><h1>${esc(p.title)}</h1>${p.html}</main>
+<main class="wrap prose"><h1>${esc(p.title)}</h1>${unlinkNoindex(p.html)}</main>
 <footer class="footer"><div class="wrap footer-in"><div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="20" height="20">GeoUnpack</a></div>
 <div class="footer-links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/licenses/">Open-source licenses</a><a href="/changelog/">Changelog</a></div></div>
 <div class="wrap"><p class="small muted legal">GeoUnpack is an independent tool, not affiliated with or endorsed by Esri.</p></div></footer></body></html>`;
@@ -234,7 +290,7 @@ fs.writeFileSync(path.join(dist, '404.html'), `<!doctype html><html lang="en"><h
 <title>Page not found | GeoUnpack</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body>
 <header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">GeoUnpack</a><nav class="topnav">${nav}</nav></div></header>
 <main class="wrap prose notfound"><h1>Page not found</h1><p>This page doesn't exist. The converter is on the <a href="/">home page</a>.</p>
-<div class="linkgrid">${pages.filter((p) => p.slug).map((p) => `<a href="/${p.slug}/">${esc(p.h1.replace(/ Converter$/, ''))}</a>`).join('')}</div></main></body></html>`);
+<div class="linkgrid">${pages.filter((p) => p.slug && !p.noindex).map((p) => `<a href="/${p.slug}/">${esc(p.h1.replace(/ Converter$/, ''))}</a>`).join('')}</div></main></body></html>`);
 
 // sitemap, robots, llms.txt
 // pages held back with noindex stay out of the sitemap and llms.txt

@@ -1,7 +1,8 @@
 [
   {
     "slug": "",
-    "title": "Open & Convert Esri LPK, MPK and GDB Files Online: No ArcGIS Needed | GeoUnpack",
+    "title": "Esri Package Converter: Open LPK, MPK & GDB Without ArcGIS",
+    "updated": "2026-12-06",
     "h1": "Esri Package Converter",
     "description": "Free online tool to open .lpk, .lpkx, .mpk, .mpkx and zipped .gdb files and convert them to Shapefile, GeoJSON, KML, CSV or GeoPackage. Runs in your browser; files are never uploaded.",
     "lead": "Drop an Esri package or a zipped file geodatabase below. GeoUnpack lists every layer, previews it on a map, and exports it to the format you need. All inside your browser.",
@@ -873,9 +874,10 @@
   {
     "slug": "mygeodata-alternative",
     "title": "MyGeodata Converter Alternative That Doesn't Upload Your Files | GeoUnpack",
-    "h1": "A Converter That Keeps Your Files Local",
+    "h1": "MyGeodata Converter Alternative That Keeps Your Files Local",
+    "updated": "2026-12-06",
     "description": "Looking for a MyGeodata Converter alternative for Esri files? GeoUnpack opens LPK, MPK and GDB files in your browser. No upload, no account.",
-    "lead": "Cloud converters upload your data to their servers. GeoUnpack does the conversion inside your browser instead, which matters when the data belongs to a client or a government agency.",
+    "lead": "Looking for a MyGeodata Converter alternative for Esri packages? MyGeodata Converter, like other cloud converters, converts your file on its servers after you upload it. GeoUnpack does the conversion inside your browser instead, which matters when the data belongs to a client or a government agency.",
     "defaultFormat": "gpkg",
     "steps": [
       "Drop your Esri file into the box.",
@@ -938,7 +940,7 @@
       {
         "h2": "Where GeoUnpack is narrower",
         "p": [
-          "GeoUnpack does one job: getting vector data out of `.lpk`, `.lpkx`, `.mpk`, `.mpkx` and zipped `.gdb` files. General cloud converters cover far more formats, handle rasters, offer coordinate-system options and can process files larger than a browser's memory allows. If you need those, a cloud converter or desktop QGIS is the right tool."
+          "GeoUnpack does one job: getting vector data out of `.lpk`, `.lpkx`, `.mpk`, `.mpkx` and zipped `.gdb` files. General cloud converters such as MyGeodata Converter cover far more formats, handle rasters, offer coordinate-system options and can process files larger than a browser's memory allows. If you need those, a cloud converter or desktop QGIS is the right tool."
         ]
       }
     ]

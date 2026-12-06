@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const http = require('http'); const fs = require('fs'); const path = require('path');
 const [dist, samples, outDir] = process.argv.slice(2).map((p) => path.resolve(p));
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.svg': 'image/svg+xml' };
-const PORT = 8811;
+const PORT = +process.env.PORT || 8811; // PORT=… when another copy is already running
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(dist, p);
@@ -18,7 +18,8 @@ const cases = [
   { page: '/shapefile-to-kml/', files: ['shp/roads.shp', 'shp/roads.shx', 'shp/roads.dbf', 'shp/roads.prj', 'shp/roads.cpg'], formats: ['kml', 'kmz', 'geojson'] },
   { page: '/shapefile-to-kmz/', files: ['roads_shp.zip'], formats: ['kmz'] },
   { page: '/shapefile-to-kml/', files: ['noprj/stops.shp', 'noprj/stops.shx', 'noprj/stops.dbf'], formats: ['kml'] },
-  { page: '/shapefile-to-kml/', files: ['shp/roads.shp'], expectError: /companion files/ },
+  // a lone .shp opens since 2026-12-05: the .shx and .dbf are rebuilt and a note says so
+  { page: '/shapefile-to-kml/', files: ['shp/roads.shp'], formats: ['kml'], expectNote: /\.dbf file was missing/ },
   { page: '/', files: [path.join(__dirname, '../public/examples/survey.lpk')], formats: ['shp', 'kmz'] },
   { page: '/kml-to-gpx/', files: ['trails.kml'], formats: ['gpx'], only: /points|Trailheads|lines/ },
   { page: '/kml-to-gpx/', files: ['trails.kml'], formats: ['gpx'], expectPartial: true },
@@ -49,6 +50,11 @@ const cases = [
     const names = await page.$$eval('#layers tr', (trs) => trs.map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()));
     console.log(`${ci} ${c.page} ${c.files[0]}: ${status.slice(0, 160)}\n   layers: ${names.join(' | ')}`);
     if (/error/.test(await page.getAttribute('#status', 'class'))) { failures++; await ctx.close(); continue; }
+    if (c.expectNote) {
+      const notes = (await page.$$eval('.status.extra', (ps) => ps.map((p) => p.textContent))).join(' ');
+      const ok = c.expectNote.test(notes);
+      console.log(`   expected note: ${ok ? 'OK' : 'FAIL'} — ${notes.slice(0, 400)}`); if (!ok) failures++;
+    }
     if (c.original) {
       const [dl] = await Promise.all([page.waitForEvent('download'), page.click('.status.extra button.link')]);
       const dest = path.join(outDir, `${ci}_original_${dl.suggestedFilename()}`); await dl.saveAs(dest);

@@ -45,21 +45,22 @@
         <span class="arrow" aria-hidden="true">→</span>
         <label class="sr-only" for="format">Output format</label>
         <select id="format" class="pill-select">
-          <option value="shp">SHP (Shapefile)</option>
-          <option value="gpkg">GPKG (GeoPackage)</option>
+          <option value="shp">SHP</option>
+          <option value="gpkg">GeoPackage</option>
           <option value="geojson">GeoJSON</option>
-          <option value="kml">KML (Google Earth)</option>
-          <option value="kmz">KMZ (Google Earth, compressed)</option>
+          <option value="kml">KML</option>
+          <option value="kmz">KMZ</option>
           <option value="csv">CSV</option>
-          <option value="xlsx">Excel (XLSX)</option>
-          <option value="gpx">GPX (GPS devices, Strava, Garmin)</option>
+          <option value="xlsx">Excel</option>
+          <option value="gpx">GPX</option>
         </select>
       </div>
+      <p class="fmt-note" data-fmt="{{defaultFormat}}" aria-hidden="true"></p>
 
       <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a file">
         <span class="btn-choose">Choose file</span>
         <span class="drop-hint">or drop it here</span>
-        <span class="drop-meta">{{dropMeta}} · max 150 MB</span>
+        <span class="drop-meta" data-t="{{dropMeta}} · max 150 MB"></span>
         <input id="file" type="file" accept=".lpk,.lpkx,.mpk,.mpkx,.zip,.7z,.kml,.kmz,.gpx,.csv,.xlsx,.xls,.shp,.shx,.dbf,.prj,.cpg" multiple hidden>
       </div>
 
@@ -83,9 +84,9 @@
 
     <p class="report small muted">A file that won't open? <a href="mailto:hello@geounpack.com?subject=%5BGeoUnpack%20feedback%5D%20File%20that%20does%20not%20open">Tell us</a> and we'll look into it.</p>
     <ul class="trust">
-      <li>Files stay on your device</li>
-      <li>No sign-up</li>
-      <li>Free</li>
+      <li data-t="Files stay on your device"></li>
+      <li data-t="No sign-up"></li>
+      <li data-t="Free"></li>
     </ul>
   </div>
 </section>
@@ -101,24 +102,7 @@
     <ol class="steps">{{steps}}</ol>
   </section>
   {{compare}}
-  <section id="formats">
-    <h2>Supported formats</h2>
-    <div class="table-wrap">
-      <table class="spec">
-        <thead><tr><th>Input</th><th>What it is</th></tr></thead>
-        <tbody>
-          <tr><td><code>.lpk</code> / <code>.lpkx</code></td><td>ArcGIS layer package (ArcMap / ArcGIS Pro)</td></tr>
-          <tr><td><code>.mpk</code> / <code>.mpkx</code></td><td>ArcGIS map package (ArcMap / ArcGIS Pro)</td></tr>
-          <tr><td><code>.gdb</code> (zipped)</td><td>File geodatabase folder, compressed to .zip</td></tr>
-          <tr><td><code>.kml</code> / <code>.kmz</code></td><td>Google Earth / Google My Maps file (KMZ is zipped KML)</td></tr>
-          <tr><td><code>.gpx</code></td><td>GPS file: waypoints, tracks and routes</td></tr>
-          <tr><td><code>.xlsx</code> / <code>.csv</code></td><td>Table with longitude and latitude columns (or a WKT column)</td></tr>
-          <tr><td><code>.shp</code> + <code>.shx</code> + <code>.dbf</code> (+ <code>.prj</code>)</td><td>Shapefile: select all its files together, or a .zip of them</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="muted">Output: Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, Excel, GPX. Vector layers and tables only; raster and tile packages, KML ground overlays and styles are not converted.</p>
-  </section>
+{{formats}}
 
   <section>
     <h2>FAQ</h2>
@@ -135,7 +119,7 @@
   <div class="wrap footer-in">
     <div>
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="20" height="20">GeoUnpack</a>
-      <p class="muted small">Open and convert Esri, KML and Shapefile data in your browser.</p>
+      <p class="muted small" data-t="Open and convert Esri, KML and Shapefile data in your browser."></p>
       <a class="badge-link" href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=light" width="120" alt="Launched on Fazier" loading="lazy"></a>
     </div>
     <div class="footer-links">
@@ -146,7 +130,7 @@
     </div>
   </div>
   <div class="wrap">
-    <p class="small muted legal">GeoUnpack is an independent tool, not affiliated with or endorsed by Esri. ArcGIS, ArcMap and ArcGIS Pro are trademarks of Esri. Keep a copy of your original file and check converted data before relying on it.</p>
+    <p class="small muted legal">GeoUnpack is an independent tool, not affiliated with or endorsed by Esri. ArcGIS, ArcMap and ArcGIS Pro are trademarks of Esri. <span data-t="Keep a copy of your original file and check converted data before relying on it."></span></p>
   </div>
 </footer>
 <script>window.GEOUNPACK_CONFIG = {{config}};</script>
