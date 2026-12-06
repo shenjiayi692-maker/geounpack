@@ -109,7 +109,7 @@
 - 下一步：12-19 复盘时看分类。如果 `no_vector` 仍有 .lpkx，说明有我们不认识的 ArcGIS Pro 打包结构，需要找样本；如果多是 `ref_only`，考虑在 lpk/lpkx 页面写一段“为什么包里没有数据、怎么让对方带数据打包”。
 - 日期：2026-12-05 记录
 
-### 10. 按哥飞《19 个 SEO 实战技巧》（2026-12-03）做的站内评估（12-06，只评估，改动等 Jiayi 确认；只改现有页面，不新增）
+### 11. 按哥飞《19 个 SEO 实战技巧》（2026-12-03）做的站内评估（12-06 评估；Jiayi 确认后 12-06 已全部改完上线，只改现有页面，没有新增）
 - 数据：线上页面重新抓过（lpk-to-kml 642 词、gdb-to-kml 595 词，与外部体检 550–820 词一致），逐页统计见 `docs/seo-audit-2026-12-06.md`（本地构建与线上一致）。可收录 39 页，noindex 6 页。
 - 重复文字来源（工具页的共用词占比 45–67%）：底部“Other converters”链接块占共用词 45%（每页约 45 个站内链接，其中 6 个指向 noindex 页、7 个是印尼语标签）；“Supported formats”格式表占 25%；工具界面（格式选择器 8 个长标签、拖放框、信任行）占 13%；页脚占 13%。正文只有约 100–240 词是本页独有的。
 - 目标词：35 个工具页里有 24 页的目标词只出现在 title、H1 和链接块里，正文 0 次；只有 4 页的 H2 含目标词。/mygeodata-alternative/ 正文里一次都没出现 “MyGeodata”；首页 title 不含 H1 “Esri Package Converter”，首页平均排名 27。
@@ -134,7 +134,9 @@
     13. 现在 /id/、/id/kmz-ke-shp/、/id/shp-ke-kml/ 基本是英文页的翻译：正文里 “kml ke shp” 只在一个 H2 出现，另两页正文 0 次；常用词 “convert”“cara convert kml ke shp”“mengubah file KML ke SHP”“shp oss” 都没有；正文多用 “shapefile”，而印尼用户多写 “shp”。只有 /id/shp-polygon-oss/ 是按本地需求（OSS/KKPR）写的。
     14. 印尼语搜索结果前排是“cara mengubah file KML ke SHP”这类分步教程（QGIS 步骤 + 在线方法 + 常见问题，并提醒不要把敏感数据传到在线工具）。改法：/id/ 开头用 “Cara convert KML ke SHP” 讲清 2–3 步，H2 用 “Cara mengubah file KML ke SHP di QGIS” 和 “Tanpa upload: aman untuk data OSS/KKPR”，正文多用 “SHP”；模板 H2（Cara menggunakan GeoUnpack / Format yang didukung / Konverter lain）随 P1 一起精简。改完请母语者看一遍。
 - 建议顺序：P1（模板，一次提交，跑全部测试）→ 12-19 看数据 → P2 → P3 按每次 3–5 页分批 → P4。一次只动一类，改完 2–4 周回 GSC 看展示、查询词和排名再继续（哥飞：改完回 GSC 观察，不把一次变化直接当原因）。
-- 12-06 P1（上面 1–4 条，加第 8 条的首页 title 和 mygeodata 页 H1/导语）已在分支 `seo-p1-template` 做完，测试全部 failures: 0，还没合并上线，等 Jiayi 确认。重复文字占比：Esri 包页 55% → 28%，GDB 页 61% → 27%，KML 组 55% → 26%；每页站内链接约 45 → 11–19 个。细节见 DEV_NOTES 12-06。
+- 12-06 Jiayi 要求 P1–P4 一次做完（不按上面分批），已合并上线（mvp-v0.1 + main）：P1 模板（分支 seo-p1-template）、P2/P3 Esri+GDB 19 页（seo-content-esri）、P3 KML 组 10 页（seo-content-kml）、P4 印尼语 4 页（seo-id-local）。测试 smoke-kml-shp / smoke-id / smoke-tables / smoke-browser 全部 failures: 0；45 页在 360px 宽都没有横向滚动。重复文字占比（seo-audit 重跑）：Esri 包页 55% → 25%，GDB 页 61% → 19%，KML 组 55% → 20%，报错页 48% → 16%；每页站内链接约 45 → 11–19 个。顺带改正 3 处旧说法：KML→GPX 不保留高程、单个 .shp 能打开、KML→CSV 列顺序。细节见 DEV_NOTES 12-06。
+- 注意：因为一次全改，12-19 的 4 周对比（第 2 项）里，标题/排名变化不能只归因到某一类改动；12-19 和 01-09 各看一次 GSC（展示、查询词、排名、收录），哪组掉了再回看那组的改动。
+- 待办：① 印尼语页 10 句没把握的句子请母语者看（清单在本次对话的汇报里，也可在 pages.json 的 4 个 id 页里找）；② 印尼语页上“缺 .prj / 缺 .dbf”的提示还是英文（app.js 没翻译），下次改代码时补；③ Esri 真实样本（ArcGIS Online 下载被代理拦）这次只用仓库里的 2 个样本测过，下次在能下载的环境补测。
 - 日期：2026-12-06 记录
 
 ## 最近完成
