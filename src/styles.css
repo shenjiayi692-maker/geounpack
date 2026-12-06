@@ -90,6 +90,8 @@ summary { cursor: pointer; font-weight: 600; }
 .footer-links { display: flex; gap: 18px; font-size: .9rem; align-items: flex-start; }
 .footer-links a { color: var(--muted); }
 .legal { margin-top: 14px; }
+.badge-link { display: inline-block; margin-top: 8px; }
+.badge-link img { display: block; height: auto; }
 .prose { max-width: 720px; padding-top: 24px; padding-bottom: 24px; }
 
 @media (max-width: 560px) {
