@@ -28,7 +28,8 @@
 - 状态：11-22 已给 GWU、UNT、Manitoba、UBC、McMaster 发出 5 封（`docs/promotion/geounpack/libguides-outreach.md` 第 1–5 行，表格已记日期）。
 - 下一步：12-6 查 Gmail，只给没回复的几家用文件里的跟进模板在原线程起草回复，**不发送**，交 Jiayi 检查；每家只跟进这一次。回复“no thanks”的不再联系。之后把结果（已收录 / 拒绝 / 无回复）写回表格。
 - 注意：12-6 有一个提醒会发到原来那个混合对话（现在是 OpenOlder 对话）里，以这里的记录为准。GeoUnpack 对话另有 12-6 11:00 的提醒，会先查草稿箱避免重复起草。
-- 日期：2026-11-27 记录
+- 12-06 定时任务执行：Chrome 插件没连上（Chrome 关着或电脑休眠），网页抓取的批准也没人回应，所以 Gmail 和 QGIS Canada 帖子都没查成，也没起草跟进。已把 5 封跟进的英文文字发给 Jiayi，请她在 Gmail 里先看哪家回过信，没回的在原线程回复。等她告诉结果再记进表格。
+- 日期：2026-12-06 更新
 
 ### 5. Awesome 列表 PR 和其他外链
 - 状态：11-25 Jiayi 已提交两个 PR：sacridini/Awesome-Geospatial（Tools 节）和 sshuair/awesome-gis（SaaS 节），分支都是她 fork 里的 `add-geounpack`。
