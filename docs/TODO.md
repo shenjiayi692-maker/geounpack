@@ -61,7 +61,8 @@
   ③ 目录（核实结果和英文文案见 `docs/promotion/geounpack/directories-2026-12.md`）：SaaSHub（已登录，提交框已填网址）、Launching Next（整张表已填好，只差“2+3”人机校验和提交）、Tiny Startups（第 1 步已填网址，后面要注册登录）。Fazier 免费版要在网站页脚放徽章（要改代码，等 Jiayi 决定）；Uneed 免费队列 2027-01-01 才恢复；Product Hunt 链接是 nofollow，低优先，周末发，需要 3–5 张截图；Peerlist、DevHunt、MicroLaunch 跳过。
   ④ 跟进邮件：5 家图书馆的跟进草稿已在 Gmail 草稿箱（12-06 上午 OpenOlder 对话那边起草）；UNT 11-23 回信转给了 Deborah Caldwell，草稿写给她。Georgia DNR 未回（12-15 再跟进）。QGIS Canada 帖子 12-02 Camilo 回复“very useful”，回帖草稿已写，等 Jiayi 登录 OSGeo 后填入。
 - 12-06 晚：已完成——GitHub 仓库 https://github.com/shenjiayi692-maker/esri-package-unpack 已公开（代码已推，Website=geounpack.com，12 个 Topics）；GIS SE #470066、#12974 已发（答案 501822、501823）；Launching Next 已提交（编号 194905，等审核邮件）；SaaSHub 已免费提交（下一步在其管理页做域名验证）；Tiny Startups 填完 5 步后发现上架要付 £69（没有免费选项，资料只是“已保存”），按不付费原则放弃；QGIS Canada 给 Camilo 的回复已填好，等 Jiayi 点发送。
-- 待定：Fazier（要加页脚徽章）、Product Hunt（要截图，周末发）、Uneed（2027-01-01 后）、QGIS Canada 回复 Camilo（等登录 OSGeo）。2 周后（12-20 前后）看 GIS SE 两条有没有追问、Launching Next/SaaSHub/Tiny Startups 是否上线。
+- 12-06 晚续：Fazier 徽章已上线（页脚，宽 120px，隐私页已说明）；Fazier 免费上架还需 Jiayi 先在 Fazier 上给别人的产品写 3 条有用的评论，并且要求网站 DR>0（新站可能还是 0，到时再看），之后在 fazier.com/launch 点 Verify Badge。Product Hunt 草稿已建（名称、标语、描述、Free、标签 Maps/Productivity/Data Visualization、3 张截图、YouTube 视频、作者首评、“I made this”），只差 Logo（用 https://geounpack.com/logo-512.png，12-06 新加）和排期：选一个周六或周日 00:01 PT 发布。
+- 原待定：Fazier（要加页脚徽章）、Product Hunt（要截图，周末发）、Uneed（2027-01-01 后）、QGIS Canada 回复 Camilo（等登录 OSGeo）。2 周后（12-20 前后）看 GIS SE 两条有没有追问、Launching Next/SaaSHub/Tiny Startups 是否上线。
 - 日期：2026-12-06 更新
 
 ### 7. 相邻格式页面：下一批（等这 10 页收录、有点击后再做）
