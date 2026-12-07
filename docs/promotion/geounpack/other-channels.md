@@ -91,31 +91,35 @@ https://geounpack.com/
 
 ## 3. Hacker News：Show HN（只发一次）
 
-- 规则来源：https://news.ycombinator.com/showhn.html
+**2026-12-07 更新：** 按现在的网站功能（KML/KMZ/GPX/CSV/Excel/Shapefile 互转、Excel 和 GPX 导出、开源命令行仓库 esri-package-unpack）和最新规则重写了标题和作者评论。完整稿、规则对照和发帖时间见云端工作区的 `promo-out/posts-v2ex-showhn.md`，要点抄在这里：
+
+- 规则来源：https://news.ycombinator.com/showhn.html 、https://news.ycombinator.com/newsguidelines.html （2026-12-07 核实）
 - 规则要点：
-  - “Show HN is for something you've made that other people can play with.” 必须是自己做的、大家能直接试用的东西（GeoUnpack 不用注册，符合）。
-  - “The project must be something you've worked on personally and which you're around to discuss.”——发帖后要在线回复问题。
-  - “Please don't ask friends to upvote or comment.”——**绝对不要请朋友点赞**。
-  - 标题以 “Show HN” 开头。
-- 怎么提交：注册 https://news.ycombinator.com ，点顶部 “submit”，Title 填下面的标题，URL 填 https://geounpack.com/ ，然后立刻在自己的帖子下面发一条“作者说明”评论。
-- 时间建议：北美工作日上午（美东 8–10 点）。发完后 2–3 小时内守着回复。
+  - 必须是自己做的、大家能直接试用的东西，不收落地页、注册页、博客文章；最好不要求注册（GeoUnpack 符合）。
+  - 做的人要在场回答问题；标题以 "Show HN" 开头；不要请朋友点赞或评论。
+  - **新：社区规则写明 "Don't post generated text or AI-edited text."** 作者评论必须用 Jiayi 自己的话写，下面的英文只作事实和结构参考。
+- 时间：北京时间周二到周四 21:00–22:30（= 美东冬令时 8:00–9:30），守到 0:30–1:00 回复。避开要守 Product Hunt 的那个周末前后。
 - 预期：大多数 Show HN 只有很少的浏览；这是一次性尝试，不成功不要重发。
 
-**标题：** `Show HN: GeoUnpack – open Esri .lpk/.mpk/.gdb files in the browser (GDAL WASM)`
+**标题（77 字符）：** `Show HN: GeoUnpack – Open Esri .lpk/.mpk/.gdb files in the browser (GDAL WASM)`
 
-**作者评论：**
+**作者评论（参考稿，用自己的话重写）：**
 ```
-Hi HN, I'm Jiayi, an independent developer in Canada.
+Hi HN, I'm Jiayi, an independent developer.
 
-GIS people often receive Esri "packages" (.lpk/.mpk and the newer .lpkx/.mpkx) or file geodatabases from government agencies or consultants, and you need ArcGIS to open them the official way. It turns out they're 7-Zip archives containing a file geodatabase, which GDAL's OpenFileGDB driver can read.
+People in GIS often get Esri "packages" (.lpk/.mpk, and the newer .lpkx/.mpkx) or zipped file geodatabases from agencies or consultants, and the official way to open them needs ArcGIS. It turns out they are 7-Zip archives with a file geodatabase inside, which GDAL's OpenFileGDB driver can read.
 
-GeoUnpack runs 7-Zip (7z-wasm) and GDAL (gdal3.js) in a Web Worker, lists the layers, previews them with Leaflet, and exports GeoPackage/Shapefile/GeoJSON/KML/KMZ/CSV. Nothing leaves the browser. The GDAL wasm is ~28 MB, so first load is slow; it's cached after that.
+GeoUnpack runs 7-Zip (7z-wasm) and GDAL (gdal3.js) in a Web Worker. It lists the layers, previews them on a Leaflet map and exports GeoPackage, Shapefile, GeoJSON, KML/KMZ, CSV, Excel or GPX. It also converts between KML/KMZ, GPX, Shapefile and spreadsheets with coordinate columns. Your file is never uploaded; the only requests are the engine download and an anonymous event counter (event name and size bucket, no file names or contents).
 
-Limits: vector only (no raster/tile packages yet), ~150 MB files because everything is in memory. Symbology (.lyr/.lyrx) isn't converted.
+The GDAL wasm is about 28 MB, over Cloudflare Pages' 25 MB per-file limit, so it is served from R2 with jsDelivr as a fallback. First load is slow, then it's cached.
 
-I'd love feedback, especially files that break it.
+Limits: vector only (no raster or tile packages), files up to 150 MB because everything runs in memory, and symbology (.lyr/.lyrx) is not converted.
+
+The site isn't open source, but I put the same approach in a small MIT command-line tool (Python + 7-Zip + ogr2ogr): https://github.com/shenjiayi692-maker/esri-package-unpack
+
+It's free with no sign-up. I'd especially like files that break it.
 ```
-（发之前确认这些技术描述仍然准确，比如 150 MB 上限、28 MB 引擎。）
+（发之前再确认：还没开始收费、150 MB 上限和 28 MB 引擎没变。开始收费后要改 "free with no sign-up"。）
 
 ---
 
