@@ -91,7 +91,7 @@ https://geounpack.com/
 
 ## 3. Hacker News：Show HN（只发一次）
 
-**2026-12-07 更新：** 按现在的网站功能（KML/KMZ/GPX/CSV/Excel/Shapefile 互转、Excel 和 GPX 导出、开源命令行仓库 esri-package-unpack）和最新规则重写了标题和作者评论。完整稿、规则对照和发帖时间见云端工作区的 `promo-out/posts-v2ex-showhn.md`，要点抄在这里：
+**2026-12-07 更新：** 按现在的网站功能（KML/KMZ/GPX/CSV/Excel/Shapefile 互转、Excel 和 GPX 导出、开源命令行仓库 esri-package-unpack）和最新规则重写了标题和作者评论。完整稿、规则对照和发帖时间见云端工作区的 `docs/promotion/geounpack/posts-v2ex-showhn.md`，要点抄在这里：
 
 - 规则来源：https://news.ycombinator.com/showhn.html 、https://news.ycombinator.com/newsguidelines.html （2026-12-07 核实）
 - 规则要点：

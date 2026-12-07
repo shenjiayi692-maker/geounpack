@@ -63,6 +63,12 @@
 - 12-06 晚：已完成——GitHub 仓库 https://github.com/shenjiayi692-maker/esri-package-unpack 已公开（代码已推，Website=geounpack.com，12 个 Topics）；GIS SE #470066、#12974 已发（答案 501822、501823）；Launching Next 已提交（编号 194905，等审核邮件）；SaaSHub 已免费提交（下一步在其管理页做域名验证）；Tiny Startups 填完 5 步后发现上架要付 £69（没有免费选项，资料只是“已保存”），按不付费原则放弃；QGIS Canada 给 Camilo 的回复已填好，等 Jiayi 点发送。
 - 12-06 晚续：Fazier 徽章已上线（页脚，宽 120px，隐私页已说明）；Fazier 免费上架还需 Jiayi 先在 Fazier 上给别人的产品写 3 条有用的评论，并且要求网站 DR>0（新站可能还是 0，到时再看），之后在 fazier.com/launch 点 Verify Badge。Product Hunt 草稿已建，12-06 Jiayi 已填完 Logo 和排期（名称、标语、描述、Free、标签 Maps/Productivity/Data Visualization、3 张截图、YouTube 视频、作者首评、“I made this”），只差 Logo（用 https://geounpack.com/logo-512.png，12-06 新加）和排期：选一个周六或周日 00:01 PT 发布。
 - 12-07 核查：① 5 家图书馆跟进邮件 Jiayi 已于 12-06 全部发出（UNT 那封发给 Deborah），截至 12-07 都没回复；每家只跟进这一次，不再写。② Fazier：3 条评论已完成（3/3），徽章已上线，但 Ahrefs 查 geounpack.com 的 DR 还是 0（显示 348 个引荐域名，多是垃圾站，不算数），不满足“DR>0”条件，所以先不勾“符合条件”、不点 Verify Badge；等 DR>0 再提交（12-19 复盘时顺便查 DR）。③ Daniel Launches 这类“放徽章换收录”的小目录不做：外链价值低，页脚也不再加更多徽章。
+- 12-07 晚外链第二轮（4 个并行 agent，材料都在 docs/promotion/geounpack/）：
+  ① 资源页外联 `resource-outreach-2026-12.md`：11 个目标。12-07 已发 Yale、Waterloo、Dartmouth、KU 4 封，UChicago 已在 Chrome 打开待发。下周（12-14 前后）发 #8 UT Austin、#9 UTK、#10 GISGeography；#5 TerraLab（联系表单）、#6 采矿 QGIS 手册（GitHub issue）、#11 Sedgwick（先核实 ArcGIS Explorer 已停用）再往后。每家只跟进一次。
+  ② GIS SE `gis-se-2026-12-07.md`：旧回答都没有评论；501823 得 −1，先不动，跌到 −3 或被说推广就删掉链接段；501822 建议加一段“这个 USGS 文件 GDAL 打不开”的说明（草稿已写）。新排期：12-08 周 N1 #30783 + #28939（都不带链接），之后每周 2 条，见文件里的表。
+  ③ awesome 列表 `awesome-prs-2026-12.md`：awesome-gis 和 Awesome-Geospatial 的分支已推到 Jiayi 的 fork；awesome-open-geoscience 要她先 fork。都等 PyPI 发布后再开 PR；Awesome-Geospatial 建议等仓库有星标/用户再提。
+  ④ PyPI `pypi-steps.md`：esri-package-unpack 已能打包（60cab9f），等 Jiayi 注册 PyPI、加 trusted publisher、在 GitHub 发 v0.1.0 release。
+  ⑤ V2EX / Show HN 文案 `posts-v2ex-showhn.md`：两个平台都禁止 AI 写的帖子，文案只当事实清单，Jiayi 自己改写措辞后再发；Show HN 选周二到周四北京时间 21:00–22:30 发，守到 1 点左右。
 - 原待定：Fazier（要加页脚徽章）、Product Hunt（要截图，周末发）、Uneed（2027-01-01 后）、QGIS Canada 回复 Camilo（等登录 OSGeo）。2 周后（12-20 前后）看 GIS SE 两条有没有追问、Launching Next/SaaSHub/Tiny Startups 是否上线。
 - 日期：2026-12-06 更新
 
