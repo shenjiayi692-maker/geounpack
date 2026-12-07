@@ -50,3 +50,6 @@ The check downloads the example from the page, selects each layer individually, 
 Result 2026-11-28: 8 cases, failures: 0. Outputs checked with pyogrio (feature counts, ExtendedData columns in the .dbf, bounds, UTM 18N → WGS84 in KML/KMZ/GeoJSON).
 
 2026-11-29: added `scripts/fixtures/hike.gpx` (waypoints with accents, a route, a two-segment track with times) and cases for KML→GPX (incl. the expected polygon failure), GPX→KML/KMZ/CSV/GPX, KML→CSV (X/Y columns for points), open-kml-file and shapefile-viewer. 14 cases, failures: 0.
+
+## Sample added 2026-12-07
+mac_gdb.zip: the dtl_st.gdb from USA_States.lpk (ArcGIS Online 1a6cae723af14f9cae228b133aebc620) zipped with a `__MACOSX/dtl_st.gdb/._*` AppleDouble copy of every file, as macOS Finder does. Before the fix this file failed to open; it must open with 1 layer.

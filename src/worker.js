@@ -43,9 +43,13 @@ function versionScore(path) {
   return best;
 }
 
+// macOS adds __MACOSX/ copies, ._ AppleDouble files and .DS_Store when zipping: they are not data, and a
+// __MACOSX/x.gdb folder of ._ files looks like a geodatabase to GDAL but crashes or fails it.
+const isMacJunk = (name) => name === '__MACOSX' || name.startsWith('._') || name === '.DS_Store';
+
 function walk(FS, dir, acc) {
   for (const name of FS.readdir(dir)) {
-    if (name === '.' || name === '..') continue;
+    if (name === '.' || name === '..' || isMacJunk(name)) continue;
     const p = `${dir}/${name}`;
     const st = FS.stat(p);
     if (FS.isDir(st.mode)) {
@@ -74,7 +78,7 @@ function dedupe(paths) {
 function copyTree(srcFS, src, dstFS, dst) {
   dstFS.mkdirTree(dst);
   for (const name of srcFS.readdir(src)) {
-    if (name === '.' || name === '..') continue;
+    if (name === '.' || name === '..' || isMacJunk(name)) continue;
     const s = `${src}/${name}`;
     const d = `${dst}/${name}`;
     if (srcFS.isDir(srcFS.stat(s).mode)) copyTree(srcFS, s, dstFS, d);
@@ -224,12 +228,15 @@ async function openFile(file) {
   const result = [];
   const base = `/input/f${fileCounter}`;
   const register = makeRegister(G, result);
+  // one unreadable geodatabase must not cost the user the others
+  let firstError = null;
   for (const g of gdbs) {
     const name = g.split('/').pop();
     const dst = `${base}/${register.next()}/${name}`;
     copyTree(sz.FS, g, G.Module.FS, dst);
-    await register(dst, name);
+    try { await register(dst, name); } catch (e) { firstError = firstError || e; }
   }
+  if (firstError && !result.length && !shps.length && !others.length) throw firstError;
   await registerShapefiles(G, sz.FS, shps, base, register);
   for (const o of others) {
     const name = o.split('/').pop();
@@ -244,7 +251,7 @@ async function openFile(file) {
 
 function listFiles(FS, dir, acc = []) {
   for (const name of FS.readdir(dir)) {
-    if (name === '.' || name === '..') continue;
+    if (name === '.' || name === '..' || isMacJunk(name)) continue;
     const p = `${dir}/${name}`;
     if (FS.isDir(FS.stat(p).mode)) listFiles(FS, p, acc); else acc.push(p);
   }
@@ -274,7 +281,7 @@ async function openFiles(files) {
   progress('Reading the files…');
   const dir = `/loose/f${fileCounter}`;
   G.Module.FS.mkdirTree(dir);
-  for (const f of files) G.Module.FS.writeFile(`${dir}/${f.name.replace(/[\\/]/g, '_')}`, new Uint8Array(await f.arrayBuffer()));
+  for (const f of files) if (!isMacJunk(f.name)) G.Module.FS.writeFile(`${dir}/${f.name.replace(/[\\/]/g, '_')}`, new Uint8Array(await f.arrayBuffer()));
   const shps = G.Module.FS.readdir(dir).filter((n) => /\.shp$/i.test(n)).map((n) => `${dir}/${n}`);
   if (!shps.length) throw new Error('No .shp file was selected. Select the .shp file together with its .shx, .dbf and .prj files, or a .zip of them.');
   const result = [];
@@ -486,13 +493,18 @@ self.onmessage = async (e) => {
   } catch (err) {
     let msg = err?.message || (typeof err === 'string' ? err : '');
     if (!msg || msg === '[object Object]') msg = "Something went wrong while reading this file. It may be damaged or in a format GeoUnpack doesn't support yet.";
-    const oom = /memory|Aborted\(|out of bounds/i.test(msg);
+    // Only real allocation failures are "out of memory". A wasm "index out of bounds" or an abort while
+    // reading usually means unusual or damaged data (e.g. a geodatabase GDAL cannot parse), not memory.
+    const oom = /out of memory|Cannot enlarge memory|allocation failed|OOM|Array buffer allocation/i.test(msg);
+    const badData = !oom && /out of bounds|Aborted\(|unreachable|RuntimeError/i.test(msg);
     self.postMessage({
       id,
       type: 'error',
       error: oom
         ? 'Your browser ran out of memory for this file. Try exporting one layer at a time, or a smaller file.'
-        : msg,
+        : badData
+          ? "Part of this file could not be read: the data is damaged or uses a structure GeoUnpack doesn't support yet. If it is a zipped .gdb, zip the .gdb folder again (on a Mac, include only the .gdb folder)."
+          : msg,
     });
   }
 };
