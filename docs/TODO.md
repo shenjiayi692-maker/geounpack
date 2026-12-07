@@ -136,7 +136,8 @@
 - 建议顺序：P1（模板，一次提交，跑全部测试）→ 12-19 看数据 → P2 → P3 按每次 3–5 页分批 → P4。一次只动一类，改完 2–4 周回 GSC 看展示、查询词和排名再继续（哥飞：改完回 GSC 观察，不把一次变化直接当原因）。
 - 12-06 Jiayi 要求 P1–P4 一次做完（不按上面分批），已合并上线（mvp-v0.1 + main）：P1 模板（分支 seo-p1-template）、P2/P3 Esri+GDB 19 页（seo-content-esri）、P3 KML 组 10 页（seo-content-kml）、P4 印尼语 4 页（seo-id-local）。测试 smoke-kml-shp / smoke-id / smoke-tables / smoke-browser 全部 failures: 0；45 页在 360px 宽都没有横向滚动。重复文字占比（seo-audit 重跑）：Esri 包页 55% → 25%，GDB 页 61% → 19%，KML 组 55% → 20%，报错页 48% → 16%；每页站内链接约 45 → 11–19 个。顺带改正 3 处旧说法：KML→GPX 不保留高程、单个 .shp 能打开、KML→CSV 列顺序。细节见 DEV_NOTES 12-06。
 - 注意：因为一次全改，12-19 的 4 周对比（第 2 项）里，标题/排名变化不能只归因到某一类改动；12-19 和 01-09 各看一次 GSC（展示、查询词、排名、收录），哪组掉了再回看那组的改动。
-- 待办：① 印尼语页 10 句没把握的句子请母语者看（清单在本次对话的汇报里，也可在 pages.json 的 4 个 id 页里找）；② 印尼语页上“缺 .prj / 缺 .dbf”的提示还是英文（app.js 没翻译），下次改代码时补；③ Esri 真实样本（ArcGIS Online 下载被代理拦）这次只用仓库里的 2 个样本测过，下次在能下载的环境补测。
+- 12-07 已完成：① Jiayi 请人校对的 10 句印尼语已按校对意见改上线（OSS 页小标题改为 “Kapan harus menggunakan titik atau poligon di OSS?”；正文统一用 menginstal/mengunggah，标题保留 upload/instal 等常用词）；② 印尼语页上“缺 .prj / 缺 .dbf / 重建 .shx”的提示已翻译。
+- 待办：Esri 真实样本（ArcGIS Online 下载被代理拦）这次只用仓库里的 2 个样本测过，下次在能下载的环境补测。
 - 日期：2026-12-06 记录
 
 ## 最近完成

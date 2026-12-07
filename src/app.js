@@ -155,6 +155,9 @@
     [/^No longitude\/latitude columns were found\.[\s\S]*?(?= Jika Anda|$)/, 'Kolom bujur/lintang tidak ditemukan. Beri nama kolom longitude dan latitude (atau lon/lat, lng, x/y, bujur/lintang) berisi derajat desimal dengan titik (106.8272), atau simpan bentuk tiap objek di kolom bernama WKT.'],
     [/^Reading the table…/, 'Membaca tabel…'],
     [/^This table is empty\./, 'Tabel ini kosong.'],
+    [/^The \.dbf file was missing, so there are no attributes[\s\S]*$/, 'File .dbf tidak ada, jadi atributnya tidak tersedia: hanya bentuk objek dan nomor record. Agar tabel atribut tetap ada, pilih file .dbf (dan .shx) bersama file .shp.'],
+    [/^The \.shx index file was missing and has been rebuilt from the \.shp\./, 'File indeks .shx tidak ada, jadi GeoUnpack membuatnya ulang dari file .shp.'],
+    [/^No coordinate system was found \(missing \.prj file\)[\s\S]*$/, 'Sistem koordinat tidak ditemukan (file .prj tidak ada). Untuk ekspor ke KML, KMZ, dan GeoJSON, GeoUnpack menganggap koordinatnya sudah berupa bujur/lintang. Jika posisi objek bergeser, tambahkan file .prj.'],
   );
   const ID_WORDS = { Points: 'Titik', Lines: 'Garis', Polygons: 'Poligon', Table: 'Tabel', Preview: 'Pratinjau', 'Email us the file': 'Kirim file lewat email',
     'Download the original KML inside this KMZ': 'Unduh KML asli dari KMZ ini', ' (unchanged, keeps its styles and folders).': ' (termasuk style dan folder aslinya).' };
@@ -448,7 +451,7 @@
         ? 'The .dbf file was missing, so there are no attributes: only the shapes and a record number. To keep the attribute table, select the .dbf (and .shx) together with the .shp.'
         : layers.some((l) => l.rebuilt?.includes('shx')) ? 'The .shx index file was missing and has been rebuilt from the .shp.' : '';
       const prjNote = noPrj ? 'No coordinate system was found (missing .prj file): KML, KMZ and GeoJSON output will assume the coordinates are already longitude/latitude. If the shapes end up in the wrong place, add the .prj file.' : '';
-      for (const note of [prjNote, rebuiltNote].filter(Boolean).reverse()) { const p = document.createElement('p'); p.className = 'status extra'; p.textContent = note; status.after(p); }
+      for (const note of [prjNote, rebuiltNote].filter(Boolean).reverse()) { const p = document.createElement('p'); p.className = 'status extra'; p.textContent = tr(note); status.after(p); }
       if (originalKml) {
         // shown in its own line so the map preview's status messages don't replace it
         const p = document.createElement('p');
