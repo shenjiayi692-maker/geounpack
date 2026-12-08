@@ -13,7 +13,7 @@
 | GitHub esri-package-unpack | 开源 CLI | 自己建 | 免费 | 待查 | / | 2026-12-06 | 待查 | 已公开；PyPI 0.1.0 已发布（12-08） |
 | awesome-gis #333 | 列表 | PR | 免费 | — | / | 2026-11-25 | — | 等维护者 |
 | awesome-gis（CLI，Python 区） | 列表 | PR | 免费 | — | GitHub 仓库 | 2026-12-08 | — | PR 已开，等维护者 |
-| awesome-open-geoscience（CLI） | 列表 | PR | 免费 | — | GitHub 仓库 | 2026-12-08 | — | 已 fork、分支已推，PR 待 Jiayi 点提交 |
+| awesome-open-geoscience（CLI） | 列表 | PR | 免费 | — | GitHub 仓库 | 2026-12-08 | — | PR 已开，等维护者 |
 | Awesome-Geospatial | 列表 | PR | 免费 | — | — | — | — | 11-18 收录后被删；等仓库有星标再提 |
 | AlternativeTo | 目录 | 表单 | 免费（不付费插队） | — | / | 2026-11-13 | — | 普通队列 |
 | SaaSHub | 目录 | 表单 | 免费 | 待查 | / | 2026-12-06 | 待查 | 待审核 |
