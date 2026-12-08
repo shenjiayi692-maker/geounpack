@@ -147,6 +147,42 @@
 - 待办：Esri 真实样本（ArcGIS Online 下载被代理拦）这次只用仓库里的 2 个样本测过，下次在能下载的环境补测。
 - 日期：2026-12-06 记录
 
+### 12. 按群友「不晚」《做老词，什么时候都不晚》（哥飞公众号 12-07）补的老词体检（12-08，只评估，改动等 Jiayi 确认；只改现有页面、不新增）
+- 说明：这篇是群友个人经验，不是哥飞原话；和哥飞知识库冲突处以哥飞为准，下文用【冲突】标出。他不用 intitle/KGR 筛词，本站继续按哥飞的方法。
+- **先说最要紧的发现（不在原清单里）：11-25 起曝光断崖。** GSC 按天：11-16～11-24 每天 37–123 次曝光（排名 6–10），11-25 降到 21，11-26 以后每天 1–9 次；对比 11-14～25 和 11-26～12-07，mpkx（34→0）、lpkx file（15→0）、gdb to kmz（13→0）、gdb to kml、how to open lpk file 等全部词一起消失。收录正常（Pages 报告 30 页已收录、4 个跳转），robots/sitemap 正常，11-24～26 没有相关代码改动。时间点紧跟 Google 11 月核心更新结束（11-10 开始、11-24 完成），也符合新域名（11-13 注册）上线头两周“试用排名”后回落的常见情况。12-06 的大改在掉之后，不是原因。
+  - 建议：① 不为这次下跌再大改页面（哥飞：改完回 GSC 观察，不把一次变化直接当原因）；② 12-19 复盘时先看曲线有没有回升，再判断 12-06 改动的效果；③ 外链照常做（这是新站排名回不来的主要短板，DR 仍是 0）；④ 已预告 12 月还有一次核心更新，期间不动标题。
+- **1. 竞品深拆（看站表，已做部分）**
+  - MyGeodata Converter（mygeodata.cloud，2010 年起，自称每月 15 万次转换）：靠自然搜索 + 一格式对一页的内页矩阵（如 /converter/gdb-to-kmz）获客。Ahrefs：DR 63，约 1.4K 个引荐站、4.9K 外链、63% dofollow。外链几乎都是“自然提及”：GIS SE 回答、Lifewire 等科普文、西班牙地籍局文档、高校课程讲义（bookdown）、Flourish 帮助中心、骑行/户外站（下载 KML 转 GPX）。商业化：免费 3 次/月、5 MB/月、免登录；之后月付 $7 / $19（标“Best value”）/ $39，年付省 30%；另有按单次转换付费（上传后最后一步才报价）。文件上传到 AWS，31 天后删。
+  - 我们比它多给的：文件不上传（敏感数据、单位电脑能用）、不限次数、直接打开 .lpk/.mpk 包（它要求传 GDB 文件）、每页讲清楚这个格式对的坑。可以做得更好的：它有坐标系选择（7,000+ CRS），我们只有固定输出；它有一次性付费入口。
+  - AnyConv / Aspose / convert.guru / reaConverter：泛格式转换站，靠品牌和大站权重铺词，不是专门的 GIS 站，不照抄它们的外链。
+  - Esri 包相关词（lpk to shapefile、mpkx file）的首页多是教程（winwaed 博客、Esri 支持文章、Geography Realm），不是工具 → 信息增量就是“教程 + 能直接用的工具”。
+  - 没做成：Wayback 历史（工具里打不开 archive.org，需 Jiayi 手动看或下次换方法）；电脑/手机新用户走一遍（下次在内置浏览器做，截图记进看站表）；近 1 年新上线并排上来的竞品还没找到合适的（atlas.co/convert 出现在结果里，但页面打不开，待补）。
+  - 待办：建 `docs/promotion/geounpack/competitors.md` 看站表（基本资料、获客、核心词和落地页、外链、体验、商业化、历史、下一步），每 1–2 个月回看一次 MyGeodata 的 sitemap 新增页面。
+- **2. 外链：跳出 AI 圈子**（照 MyGeodata 的外链来源找同类渠道）
+  - 值得做、同行少用的：① 发布 .gdb/.lpk 数据的政府/机构开放数据下载页（“下载后怎么打开”说明处）；② 数据可视化工具的帮助中心（Flourish、Datawrapper 一类讲 shapefile/KML 的文章）；③ 高校课程讲义和 GIS 课程网站（bookdown、GitHub Pages）；④ 户外/骑行/无人机社区（KML↔GPX）；⑤ 印尼 OSS/KKPR 教程站（印尼页）。
+  - 内容资产：教程页（已有）、可再分发的示例文件（11-28 已加 survey 示例）、开源 CLI（已有）、对比表（mygeodata-alternative 页）。最值得被引用的是“示例文件 + 一步步打开教程”。
+  - 待办：建外链资源库 `docs/promotion/geounpack/backlink-library.md`，列：来源网址、主题、能否提交、成本、有无真实访问、对应落地页、发布日期、是否收录；把已做的（图书馆、GIS SE、目录、awesome、开源仓库）先填进去，以后每条外链都记。真实访问看 Cloudflare Web Analytics 的引荐来源。
+- **3. 找词：拆解法补候选（只列、不建页，冻结期遵守第 9 项）**
+  - 动作：open / view / convert / extract / unpack；输入：lpk、lpkx、mpk、mpkx、gdb（zip）、kml、kmz、gpx、shp、xlsx；输出：shp、gpkg、geojson、kml、kmz、csv、xlsx、gpx；人群：GIS 学生、测绘/环评咨询、地质矿业、印尼 OSS 申请人；场景：Mac、Chromebook、单位电脑不能装软件、没有 ArcGIS 许可；约束：online、free、private/no upload、without arcgis、in browser。反向：shp to kml 已有；“gdb to lpk/打包”做不了，不列。
+  - 初筛候选（都要在 Google 首页核对意图后再定）：gdb viewer online（只看不转，可能并入现有 lpk/mpk viewer 思路或首页）、geodatabase to excel（现有 gdb-to-csv 已能出 Excel，先并入该页标题/FAQ）、open gdb on mac（场景词，并入 open-lpk-without-arcgis 或 gdb 页 FAQ）、extract lpk / unzip mpk（换说法，并入现有页）、kml viewer（第 7 项已记，先看 /open-kml-file/ 的查询）。目前没有发现必须新建页的独立功能词。
+  - 结构已是“首页主词 + 内页长尾”，内页和首页互链在 12-06 已做好。上新页节奏：首页主词收录、有排名、流量在涨才每周 1 个精品页——按现在的曲线，暂时不满足。
+- **4. 冷启动：选 2 种**
+  - ① 精准社媒（主）：人群和地方——GIS 专业学生和图书馆员（高校 LibGuides 外联在做）、GIS Stack Exchange（每周 2 条，排期见 gis-se-2026-12-07.md）、r/gis 和 r/QGIS（Reddit 账号已能发，遇到“打不开 .lpk/.gdb”的帖子才回，每天最多 1 条带链接）、印尼 OSS/KKPR 申请人（Facebook 群、Kaskus 的 OSS 讨论帖，用印尼页 /id/shp-polygon-oss/）。
+  - ② 老站给新站导流 / 同人群小工具：CadHop（CAD/3D 文件转换）的用户（工程、测绘）和本站重叠，两站互放一个入口（页脚“同一开发者的其他工具”或相关格式页的一句话），About 页已有 Find Shutter Count 链接，可同样加 CadHop。【需 Jiayi 确认 CadHop 那边愿意放】
+  - 不选：投广告（Google Ads 账号目前开不了）、付费导航站（已决定不付费）、免费额度（本站已经全免费）、分享送积分（没有账号体系）。
+- **5. 商业化（还没收款）**
+  - 生意账：会付钱的是收到 Esri 包、手上没有 ArcGIS 的咨询/工程/学术人员；用得少（一次任务一两次）；免费竞品：7-Zip + QGIS 能手动做，MyGeodata 免费 3 次/5 MB；剩下值钱的一步是“不装软件、不上传，一次把大文件里所有图层导出”；我们每次服务的边际成本几乎为 0（浏览器里算，GDAL 从 R2 下发，R2 出站免费）。
+  - GSC 有明显“工作日高、周末低”：11-14（六）11、11-15（日）21、11-21（六）17、11-22（日）36 次曝光，同期工作日 37–123 次 → 低频工作任务。
+  - 初步方案：免费 = 预览 + 小文件全部导出（维持现在的口碑和数据）；付费 = 单文件解锁（HANDOFF 原定 USD 7）或积分包（例如 10 个文件一包），面向大文件/多图层/批量。【冲突】「不晚」建议低频任务用一次性付费而不是订阅；哥飞（PLAYBOOK 第 8 节）主张“大胆上订阅、上年付”。按哥飞为准：两种都上——单次解锁 + 月付/年付，页面默认高亮年付；用数据看哪个卖得动。收款复用 homealoneai.app 已接好的 Creem。
+  - 时机：PLAYBOOK“新站先换数据再换钱”——等曝光恢复、每天打开数稳定后再开付费，现在不开。
+- **6. 埋点和 90 天节奏**
+  - 现有事件（D1）：open_ok、open_fail、export_ok、export_fail、preview_fail、crash；页面浏览看 Cloudflare Web Analytics。12-06～07 每天 open_ok 6–17、export_ok 5–12。
+  - 缺：landing_view（用 CF Web Analytics 代替，不另加）、sample_used（点示例文件）、下载结果单独计数（export_ok 已近似）、pricing_view / checkout_started / payment_succeeded（等接付费时一起加）。会话录屏：11-24 已决定不装 GA/Clarity（隐私承诺），维持；改用失败事件的分类找卡点。
+  - 每周记录（周二周检时写进这里）：核心查询曝光/点击、真实访客（CF Web Analytics）、open_ok/export_ok、引荐来源、本周改了什么。
+  - 改有排名的页面：今后一次只改一处（Title 或 H1），观察 1–2 周再改下一处。（12-06 那次是一次性大改，已发生，不再追加。）
+  - 90 天节点：2027-02-12 前后（域名 11-13 注册）看 GSC 曲线，把本站归入“重点发展 / 低成本维护 / 停止投入”之一并写理由。
+- 建议顺序（都等 Jiayi 确认）：① 建看站表和外链资源库（文档，不改代码）；② 12-19 复盘先看 11-25 下跌有没有回升；③ 外链继续按第 6 项的周节奏；④ 加 sample_used 事件（小改代码）；⑤ CadHop 互放入口；⑥ 付费等曝光恢复后再议。
+
 ## 最近完成
 - 2026-12-07 Mac 压缩的 .gdb 修复：12-06 /gdb-to-shapefile/ 有 2 次“内存不足”和 2 次引擎崩溃（1–10 MB 的 zip）。用真实 .gdb 测试，大小不是原因；带 `__MACOSX/` 的 zip（Mac 访达“压缩”常带）会让 GDAL 把 `__MACOSX/x.gdb` 当成地理数据库去读而失败，线上复现了整个文件打不开。现在跳过 `__MACOSX`、`._` 文件和 .DS_Store，一个数据库读不了也不再拖垮其他数据；wasm 的“越界”不再被误报成“内存不足”，改为提示数据读不了、建议重新压缩（统计记 `bad_data`）。用户原文件拿不到，所以没法百分之百确认就是这个原因，12-19 复盘时看 `memory`、`bad_data` 是否还出现。7 个真实样本（含 Mac 版 zip）回归 failures: 0。
 - 2026-12-05 打开失败修复（11-24 至 12-04：打开失败 28 次、成功 35 次）：① 只选了 .shp（或缺 .shx/.dbf）不再拒绝，.shx 从 .shp 重建、缺 .dbf 时补一个只有记录编号的属性表，并单独一行提示少了什么（`shp_parts` 4 次，都在 /shapefile-to-kmz/）；② 压缩包里套压缩包会再拆两层，包里的 GeoPackage、GeoJSON、KML、GPX 也会读取；③ “没找到矢量数据”分开说明：只有图层样式（数据在服务器或别人电脑上，请对方带数据重新打包）、栅格包、瓦片包，这三种不再附“把文件发给我们”。缺 .prj 的提醒也改成单独一行，不再被地图预览覆盖。统计新类别：`ref_only`、`raster`、`tiles`、`shp_empty`，打开成功时补过零件记 `:rebuilt-dbf-shx`。7 种情况浏览器实测通过（导出 KMZ 坐标正确），6 个真实样本回归 failures: 0。
