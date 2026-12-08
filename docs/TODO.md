@@ -181,6 +181,7 @@
   - 每周记录（周二周检时写进这里）：核心查询曝光/点击、真实访客（CF Web Analytics）、open_ok/export_ok、引荐来源、本周改了什么。
   - 改有排名的页面：今后一次只改一处（Title 或 H1），观察 1–2 周再改下一处。（12-06 那次是一次性大改，已发生，不再追加。）
   - 90 天节点：2027-02-12 前后（域名 11-13 注册）看 GSC 曲线，把本站归入“重点发展 / 低成本维护 / 停止投入”之一并写理由。
+- 12-08 晚已在 Chrome 填好、等 Jiayi 点：① PyPI pending publisher（点 Add）；② GitHub release v0.1.0（点 Publish release，触发自动发布到 PyPI）；③ GIS SE #30783 回答（N1，无链接；关系类那段已缩短、末行用不含 tested 的短版）；④ 501822 编辑（加该 USGS 文件的说明、改末行）；⑤ QGIS Canada 新帖“5 分钟演示”（文案 1B；Camilo 那条 12-06 已回）。#28939 隔一天再发。
 - 12-08 Jiayi 确认：CadHop 互放入口先不做。已完成：看站表 `docs/promotion/geounpack/competitors.md`、外链资源库 `docs/promotion/geounpack/backlink-library.md`（已把做过的外链都填进去，以后每条都记）。sample_used 不用加：示例文件已在 open_ok/export_ok 里带 `sample` 标记。商业化等曝光恢复后再议。
 - 建议顺序（都等 Jiayi 确认）：① 建看站表和外链资源库（文档，不改代码）；② 12-19 复盘先看 11-25 下跌有没有回升；③ 外链继续按第 6 项的周节奏；④ 加 sample_used 事件（小改代码）；⑤ CadHop 互放入口；⑥ 付费等曝光恢复后再议。
 
