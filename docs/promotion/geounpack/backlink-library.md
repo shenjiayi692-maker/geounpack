@@ -1,0 +1,36 @@
+# 外链资源库
+
+每条外链或外链尝试都记一行。“真实访问”看 Cloudflare Web Analytics 的引荐来源；“收录”指链接所在页是否被 Google 收录。优先记能带来真实用户的渠道，不只看 DR。
+
+| 来源 | 主题 | 能否提交 | 成本 | 真实访问 | 落地页 | 发布日期 | 收录 | 状态 |
+|---|---|---|---|---|---|---|---|---|
+| QGIS Canada 论坛自我介绍帖（OSGeo） | GIS 用户组 | 自己发帖 | 免费 | 待查 | / | 2026-11-29 | 待查 | 已发，Camilo 回复 “very useful”，回帖待发 |
+| GIS SE #29501、#64309 | lpk/mpk 问答 | 自己回答 | 免费 | 待查 | /open-lpk-in-qgis/ 等 | 2026-11-22 | 待查 | 已发 |
+| GIS SE #470066、#12974 | lpk/gdb 问答 | 自己回答 | 免费 | 待查 | /gdb-to-shapefile/ | 2026-12-06 | 待查 | 已发（#12974 得 −1） |
+| GitHub esri-package-unpack | 开源 CLI | 自己建 | 免费 | 待查 | / | 2026-12-06 | 待查 | 已公开；PyPI 发布中 |
+| awesome-gis #333 | 列表 | PR | 免费 | — | / | 2026-11-25 | — | 等维护者 |
+| awesome-gis / awesome-open-geoscience（CLI） | 列表 | PR | 免费 | — | GitHub 仓库 | — | — | 分支已推，等 PyPI 发布后开 PR |
+| Awesome-Geospatial | 列表 | PR | 免费 | — | — | — | — | 11-18 收录后被删；等仓库有星标再提 |
+| AlternativeTo | 目录 | 表单 | 免费（不付费插队） | — | / | 2026-11-13 | — | 普通队列 |
+| SaaSHub | 目录 | 表单 | 免费 | 待查 | / | 2026-12-06 | 待查 | 待审核 |
+| Launching Next | 目录 | 表单 | 免费 | 待查 | / | 2026-12-06 | 待查 | 待审核（编号 194905） |
+| Product Hunt | 发布 | 表单 | 免费 | 待查 | / | 2026-12 | 待查 | Jiayi 已填写 |
+| Fazier | 目录 | 表单 + 徽章 | 免费 | — | / | — | — | 等 DR>0 再点 Verify Badge |
+| YouTube 视频 4（英/印尼） | 录屏教程 | 自己发 | 免费 | 待查 | /kml-to-shapefile/、/id/ | 2026-12-02 | — | 已发 |
+| 高校图书馆指南：GWU、UNT、Manitoba、UBC、McMaster | 资源页 | 邮件 | 免费 | — | / | 2026-11-22 发，12-06 跟进 | — | 无回复，不再写 |
+| Georgia DNR | 政府说明页 | 邮件 | 免费 | — | / | 2026-12-01 | — | 12-15 跟进一次 |
+| Yale、Waterloo、Dartmouth、KU、UChicago | 资源页 | 邮件 | 免费 | — | / | 2026-12-07 | — | 已发，等回复 |
+| UT Austin、UTK、GISGeography | 资源页 | 邮件 | 免费 | — | / | 计划 12-14 前后 | — | 草稿在 resource-outreach-2026-12.md |
+| TerraLab 博客、QGIS in Mineral Exploration、Sedgwick County | 教程/手册/政府页 | 表单 / GitHub issue | 免费 | — | / | 之后 | — | 草稿在 resource-outreach-2026-12.md |
+
+## 待开发的渠道类型（照 MyGeodata 的外链来源，12-08）
+1. 发布 .gdb / .lpk 数据的政府、机构开放数据下载页（“下载后怎么打开”说明处）。
+2. 数据可视化工具帮助中心（Flourish、Datawrapper 一类讲 shapefile/KML 的文章）。
+3. 高校课程讲义和 GIS 课程网站（bookdown、GitHub Pages）。
+4. 户外、骑行、无人机社区（KML↔GPX 页）。
+5. 印尼 OSS/KKPR 教程站（/id/shp-polygon-oss/）。
+
+## 值得被引用的内容资产
+- 可再分发的示例文件 + 一步步打开的教程（最值得推）。
+- 开源 CLI（esri-package-unpack）。
+- 对比表（/mygeodata-alternative/）。
