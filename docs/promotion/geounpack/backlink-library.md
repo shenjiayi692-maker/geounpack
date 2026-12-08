@@ -6,8 +6,11 @@
 |---|---|---|---|---|---|---|---|---|
 | QGIS Canada 论坛自我介绍帖（OSGeo） | GIS 用户组 | 自己发帖 | 免费 | 待查 | / | 2026-11-29 | 待查 | 已发，Camilo 回复 “very useful”，回帖待发 |
 | GIS SE #29501、#64309 | lpk/mpk 问答 | 自己回答 | 免费 | 待查 | /open-lpk-in-qgis/ 等 | 2026-11-22 | 待查 | 已发 |
-| GIS SE #470066、#12974 | lpk/gdb 问答 | 自己回答 | 免费 | 待查 | /gdb-to-shapefile/ | 2026-12-06 | 待查 | 已发（#12974 得 −1） |
-| GitHub esri-package-unpack | 开源 CLI | 自己建 | 免费 | 待查 | / | 2026-12-06 | 待查 | 已公开；PyPI 发布中 |
+| GIS SE #470066、#12974 | lpk/gdb 问答 | 自己回答 | 免费 | 待查 | /gdb-to-shapefile/ | 2026-12-06 | 待查 | 已发（#12974 得 −1；501822 12-08 补说明） |
+| GIS SE #30783 | gdb 表和关系类 | 自己回答 | 免费 | — | 无链接 | 2026-12-08 | 待查 | 已发（501830） |
+| QGIS Canada “5 分钟演示”帖 | GIS 用户组 | 自己发帖 | 免费 | 待查 | / | 2026-12-08 | 待查 | 已发，等回复 |
+| PyPI esri-package-unpack | Python 包 | 自己发布 | 免费 | 待查 | / | 2026-12-08 | 待查 | 已发布 |
+| GitHub esri-package-unpack | 开源 CLI | 自己建 | 免费 | 待查 | / | 2026-12-06 | 待查 | 已公开；PyPI 0.1.0 已发布（12-08） |
 | awesome-gis #333 | 列表 | PR | 免费 | — | / | 2026-11-25 | — | 等维护者 |
 | awesome-gis / awesome-open-geoscience（CLI） | 列表 | PR | 免费 | — | GitHub 仓库 | — | — | 分支已推，等 PyPI 发布后开 PR |
 | Awesome-Geospatial | 列表 | PR | 免费 | — | — | — | — | 11-18 收录后被删；等仓库有星标再提 |
