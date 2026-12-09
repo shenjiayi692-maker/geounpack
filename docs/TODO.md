@@ -36,6 +36,7 @@
 - 日期：2026-12-06 更新
 
 ### 5. Awesome 列表 PR 和其他外链
+- 12-09 10:00 周检（定时）没跑成：Chrome 扩展连不上（电脑可能休眠），D1 控制台进不去；本会话也读不到 sshuair/awesome-gis 的 PR #333（GitHub 访问未授权、公开 API 也被代理拦）。等 Jiayi 回来、Chrome 在线后补查：#333 状态、12-01 以来 D1 的 .mpk 打开/导出、分类失败、too_big 分段、KML/GPX/CSV/Excel 页的打开和失败。补查完再决定是否停这个周检。
 - 状态：11-25 Jiayi 已提交两个 PR：sacridini/Awesome-Geospatial（Tools 节）和 sshuair/awesome-gis（SaaS 节），分支都是她 fork 里的 `add-geounpack`。
 - 12-01 查：**Awesome-Geospatial**：11-13 的旧 PR #364 其实在 11-18 被合并了，但维护者同一天做了一次清理（提交 7e2fa77），把“新域名、没有社区、自己提交的 SaaS”全部删掉，GeoUnpack 也被删了，现在列表里没有。11-25 的 #390 还开着、没评论，内容和被删的那条一样，大概率会以同样理由被拒。**awesome-gis**：#333（11-13）和 #348（11-25）都开着、没评论，是重复的两个 PR；这个仓库 7-21 以后就没合并过任何东西，维护者不活跃。
 - 建议（等 Jiayi 决定）：关掉重复的 awesome-gis #348，只留 #333；Awesome-Geospatial #390 可以关掉（维护者已明确不收这类），不再重提。等站有了 GitHub 开源仓库或社区反馈后再考虑。
