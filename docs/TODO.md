@@ -79,6 +79,12 @@
 - 日期：2026-12-06 更新
 
 ### 7. 相邻格式页面：下一批（等这 10 页收录、有点击后再做）
+- 12-11 Jiayi 提出的候选词（评估记录在 tool-launchpad ideas/CANDIDATES.md）：
+  - kml/kmz viewer：美国各 >100，KD Easy/Medium。**不新建页**，12-19 看 /open-kml-file/ 查询后改成“KML & KMZ Viewer”。
+  - gpx viewer：>100 但 KD Hard，对手 gpx.studio/GPXSee，我们没有轨迹功能 → 等证据。
+  - kml ↔ dxf：美国各 <100，KD Easy；GDAL wasm 已确认有 DXF 读写。要做出增量需加“选坐标系”（DXF 没有坐标系，KML→DXF 要投影到 UTM）。排为解冻后第一批新功能页。
+  - geojson ↔ shapefile：美国各 <100，KD Easy；只差支持单独打开 .geojson/.json。竞品 mapshaper、wavespeed.ai（也是本地处理）。排在 DXF 之后。
+  - 顺序（都等解冻：主词排名恢复 + 先放出 3 个暂缓页）：① 改 /open-kml-file/ 标题 → ② 放出 kml-to-kmz/kml-to-excel/excel-to-kml → ③ kml↔dxf → ④ geojson↔shapefile → gpx viewer 观望。
 - 背景：按选词线《页面路线图-geounpack-2026-11-28》，11-28/11-29 上线了 10 页，正好是 PLAYBOOK 第 5 节“新站先放 10 页”的一批：kml-to-shapefile、kmz-to-shapefile、kmz-to-kml、shapefile-to-kml、shapefile-to-kmz、kml-to-gpx、gpx-to-kml、kml-to-csv、open-kml-file、shapefile-viewer。这些词 CPC 多为 0，价值在于把站做成 GIS 文件一站式入口、带动已有页面。
 - 下一批候选：csv-to-shapefile（170/10，需要读带坐标列的 CSV）、geojson 相关互转、gpx-to-shapefile 等（到时再按 Search Console 出词和选词线数据定）。“mpg to kml”是行车记录仪轨迹，不做。
 - 12-02 注意：12-01 又加了 3 个英文页和 7 个印尼语页，超出了这一批 10 页，见第 9 项。
