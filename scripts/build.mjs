@@ -158,6 +158,7 @@ const FORMAT_ROWS = {
   kml: ['<code>.kml</code> / <code>.kmz</code>', 'Google Earth / Google My Maps file (KMZ is zipped KML)', 'File KML atau KMZ dari Google Earth atau Google My Maps. KMZ adalah arsip ZIP yang berisi KML.'],
   gpx: ['<code>.gpx</code>', 'GPS file: waypoints, tracks and routes', 'File GPS: waypoint, track, dan rute'],
   xlsx: ['<code>.xlsx</code> / <code>.csv</code>', 'Table with longitude and latitude columns (or a WKT column)', 'Tabel dengan kolom bujur dan lintang (atau kolom WKT)'],
+  geojson: ['<code>.geojson</code> / <code>.json</code>', 'GeoJSON file used by web maps (one file, coordinates in longitude/latitude unless it names another EPSG code)', 'File GeoJSON untuk peta web (satu file; koordinat bujur/lintang kecuali file menyebut kode EPSG lain)'],
   shp: ['<code>.shp</code> + <code>.shx</code> + <code>.dbf</code> (+ <code>.prj</code>)', 'Shapefile: select all its files together, or a .zip of them', 'Shapefile: pilih semua file penyusunnya sekaligus atau satu file .zip yang berisi semuanya'],
 };
 const ROWS_OF_FROM = { LPK: ['lpk'], LPKX: ['lpk'], MPK: ['mpk'], MPKX: ['mpk'], GDB: ['gdb'], KML: ['kml'], KMZ: ['kml'], SHP: ['shp'], GPX: ['gpx'], XLSX: ['xlsx'], ANY: ['lpk', 'mpk', 'gdb'] };

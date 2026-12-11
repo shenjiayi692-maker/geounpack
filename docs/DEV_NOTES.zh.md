@@ -112,3 +112,4 @@ _最后更新 2026-11-03_
 - [ ] 移动端和桌面端检查；大文件和错误提示检查。
 - [ ] 隐私、免责、许可、非关联声明。
 - [x] 2026-12-07 印尼语页按母语校对改 11 处句子（pages.json）；app.js 的缺 .prj / 缺 .dbf / 重建 .shx 提示加进 ID_TEXT 并经 tr() 显示，smoke-id 已能看到印尼语提示。
+- [x] 2026-12-11 支持直接打开 .geojson / .json：页面里解析，按点/线/面拆成图层（混合几何也能导出 Shapefile）；文件里写了旧式 crs（如 EPSG:3857）会保留并正确换算，不会被当成 WGS 84。扩展名识别从最多 6 个字母改成 7 个（geojson）。首页格式表加一行 GeoJSON。smoke-kml-shp 加 3 个用例（混合几何、EPSG:3857、坏 JSON），样本由 make-kml-shp-samples.py 生成到 samples/gj/。没有新增页面。

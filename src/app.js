@@ -15,9 +15,9 @@
 
   // Anonymous usage count (see functions/api/e.js): event name and a short category only.
   const track = (e, d) => { try { navigator.sendBeacon('/api/e', JSON.stringify({ e, d: d || '', p: location.pathname })); } catch (_) { /* ignore */ } };
-  const errKind = (m) => (/memory/i.test(m) ? 'memory' : /Part of this file could not be read/i.test(m) ? 'bad_data' : /could not be read\. It may be damaged or incomplete/i.test(m) ? 'gdb_unreadable' : /tile package/i.test(m) ? 'tiles' : /contains raster data/i.test(m) ? 'raster' : /only the layer settings/i.test(m) ? 'ref_only' : /no shapes in it/i.test(m) ? 'shp_empty' : /valid (KML|GPX)/i.test(m) ? 'bad_kml' : /\.xls files/i.test(m) ? 'old_xls' : /unpacked|damaged/i.test(m) ? 'unpack' : /No geodatabase|raster|No points, lines|No KML file|No \.shp|No waypoints|No longitude/i.test(m) ? 'no_vector' : /companion files/i.test(m) ? 'shp_parts' : /engine/i.test(m) ? 'engine' : 'other');
+  const errKind = (m) => (/memory/i.test(m) ? 'memory' : /Part of this file could not be read/i.test(m) ? 'bad_data' : /could not be read\. It may be damaged or incomplete/i.test(m) ? 'gdb_unreadable' : /tile package/i.test(m) ? 'tiles' : /contains raster data/i.test(m) ? 'raster' : /only the layer settings/i.test(m) ? 'ref_only' : /no shapes in it/i.test(m) ? 'shp_empty' : /valid (KML|GPX)/i.test(m) ? 'bad_kml' : /\.xls files/i.test(m) ? 'old_xls' : /unpacked|damaged/i.test(m) ? 'unpack' : /No geodatabase|raster|No points, lines|not a valid GeoJSON|No KML file|No \.shp|No waypoints|No longitude/i.test(m) ? 'no_vector' : /companion files/i.test(m) ? 'shp_parts' : /engine/i.test(m) ? 'engine' : 'other');
   // For diagnosing failed opens without knowing the file: its extension and what its first bytes say it really is.
-  const extOf = (name) => { const m = /\.([a-z0-9]{1,6})$/i.exec(name); return m ? m[1].toLowerCase() : 'none'; };
+  const extOf = (name) => { const m = /\.([a-z0-9]{1,7})$/i.exec(name); return m ? m[1].toLowerCase() : 'none'; };
   async function signature(file) {
     try {
       const b = new Uint8Array(await file.slice(0, 8).arrayBuffer());
@@ -155,6 +155,8 @@
     [/^No longitude\/latitude columns were found\.[\s\S]*?(?= Jika Anda|$)/, 'Kolom bujur/lintang tidak ditemukan. Beri nama kolom longitude dan latitude (atau lon/lat, lng, x/y, bujur/lintang) berisi derajat desimal dengan titik (106.8272), atau simpan bentuk tiap objek di kolom bernama WKT.'],
     [/^Reading the table…/, 'Membaca tabel…'],
     [/^This table is empty\./, 'Tabel ini kosong.'],
+    [/^This is not a valid GeoJSON file[\s\S]*$/, 'Ini bukan file GeoJSON yang valid: isinya tidak bisa dibaca sebagai JSON. File mungkin rusak atau tidak lengkap.'],
+    [/^No points, lines or polygons were found in this GeoJSON file\./, 'Tidak ada titik, garis, atau poligon di file GeoJSON ini.'],
     [/^The \.dbf file was missing, so there are no attributes[\s\S]*$/, 'File .dbf tidak ada, jadi atributnya tidak tersedia: hanya bentuk objek dan nomor record. Agar tabel atribut tetap ada, pilih file .dbf (dan .shx) bersama file .shp.'],
     [/^The \.shx index file was missing and has been rebuilt from the \.shp\./, 'File indeks .shx tidak ada, jadi GeoUnpack membuatnya ulang dari file .shp.'],
     [/^No coordinate system was found \(missing \.prj file\)[\s\S]*$/, 'Sistem koordinat tidak ditemukan (file .prj tidak ada). Untuk ekspor ke KML, KMZ, dan GeoJSON, GeoUnpack menganggap koordinatnya sudah berupa bujur/lintang. Jika posisi objek bergeser, tambahkan file .prj.'],
@@ -379,6 +381,36 @@
     if (!out.length) throw new Error('No waypoints, tracks or routes were found in this GPX file.');
     return out;
   }
+  // GeoJSON / JSON: split features by geometry kind so every layer can go to Shapefile;
+  // a legacy "crs" member (e.g. EPSG:3857) is kept and passed on.
+  function geojsonToLayers(text, stem) {
+    let obj;
+    try { obj = JSON.parse(text.replace(/^\uFEFF/, '')); } catch (_) {
+      throw new Error('This is not a valid GeoJSON file: it could not be read as JSON. It may be damaged or incomplete.');
+    }
+    const feats = [];
+    const add = (o) => {
+      if (!o || typeof o !== 'object') return;
+      if (o.type === 'FeatureCollection' && Array.isArray(o.features)) o.features.forEach(add);
+      else if (o.type === 'Feature') feats.push(o);
+      else if (typeof o.type === 'string' && (o.coordinates || o.geometries)) feats.push({ type: 'Feature', properties: {}, geometry: o });
+    };
+    if (Array.isArray(obj)) obj.forEach(add); else add(obj);
+    if (!feats.length) throw new Error('No points, lines or polygons were found in this GeoJSON file.');
+    const name = obj?.crs?.properties?.name || '';
+    const m = /EPSG[:]+(\d+)/i.exec(name);
+    const crs = m && m[1] !== '4326' ? `EPSG:${m[1]}` : null;
+    const kindOf = (g) => (!g ? 'table' : /Point/.test(g.type) ? 'points' : /Line/.test(g.type) ? 'lines' : /Polygon/.test(g.type) ? 'polygons' : 'mixed');
+    const groups = {};
+    for (const f of feats) (groups[kindOf(f.geometry)] = groups[kindOf(f.geometry)] || []).push(f);
+    const kinds = Object.keys(groups);
+    return kinds.map((k) => {
+      const lname = kinds.length === 1 ? stem : `${stem} (${k})`;
+      const fc = { type: 'FeatureCollection', name: lname, features: groups[k] };
+      if (crs) fc.crs = obj.crs;
+      return { name: lname, text: JSON.stringify(fc), crs };
+    });
+  }
   async function readKml(file) {
     originalKml = null;
     const ext = extOf(file.name);
@@ -426,7 +458,11 @@
       : '';
     setStatus(`Opening ${label}…`, 'busy');
     try {
-      if (ext === 'kml' || ext === 'kmz' || ext === 'gpx') {
+      if (ext === 'geojson' || ext === 'json') {
+        setStatus(`Reading ${file.name}…`, 'busy');
+        originalKml = null;
+        layers = await call('openGeojson', { layers: geojsonToLayers(await file.text(), file.name.replace(/\.[^.]+$/, '') || 'layer') });
+      } else if (ext === 'kml' || ext === 'kmz' || ext === 'gpx') {
         setStatus(`Reading ${file.name}…`, 'busy');
         layers = await call('openGeojson', { layers: await readKml(file) });
       } else if (ext === 'xls') {
@@ -439,7 +475,7 @@
         layers = await call('open', { file });
       }
       viewingSample = sample;
-      const okExt = /^(lpkx?|mpkx?|zip|7z|kml|kmz|gpx|shpset|shp|csv|xlsx)$/.test(ext) ? ext : 'other';
+      const okExt = /^(lpkx?|mpkx?|zip|7z|kml|kmz|gpx|geojson|json|shpset|shp|csv|xlsx)$/.test(ext) ? ext : 'other';
       track('open_ok', sample ? 'sample' : `${okExt}:${sizeBucket(mb)}${layers.some((l) => l.rebuilt) ? ':rebuilt-' + [...new Set(layers.flatMap((l) => l.rebuilt || []))].sort().join('-') : ''}`);
       renderLayers();
       panel.hidden = false;

@@ -27,6 +27,10 @@ const cases = [
   { page: '/kml-to-csv/', files: ['trails.kmz'], formats: ['csv'] },
   { page: '/open-kml-file/', files: ['trails.kml'], formats: [] },
   { page: '/shapefile-viewer/', files: ['roads_shp.zip'], formats: ['csv'] },
+  // GeoJSON input (2026-12-11): mixed geometries split into layers; a legacy "crs" member is kept
+  { page: '/', files: ['../gj/mixed.geojson'], formats: ['shp', 'kml'] },
+  { page: '/', files: ['../gj/merc.json'], formats: ['kml', 'shp'] },
+  { page: '/', files: ['../gj/bad.geojson'], formats: [], expectError: /not a valid GeoJSON/ },
 ];
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });

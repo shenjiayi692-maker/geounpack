@@ -307,7 +307,9 @@ async function openGeojsonLayers(layers) {
     const before = result.length;
     await register(`${dir}/${fname}`, l.label || l.name);
     // GDAL names a GeoJSON layer after the file; show the readable name instead
-    for (let k = before; k < result.length; k++) { result[k].displayName = l.name; result[k].crs = 'EPSG:4326'; }
+    for (let k = before; k < result.length; k++) { result[k].displayName = l.name; result[k].crs = l.crs || 'EPSG:4326'; }
+    // a GeoJSON that names another CRS must not be stamped as WGS 84 on export
+    if (l.crs) sources[sources.length - 1].wgs84 = false;
   }
   return result;
 }

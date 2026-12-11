@@ -33,3 +33,18 @@ pd.DataFrame({'name': ['A', 'B'], 'latitude': [45.5, 45.51], 'longitude': [-73.5
 pd.DataFrame({'name': ['nocoords'], 'value': [1]}).to_csv(os.path.join(out, 'nocoords.csv'), index=False)
 open(os.path.join(out, 'old.xls'), 'wb').write(b'\xd0\xcf\x11\xe0' + b'\0' * 100)
 print('samples in', out)
+
+# GeoJSON samples (2026-12-11), written next to the KML/SHP folder as ../gj/
+import json as _json
+gj = os.path.join(os.path.dirname(os.path.abspath(out)), 'gj')
+os.makedirs(gj, exist_ok=True)
+_json.dump({"type": "FeatureCollection", "features": [
+    {"type": "Feature", "properties": {"name": "A", "description": "long attribute name test"}, "geometry": {"type": "Point", "coordinates": [106.8, -6.2]}},
+    {"type": "Feature", "properties": {"name": "B"}, "geometry": {"type": "LineString", "coordinates": [[106.8, -6.2], [106.9, -6.1]]}},
+    {"type": "Feature", "properties": {"name": "C"}, "geometry": {"type": "Polygon", "coordinates": [[[106.8, -6.2], [106.9, -6.2], [106.9, -6.1], [106.8, -6.2]]]}}]},
+    open(os.path.join(gj, 'mixed.geojson'), 'w'))
+_json.dump({"type": "FeatureCollection", "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:EPSG::3857"}},
+            "features": [{"type": "Feature", "properties": {"id": 1}, "geometry": {"type": "Point", "coordinates": [11871885.0, -691664.0]}}]},
+           open(os.path.join(gj, 'merc.json'), 'w'))
+open(os.path.join(gj, 'bad.geojson'), 'w').write('{not json')
+print('GeoJSON samples in', gj)
