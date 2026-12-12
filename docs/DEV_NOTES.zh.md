@@ -122,4 +122,4 @@ _最后更新 2026-11-03_
   - 付费意向：结果区最下面一行“Not built yet. Which would you pay for?”（批量、选输出坐标系），超过 150 MB 时多一行“Would you pay to convert larger files?”。点击只记匿名次数（`pro_click`），不收集邮箱，不跳转。隐私页已写明。功能都没做，文案必须一直写明“还没做”。
   - 页脚 Fazier 徽章由 build.mjs 的 `FAZIER_BADGE` 控制，目前关闭；重新打开时要把隐私页那句“徽章图片从 fazier.com 加载”加回去。
   - 没做的：标题缩短、各页“drop … below”改“above”（正文在上传框下面，说法不对）都属于改已收录的文案，按冻结期留到 2027-01-09 之后；输出坐标系、邮箱收集框、收费页等 Jiayi 决定。
-
+- [x] 2026-12-12 交接核对：全部 smoke 测试和 check-lpk-example 通过；真实 Chromium 核对了引擎预加载、页面任意处拖放、超限投票按钮、表存 CSV 说明、单图层失败红字。修：`.footer-links` 允许换行（印尼语页 320px 宽时溢出 17px）。没核对：拖 .gdb 文件夹、真实 MPK/MPKX、Firefox/Safari/真手机。
