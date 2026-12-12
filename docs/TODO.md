@@ -231,6 +231,7 @@
   - 品牌词：Google 搜 “GeoUnpack” 会被自动纠正成 “Genpact”；点“仍然搜索”后 geounpack.com 排第一。这是新品牌搜索量太小时的常见现象，品牌搜索和带 “GeoUnpack” 字样的外链多了会自己消失，不改名、不做专门处理；每月复查一次（加进 1-09 复查）。
   - Search Console（12-12 晚）：已收录 30 页，4 个“网页会自动重定向”都是网址变体，没有抓取或收录错误。
   - About 页 “based in Canada”：Jiayi 定保持不变。
+- 12-13 草稿（不上线）：`docs/drafts/titles-2027-01.md`（交接第 7 件：只有 4 页标题 >60 字符——mpk-to-shapefile 67、lpk-to-kml 64、lpk-to-shapefile 62、mygeodata-alternative 62，各给了新标题和备选；1-09 先记 GSC 基线再一次改完）；`docs/drafts/terms-draft.md`、`refund-draft.md`（开始收费前用，Jiayi 要定的点都标了【待确认】；Creem 要求：条款和隐私页、价格清楚、支持邮箱与后台一致、产品内可取消订阅、3 个工作日内回复）。注意 docs/HANDOFF.md 里收款还写着 Stripe，以 Creem 为准。
 - 日期：2026-12-12 记录
 
 ## 最近完成
