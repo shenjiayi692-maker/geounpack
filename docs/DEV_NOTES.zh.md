@@ -27,7 +27,7 @@ _最后更新 2026-11-03_
 ### 导出
 - [ ] 格式：GeoJSON、Shapefile（打包成 zip）、KML、CSV，**另加 GeoPackage**（推荐格式）。
 - [ ] GeoJSON 和 KML 统一转成 WGS84（EPSG:4326）。
-- [ ] 纯属性表只提供 CSV 导出。
+- [ ] 纯属性表只提供 CSV 导出。2026-12-12 起，选了别的格式而表被存成 CSV 时，完成提示里会说明“Tables without geometry were saved as CSV.”
 - [ ] 带 Z 值的几何导出 Shapefile 前先去掉 Z（`-dim XY`），否则会失败。
 - [ ] **Shapefile 的限制要提醒用户**：字段名最多 10 个字符、大整数会被截断、单个文件最大 2GB；数据要求精确时推荐 GeoPackage 或 GeoJSON。
 - [ ] 复杂多边形打开 GDAL 的跳过重组选项（`OGR_ORGANIZE_POLYGONS=SKIP`），否则很慢。
@@ -35,11 +35,11 @@ _最后更新 2026-11-03_
 - [ ] 日期时间字段在 Shapefile 里会降级成日期，需要提示。
 
 ### 性能和体验
-- [ ] GDAL 引擎（压缩后约 11MB）在用户拖进文件后才加载，显示进度条；浏览器会缓存。
+- [x] GDAL 引擎（压缩后约 11MB）2026-12-12 起提前加载：鼠标移到上传框、键盘聚焦、把文件拖进页面或移到示例按钮上时，app.js 发 `warm` 给 worker（worker.js 的 getGdal 只加载一次，之后打开文件等同一次加载）。浏览器开了省流量（saveData）时不预加载。预加载失败不提示，打开文件时再试、再报。
 - [ ] 转换放在 **Web Worker** 里跑，避免页面卡死。
 - [ ] 第一版文件上限 **150MB**；超过时给出友好提示。
 - [x] 处理中显示已用秒数；超过 40MB 的文件提示“可能需要 1–2 分钟，请保持页面打开”（`bigFileMB`）。
-- [ ] 只导出用户勾选的图层，不默认全部导出。
+- [ ] 只导出用户勾选的图层，不默认全部导出。2026-12-12 起表头有“全选”框（多于 1 个图层时显示），默认仍只勾第一个有图形的图层。
 - [ ] 实测参考：0.7MB 的文件约 1.3 秒；98MB 的文件约 50 秒，内存约 1.2GB。
 - [ ] 内存不足时捕获错误，提示用户“换用更小的文件，或者一次只导出一个图层”。
 
@@ -113,3 +113,13 @@ _最后更新 2026-11-03_
 - [ ] 隐私、免责、许可、非关联声明。
 - [x] 2026-12-07 印尼语页按母语校对改 11 处句子（pages.json）；app.js 的缺 .prj / 缺 .dbf / 重建 .shx 提示加进 ID_TEXT 并经 tr() 显示，smoke-id 已能看到印尼语提示。
 - [x] 2026-12-11 支持直接打开 .geojson / .json：页面里解析，按点/线/面拆成图层（混合几何也能导出 Shapefile）；文件里写了旧式 crs（如 EPSG:3857）会保留并正确换算，不会被当成 WGS 84。扩展名识别从最多 6 个字母改成 7 个（geojson）。首页格式表加一行 GeoJSON。smoke-kml-shp 加 3 个用例（混合几何、EPSG:3857、坏 JSON），样本由 make-kml-shp-samples.py 生成到 samples/gj/。没有新增页面。
+- [x] 2026-12-12 落实《GeoUnpack 全面评审》里能改的部分（详见 TODO 第 13 项）。以后改动要守的几条：
+  - 示例按钮：除 /lpk-to-shapefile/（HTML 里自带示例块）外，按钮由 app.js 生成（文字不进 HTML，不被索引）；用哪个示例由 build.mjs 的 `SAMPLE` 按页面的 `from` 决定，文件在 `public/examples/`，用 `scripts/make-samples.py` 生成（只用标准库）。
+  - 打开文件后 `.tool` 加 `has-result`：上传框缩成一条，按钮在屏幕外时滚动到工具区。隐藏结果区时要同时去掉这个 class。
+  - 导出提示分三种：成功（绿色，写在 #status）；格式自身的限制（目前只有 GPX 不能存面）算“跳过”，单独一行 `.export-note.warn`，不带“把文件发给我们”，统计记 `export_skip`，不记 `export_fail`；真正的失败单独一行 `.export-note.error`，带反馈邮件链接。换输出格式时清掉上一次导出的提示，恢复“找到几个图层”那句。新增的提示要同时加进 ID_TEXT / ID_WORDS。
+  - 整个页面都接收拖放（以前拖到上传框外，浏览器会直接打开文件、离开工具）。拖进文件夹（通常是 .gdb）时在浏览器里用 fflate 不压缩打成 zip 再走原来的打开流程，统计里扩展名记 `folder`。
+  - 统计：新事件要加进 `functions/api/e.js` 的白名单（这次加了 `export_skip`、`pro_click`）。网址带 `?notrack` 时不发统计，自己在线上测试时用。
+  - 付费意向：结果区最下面一行“Not built yet. Which would you pay for?”（批量、选输出坐标系），超过 150 MB 时多一行“Would you pay to convert larger files?”。点击只记匿名次数（`pro_click`），不收集邮箱，不跳转。隐私页已写明。功能都没做，文案必须一直写明“还没做”。
+  - 页脚 Fazier 徽章由 build.mjs 的 `FAZIER_BADGE` 控制，目前关闭；重新打开时要把隐私页那句“徽章图片从 fazier.com 加载”加回去。
+  - 没做的：标题缩短、各页“drop … below”改“above”（正文在上传框下面，说法不对）都属于改已收录的文案，按冻结期留到 2027-01-09 之后；输出坐标系、邮箱收集框、收费页等 Jiayi 决定。
+

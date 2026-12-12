@@ -76,7 +76,9 @@ const cases = [
       await page.waitForFunction(() => !/busy/.test(document.querySelector('#status').className));
       const st = await page.textContent('#status');
       let bad = /error/.test(await page.getAttribute('#status', 'class'));
-      if (c.expectPartial) { const ok = bad && /not polygons/.test(st); console.log(`   expected partial failure: ${ok ? 'OK' : 'FAIL'}`); bad = !ok; }
+      // GPX cannot hold polygons: since 2026-12-12 the other layers still report success (green) and the
+      // skipped polygon layers are named on their own line (.export-note); only polygons selected = an error.
+      if (c.expectPartial) { const note = await page.$$eval('.export-note', (ps) => ps.map((p) => p.textContent).join(' ')); const ok = bad ? /not polygons/.test(st) : /cannot hold polygons/.test(note); console.log(`   expected skipped polygons: ${ok ? 'OK' : 'FAIL'}`); bad = !ok; }
       console.log(`   ${fmt}: ${path.basename(dest)} ${bad ? 'FAIL ' + st : ''}`);
       if (bad) failures++;
       await page.waitForTimeout(1500);

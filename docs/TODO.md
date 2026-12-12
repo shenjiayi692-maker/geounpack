@@ -200,6 +200,18 @@
 - 12-08 Jiayi 确认：CadHop 互放入口先不做。已完成：看站表 `docs/promotion/geounpack/competitors.md`、外链资源库 `docs/promotion/geounpack/backlink-library.md`（已把做过的外链都填进去，以后每条都记）。sample_used 不用加：示例文件已在 open_ok/export_ok 里带 `sample` 标记。商业化等曝光恢复后再议。
 - 建议顺序（都等 Jiayi 确认）：① 建看站表和外链资源库（文档，不改代码）；② 12-19 复盘先看 11-25 下跌有没有回升；③ 外链继续按第 6 项的周节奏；④ 加 sample_used 事件（小改代码）；⑤ CadHop 互放入口；⑥ 付费等曝光恢复后再议。
 
+### 13. 2026-12-12 全面评审的落实（Jiayi 12-12：“能改的全部执行，不能做的列个 list”）
+- 来源：Claude 文档《GeoUnpack 全面评审》。逐项结果和需要 Jiayi 做的事在 Claude 文档《GeoUnpack 评审落实结果》。
+- 12-12 已改（代码在 mvp-v0.1，细节见 DEV_NOTES 2026-12-12 那条）：每页都有示例按钮（7 个示例文件）；打开文件后上传框收起并滚到结果区；表头全选；引擎提前加载；页面任何位置都能拖放文件，可直接拖 .gdb 文件夹；导出提示拆开（成功 / 跳过 / 失败）；换格式清掉旧提示；表存成 CSV 时说明；下拉框写“SHP (Shapefile)”；首页上传框列出全部格式；页脚 Fazier 徽章先关掉；付费意向点击统计；README 更新。
+- 没法在这边跑的：Playwright 冒烟测试（两个脚本已按新提示改好，没执行过）。请在本机跑一次 `node scripts/smoke-browser.cjs` 和 `node scripts/smoke-kml-shp.cjs`。
+- 还没做、等条件：
+  - Esri 示例文件（survey.lpk / survey-gdb.zip）的位置还在意大利西边海里。重做要装 fiona，等 Jiayi 同意安装；同意后把 `scripts/make-lpk-example.py` 的坐标换到城市里，重新生成这两个文件，并核对 /lpk-to-shapefile/ 的示例说明和 `scripts/check-lpk-example.py`。
+  - Fazier：徽章已关（build.mjs `FAZIER_BADGE = false`）。等 DR>0、要去点 Verify Badge 之前，先改回 true 并把隐私页那句加回去，上线后再点。
+  - 2027-01-09 冻结期结束后：Esri 页标题缩到 60 字符内；约 28 个英文页的导语把“drop … below”改成与页面一致的说法；步骤里的格式名和下拉框统一。
+  - 等 Jiayi 决定：导出后要不要放“留邮箱”的框（涉及收集个人信息和隐私页）；输出坐标系功能做不做（先看 `pro_click` 的 `crs` 次数）；关于页“based in Canada”要不要改。
+- 下一步：12-19 周检时顺便看 D1 里 `open_ok=sample`、`export_skip`、`pro_click` 的次数。
+- 日期：2026-12-12 记录
+
 ## 最近完成
 - 2026-12-07 Mac 压缩的 .gdb 修复：12-06 /gdb-to-shapefile/ 有 2 次“内存不足”和 2 次引擎崩溃（1–10 MB 的 zip）。用真实 .gdb 测试，大小不是原因；带 `__MACOSX/` 的 zip（Mac 访达“压缩”常带）会让 GDAL 把 `__MACOSX/x.gdb` 当成地理数据库去读而失败，线上复现了整个文件打不开。现在跳过 `__MACOSX`、`._` 文件和 .DS_Store，一个数据库读不了也不再拖垮其他数据；wasm 的“越界”不再被误报成“内存不足”，改为提示数据读不了、建议重新压缩（统计记 `bad_data`）。用户原文件拿不到，所以没法百分之百确认就是这个原因，12-19 复盘时看 `memory`、`bad_data` 是否还出现。7 个真实样本（含 Mac 版 zip）回归 failures: 0。
 - 2026-12-05 打开失败修复（11-24 至 12-04：打开失败 28 次、成功 35 次）：① 只选了 .shp（或缺 .shx/.dbf）不再拒绝，.shx 从 .shp 重建、缺 .dbf 时补一个只有记录编号的属性表，并单独一行提示少了什么（`shp_parts` 4 次，都在 /shapefile-to-kmz/）；② 压缩包里套压缩包会再拆两层，包里的 GeoPackage、GeoJSON、KML、GPX 也会读取；③ “没找到矢量数据”分开说明：只有图层样式（数据在服务器或别人电脑上，请对方带数据重新打包）、栅格包、瓦片包，这三种不再附“把文件发给我们”。缺 .prj 的提醒也改成单独一行，不再被地图预览覆盖。统计新类别：`ref_only`、`raster`、`tiles`、`shp_empty`，打开成功时补过零件记 `:rebuilt-dbf-shx`。7 种情况浏览器实测通过（导出 KMZ 坐标正确），6 个真实样本回归 failures: 0。

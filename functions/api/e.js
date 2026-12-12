@@ -3,7 +3,7 @@
 // an output format or an error type. No IP address, file name, file content or cookie is
 // stored, and nothing can identify a visitor.
 const SITES = {
-  'geounpack.com': ['engine_fail', 'open_ok', 'open_fail', 'preview_fail', 'export_ok', 'export_fail', 'crash'],
+  'geounpack.com': ['engine_fail', 'open_ok', 'open_fail', 'preview_fail', 'export_ok', 'export_fail', 'export_skip', 'pro_click', 'crash'],
   'openolder.com': ['analyze_ok', 'analyze_fail', 'convert_ok', 'convert_fail', 'als_ok', 'als_fail', 'als_convert_ok', 'als_convert_fail'],
 };
 const clean = (s, max) => String(s || '').toLowerCase().replace(/[^a-z0-9_.:/-]+/g, '').slice(0, max);

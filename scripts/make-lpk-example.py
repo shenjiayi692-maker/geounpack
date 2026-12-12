@@ -1,4 +1,9 @@
-"""Build the original CC0 GeoUnpack data-extraction example. Requires Fiona with OpenFileGDB."""
+"""Build the original CC0 GeoUnpack data-extraction example. Requires Fiona with OpenFileGDB.
+
+The made-up features sit in Bryant Park, New York (since 2026-12-12; before that they were at
+longitude 10, latitude 40, which is open sea west of Italy and made the preview map look broken).
+Run scripts/make-samples.py afterwards: it re-zips this geodatabase as survey-gdb.zip.
+"""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -9,8 +14,8 @@ target = Path(__file__).resolve().parents[1] / "public/examples/survey.lpk"
 with TemporaryDirectory(dir=target.parent) as tmp:
     gdb = Path(tmp) / "survey.gdb"
     for layer, kind, shapes, names in [
-        ("stations", "Point", [(10, 40), (10.1, 40.1)], ["Alpha", "Beta"]),
-        ("routes", "LineString", [[(10, 40), (10.1, 40.1)]], ["Connector"]),
+        ("stations", "Point", [(-73.98443, 40.75402), (-73.98338, 40.75325)], ["Alpha", "Beta"]),
+        ("routes", "LineString", [[(-73.98443, 40.75402), (-73.98338, 40.75325)]], ["Connector"]),
     ]:
         fields = {"inspection_label": "str", "inspection_status": "str"}
         with fiona.open(gdb, "w", driver="OpenFileGDB", layer=layer,

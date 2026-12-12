@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>GeoUnpack sample</name>
+    <description>Made-up demo data for trying GeoUnpack. CC0, no rights reserved.</description>
+    <Placemark><name>Fountain</name><description>Demo point 1</description><ExtendedData><Data name="kind"><value>point</value></Data></ExtendedData><Point><coordinates>-73.98443,40.75402,0</coordinates></Point></Placemark>
+    <Placemark><name>Carousel</name><description>Demo point 2</description><ExtendedData><Data name="kind"><value>point</value></Data></ExtendedData><Point><coordinates>-73.98338,40.75325,0</coordinates></Point></Placemark>
+    <Placemark><name>Reading room</name><description>Demo point 3</description><ExtendedData><Data name="kind"><value>point</value></Data></ExtendedData><Point><coordinates>-73.98322,40.75412,0</coordinates></Point></Placemark>
+    <Placemark><name>Walking route</name><description>Demo line</description><ExtendedData><Data name="kind"><value>line</value></Data></ExtendedData><LineString><coordinates>-73.98496,40.75358,0 -73.98443,40.75402,0 -73.9838,40.75372,0 -73.98338,40.75325,0 -73.98282,40.75352,0</coordinates></LineString></Placemark>
+    <Placemark><name>Survey area</name><description>Demo polygon</description><ExtendedData><Data name="kind"><value>polygon</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>-73.9853,40.75345,0 -73.9844,40.75468,0 -73.98225,40.75375,0 -73.98312,40.75255,0 -73.9853,40.75345,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+  </Document>
+</kml>

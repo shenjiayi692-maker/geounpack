@@ -61,6 +61,29 @@ const FROM_LABEL = { ANY: 'Esri file', LPK: 'LPK', LPKX: 'LPKX', MPK: 'MPK', MPK
 // what the drop box says it accepts (every page accepts every format; this just matches the page)
 const DROP_META = { KML: '.kml .kmz', KMZ: '.kmz .kml', GPX: '.gpx', XLSX: '.xlsx .csv', SHP: '.shp + .shx + .dbf + .prj, or a .zip of them' };
 const DROP_DEFAULT = '.lpk .lpkx .mpk .mpkx .gdb.zip';
+// the home page takes every format, so its hint names the others too (the other "ANY" pages are about Esri packages)
+const DROP_HOME = '.lpk .lpkx .mpk .mpkx .gdb.zip · also .kml .kmz .gpx .shp .csv .xlsx';
+// Fazier "Launched on Fazier" footer badge. Off since 2026-12-12 (site review: a link and an image from a
+// third party on every page, while the Fazier listing is not live yet). Fazier's free listing checks for
+// the badge when "Verify Badge" is clicked: set this to true (and put the Fazier sentence back on the
+// privacy page, see docs/TODO.md item 6) before doing that.
+const FAZIER_BADGE = false;
+const BADGE_HTML = FAZIER_BADGE
+  ? '      <a class="badge-link" href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=light" width="120" alt="Launched on Fazier" loading="lazy"></a>\n'
+  : '';
+// The "Try a sample file" button (added by app.js, so its words are not indexed): the sample that fits
+// what the page converts from. Files in public/examples/, written by scripts/make-samples.py
+// (survey.lpk by scripts/make-lpk-example.py).
+const SAMPLE_LPK = { url: '/examples/survey.lpk', name: 'survey.lpk' };
+const SAMPLE = {
+  ANY: SAMPLE_LPK, LPK: SAMPLE_LPK, LPKX: SAMPLE_LPK, MPK: SAMPLE_LPK, MPKX: SAMPLE_LPK,
+  GDB: { url: '/examples/survey-gdb.zip', name: 'survey.gdb.zip' },
+  KML: { url: '/examples/sample.kml', name: 'sample.kml' },
+  KMZ: { url: '/examples/sample.kmz', name: 'sample.kmz' },
+  SHP: { url: '/examples/sample-shapefile.zip', name: 'sample-shapefile.zip' },
+  GPX: { url: '/examples/sample.gpx', name: 'sample.gpx' },
+  XLSX: { url: '/examples/sample-points.csv', name: 'sample-points.csv' },
+};
 
 // ---- Indonesian pages (lang: "id"): template text in Indonesian. Page content comes from pages.json. ----
 const ID_UI = [
@@ -242,7 +265,8 @@ for (const p of pages) {
     .replace('{{jsonld}}', jsonld)
         .replace('{{h1}}', esc(p.h1))
     .replace('{{subtitle}}', esc(p.subtitle || ''))
-    .replace('{{dropMeta}}', esc((isId && DROP_META_ID[p.from]) || DROP_META[p.from] || DROP_DEFAULT))
+    .replace('{{dropMeta}}', esc((isId && DROP_META_ID[p.from]) || DROP_META[p.from] || (p.slug === '' ? DROP_HOME : DROP_DEFAULT)))
+    .replace('{{badge}}', BADGE_HTML)
     .replace('{{fromLabel}}', esc((isId && FROM_LABEL_ID[p.from]) || FROM_LABEL[p.from] || 'LPK / MPK / GDB'))
     .replace('{{lead}}', esc(p.lead))
     .replace('{{steps}}', steps)
@@ -252,7 +276,7 @@ for (const p of pages) {
     .replace('{{formats}}', formatsSection(p, isId))
     .replace('{{defaultFormat}}', esc(p.defaultFormat))
     .replace('<meta name="viewport"', NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"' : p.noindex ? '<meta name="robots" content="noindex, follow">\n<meta name="viewport"' : '<meta name="viewport"')
-    .replace('{{config}}', JSON.stringify({ defaultFormat: p.defaultFormat, localGdal: LOCAL_GDAL, ...(isId ? { lang: 'id' } : {}) }));
+    .replace('{{config}}', JSON.stringify({ defaultFormat: p.defaultFormat, localGdal: LOCAL_GDAL, ...(isId ? { lang: 'id' } : {}), sample: SAMPLE[p.from] || SAMPLE.ANY }));
   if (hreflang) html = html.replace(/(<link rel="canonical" href="[^"]*">)/, `$1\n${hreflang}`);
   if (isId) {
     for (const [from, to] of ID_UI) {

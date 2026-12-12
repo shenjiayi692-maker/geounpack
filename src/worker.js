@@ -24,12 +24,17 @@ let fileCounter = 0;
 const post = (type, payload = {}) => self.postMessage({ type, ...payload });
 const progress = (msg) => post('progress', { msg });
 
-async function getGdal() {
-  if (!gdal) {
-    progress('Loading the conversion engine (about 11 MB, cached after the first time)…');
-    gdal = await initGdalJs({ path: GDAL_BASE, useWorker: false });
+// One shared load: the page may warm the engine up (message "warm") before a file is chosen, and the
+// first "open" must wait for that same load instead of starting a second one.
+let gdalLoading = null;
+function getGdal(quiet) {
+  if (gdal) return Promise.resolve(gdal);
+  if (!quiet) progress('Loading the conversion engine (about 11 MB, cached after the first time)…');
+  if (!gdalLoading) {
+    gdalLoading = initGdalJs({ path: GDAL_BASE, useWorker: false }).then((g) => { gdal = g; return g; });
+    gdalLoading.catch(() => { gdalLoading = null; });
   }
-  return gdal;
+  return gdalLoading;
 }
 
 /* Pick the newest copy when a package contains several versioned folders (v10/v108, p12/p20). */
@@ -483,7 +488,8 @@ self.onmessage = async (e) => {
   const { id, type, payload } = e.data;
   try {
     let result;
-    if (type === 'open') result = await openFile(payload.file);
+    if (type === 'warm') { await getGdal(true); result = true; }
+    else if (type === 'open') result = await openFile(payload.file);
     else if (type === 'openFiles') result = await openFiles(payload.files);
     else if (type === 'openGeojson') result = await openGeojsonLayers(payload.layers);
     else if (type === 'openTable') result = await openTable(payload.file);

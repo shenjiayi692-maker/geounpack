@@ -43,6 +43,12 @@ Install Python packages Fiona (with OpenFileGDB) and Playwright to regenerate or
 
 The check downloads the example from the page, selects each layer individually, opens its map popup and reads the resulting Shapefile ZIP. The stations layer has Alpha and Beta. The routes layer has Connector. The popup shows inspection_label and inspection_status. The DBF stores inspection and inspecti_1, with demo in the latter field on all three records.
 
+## Sample files behind the "Try a sample file" button (2026-12-12)
+
+`python3 scripts/make-samples.py` (standard library only) writes `public/examples/sample.kml`, `sample.kmz`, `sample.gpx`, `sample-points.csv`, `sample-shapefile.zip` (a point and a polygon shapefile) and `survey-gdb.zip` (the geodatabase from `survey.lpk`, zipped). The KML/GPX/CSV/Shapefile samples are made-up CC0 features around Bryant Park, New York. Which page gets which sample: `SAMPLE` in `scripts/build.mjs`. The smoke tests read failed or skipped layers from the `.export-note` lines under `#status` (since 2026-12-12 a successful export stays green and problems get their own line).
+
+Not run on 2026-12-12: the Playwright smoke tests (the session that made these changes could not start a browser). `scripts/smoke-browser.cjs` and `scripts/smoke-kml-shp.cjs` were edited for the new messages but not executed; run them once locally.
+
 ## KML / KMZ / Shapefile inputs (2026-11-28)
 
 `python3 scripts/make-kml-shp-samples.py samples/kmlshp` makes the samples (from `scripts/fixtures/trails.kml`: two folders, ExtendedData, mixed points/lines/polygons, a MultiGeometry, a non-ASCII name; a UTM shapefile as loose files and as .zip; a shapefile without .prj). Then `LOCAL_GDAL=1 npm run build && node scripts/smoke-kml-shp.cjs dist samples/kmlshp samples/_out_kmlshp`. It also checks that “download the original KML” returns the KMZ's doc.kml byte for byte, that a lone .shp gives the companion-files message, and opens survey.lpk as a regression.

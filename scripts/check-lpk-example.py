@@ -35,7 +35,7 @@ with sync_playwright() as pw, TemporaryDirectory(dir=Path.cwd()) as tmp:
         row.get_by_role("checkbox").check()
         row.get_by_text("Preview").click()
         expect(page.locator("#status")).to_contain_text("Showing " + layer)
-        latlng = [40, 10] if layer == "stations" else [40.05, 10.05]
+        latlng = [40.75402, -73.98443] if layer == "stations" else [40.753635, -73.983905]
         point = page.evaluate("(ll) => surveyMap.latLngToContainerPoint(ll)", latlng)
         page.locator("#map").click(position={"x": point["x"], "y": point["y"]})
         popup = page.locator(".leaflet-popup").filter(has_text=values[0])

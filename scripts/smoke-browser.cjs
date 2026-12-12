@@ -53,7 +53,8 @@ const server = http.createServer((req, res) => {
         try {
           const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 240000 }), page.click('#export')]);
           await page.waitForFunction(() => !document.querySelector('#export').disabled);
-          const st = await page.textContent('#status');
+          // since 2026-12-12 failed and skipped layers are reported on their own lines (.export-note) under #status
+          const st = await page.evaluate(() => [document.querySelector('#status'), ...document.querySelectorAll('.export-note')].map((e) => e.textContent).join(' '));
           if (/could not be converted/.test(st)) { failures++; console.log(`   all-layers ${fmt}: PARTIAL ${st.slice(st.indexOf('could not') - 30, st.indexOf('could not') + 160)}`); }
           else console.log(`   all-layers ${fmt}: ${dl.suggestedFilename()}`);
         } catch (e) { failures++; console.log(`   all-layers ${fmt}: FAIL ${(await page.textContent('#status')).slice(0, 160)}`); }

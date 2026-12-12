@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="GeoUnpack sample" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>GeoUnpack sample</name><desc>Made-up demo data for trying GeoUnpack. CC0, no rights reserved.</desc></metadata>
+  <wpt lat="40.75402" lon="-73.98443"><name>Fountain</name><desc>Demo point 1</desc></wpt>
+  <wpt lat="40.75325" lon="-73.98338"><name>Carousel</name><desc>Demo point 2</desc></wpt>
+  <wpt lat="40.75412" lon="-73.98322"><name>Reading room</name><desc>Demo point 3</desc></wpt>
+  <trk><name>Walking route</name><desc>Demo line</desc>
+    <trkseg>
+      <trkpt lat="40.75358" lon="-73.98496"></trkpt>
+      <trkpt lat="40.75402" lon="-73.98443"></trkpt>
+      <trkpt lat="40.75372" lon="-73.9838"></trkpt>
+      <trkpt lat="40.75325" lon="-73.98338"></trkpt>
+      <trkpt lat="40.75352" lon="-73.98282"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
