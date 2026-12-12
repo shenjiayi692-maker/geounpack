@@ -203,9 +203,11 @@
 ### 13. 2026-12-12 全面评审的落实（Jiayi 12-12：“能改的全部执行，不能做的列个 list”）
 - 来源：Claude 文档《GeoUnpack 全面评审》。逐项结果和需要 Jiayi 做的事在 Claude 文档《GeoUnpack 评审落实结果》。
 - 12-12 已改（代码在 mvp-v0.1，细节见 DEV_NOTES 2026-12-12 那条）：每页都有示例按钮（7 个示例文件）；打开文件后上传框收起并滚到结果区；表头全选；引擎提前加载；页面任何位置都能拖放文件，可直接拖 .gdb 文件夹；导出提示拆开（成功 / 跳过 / 失败）；换格式清掉旧提示；表存成 CSV 时说明；下拉框写“SHP (Shapefile)”；首页上传框列出全部格式；页脚 Fazier 徽章先关掉；付费意向点击统计；README 更新。
-- 没法在这边跑的：Playwright 冒烟测试（两个脚本已按新提示改好，没执行过）。请在本机跑一次 `node scripts/smoke-browser.cjs` 和 `node scripts/smoke-kml-shp.cjs`。
+- Esri 示例文件已重做（12-12，Jiayi 同意安装 fiona）：survey.lpk 和 survey-gdb.zip 的两个站点和一条线换到纽约 Bryant Park，`scripts/make-lpk-example.py`、`scripts/check-lpk-example.py` 同步改了坐标。
+- 12-12 线上核对（云端浏览器，网址带 `?notrack=1`，不计入统计）：首页、/gdb-to-kml/、/kml-to-gpx/、/lpk-to-shapefile/、/shapefile-to-kml/、/excel-to-kml/、/id/、/privacy/ 都是新版本。看到的结果：示例按钮能打开文件，地图落在 Bryant Park；上传框收起；全选可用；KML 转 GPX 三个图层时提示“Done: 2 of 3 layers converted”，另起一行说明跳过了面图层，没有邮件链接；换格式后旧提示清掉；印尼语页的新文字都是印尼语；付费意向按钮点击后显示感谢语；页脚没有 Fazier 徽章。
+- 线上没法核对、只过了本地模拟测试的：把文件拖到上传框外面；直接拖 .gdb 文件夹；鼠标移到上传框时提前加载引擎；超过大小上限时的投票按钮。请在本机真实浏览器里各试一次。
+- 没法在这边跑的：Playwright 冒烟测试（两个脚本已按新提示改好，没执行过）。请在本机跑一次 `node scripts/smoke-browser.cjs`、`node scripts/smoke-kml-shp.cjs` 和 `python3 scripts/check-lpk-example.py`。
 - 还没做、等条件：
-  - Esri 示例文件（survey.lpk / survey-gdb.zip）的位置还在意大利西边海里。重做要装 fiona，等 Jiayi 同意安装；同意后把 `scripts/make-lpk-example.py` 的坐标换到城市里，重新生成这两个文件，并核对 /lpk-to-shapefile/ 的示例说明和 `scripts/check-lpk-example.py`。
   - Fazier：徽章已关（build.mjs `FAZIER_BADGE = false`）。等 DR>0、要去点 Verify Badge 之前，先改回 true 并把隐私页那句加回去，上线后再点。
   - 2027-01-09 冻结期结束后：Esri 页标题缩到 60 字符内；约 28 个英文页的导语把“drop … below”改成与页面一致的说法；步骤里的格式名和下拉框统一。
   - 等 Jiayi 决定：导出后要不要放“留邮箱”的框（涉及收集个人信息和隐私页）；输出坐标系功能做不做（先看 `pro_click` 的 `crs` 次数）；关于页“based in Canada”要不要改。
