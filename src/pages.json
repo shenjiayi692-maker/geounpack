@@ -5,7 +5,7 @@
     "updated": "2026-12-06",
     "h1": "Esri Package Converter",
     "description": "Free online tool to open .lpk, .lpkx, .mpk, .mpkx and zipped .gdb files and convert them to Shapefile, GeoJSON, KML, CSV or GeoPackage. Runs in your browser; files are never uploaded.",
-    "lead": "Drop an Esri package or a zipped file geodatabase below. GeoUnpack lists every layer, previews it on a map, and exports it to the format you need. All inside your browser.",
+    "lead": "Drop an Esri package or a zipped file geodatabase into the box above. GeoUnpack lists every layer, previews it on a map, and exports it to the format you need. All inside your browser.",
     "defaultFormat": "shp",
     "steps": [
       "Drop your .lpk, .lpkx, .mpk, .mpkx or zipped .gdb file into the box.",
@@ -65,7 +65,7 @@
     "title": "LPK to Shapefile Converter: ArcGIS Layer Package to SHP Online | GeoUnpack",
     "h1": "LPK to Shapefile Converter",
     "description": "Convert .lpk and .lpkx layer packages to Shapefile (.shp) online without ArcGIS. Free, runs in your browser, files are never uploaded.",
-    "lead": "To convert LPK to Shapefile, drop the .lpk or .lpkx below. GeoUnpack unpacks the layer package, finds the data inside (usually a file geodatabase) and exports it as a zipped Shapefile you can open in QGIS, AutoCAD Map 3D, Global Mapper or any GIS.",
+    "lead": "To convert LPK to Shapefile, drop the .lpk or .lpkx into the box at the top of the page. GeoUnpack unpacks the layer package, finds the data inside (usually a file geodatabase) and exports it as a zipped Shapefile you can open in QGIS, AutoCAD Map 3D, Global Mapper or any GIS.",
     "defaultFormat": "shp",
     "steps": [
       "Drop the .lpk or .lpkx file into the box.",
@@ -126,12 +126,12 @@
     "title": "LPK to KML Converter: Open ArcGIS Layer Packages in Google Earth | GeoUnpack",
     "h1": "LPK to KML Converter",
     "description": "Turn an ArcGIS .lpk or .lpkx layer package into a KML file you can open in Google Earth. Free online, no ArcGIS, no upload.",
-    "lead": "To convert LPK to KML, drop the .lpk or .lpkx below. GeoUnpack extracts the layer, reprojects it to WGS84 and writes a KML file Google Earth can open.",
+    "lead": "To convert LPK to KML, drop the .lpk or .lpkx into the converter above. GeoUnpack extracts the layer, reprojects it to WGS84 and writes a KML file Google Earth can open.",
     "defaultFormat": "kml",
     "steps": [
       "Drop the .lpk or .lpkx file into the box.",
       "Select the layer you want.",
-      "Choose 'KML (Google Earth)' and click Convert & download, then open the file in Google Earth."
+      "Choose 'KML' and click Convert & download, then open the file in Google Earth."
     ],
     "faq": [
       [
@@ -177,7 +177,7 @@
     "title": "LPK to GeoJSON Converter Online: Free, No Upload | GeoUnpack",
     "h1": "LPK to GeoJSON Converter",
     "description": "Convert ArcGIS .lpk and .lpkx layer packages to GeoJSON for web maps (Leaflet, Mapbox, deck.gl). Free and private: runs in your browser.",
-    "lead": "To convert LPK to GeoJSON, drop the .lpk or .lpkx below. GeoUnpack converts each layer inside to GeoJSON in WGS84 with six-decimal precision, ready for web maps and scripts.",
+    "lead": "To convert LPK to GeoJSON, drop the .lpk or .lpkx file into the box. GeoUnpack converts each layer inside to GeoJSON in WGS84 with six-decimal precision, ready for web maps and scripts.",
     "defaultFormat": "geojson",
     "steps": [
       "Drop the .lpk or .lpkx file into the box.",
@@ -223,7 +223,7 @@
     "title": "LPK Viewer: Open .lpk Files Online, Free, No ArcGIS | GeoUnpack",
     "h1": "LPK Viewer",
     "description": "What's inside that .lpk file? Open an ArcGIS layer package in your browser: layer names, attributes, coordinate system and a map preview. Free, nothing uploaded.",
-    "lead": "To open an .lpk file, drop it below: this LPK viewer unpacks it in your browser and shows the layer names, feature counts, coordinate system, attributes and a map preview. No ArcGIS licence required.",
+    "lead": "To open an .lpk file, drop it into the box above: this LPK viewer unpacks it in your browser and shows the layer names, feature counts, coordinate system, attributes and a map preview. No ArcGIS licence required.",
     "defaultFormat": "geojson",
     "steps": [
       "Drop the .lpk or .lpkx file into the box.",
@@ -275,10 +275,10 @@
     "title": "How to Open an LPK File Without ArcGIS: 3 Free Ways | GeoUnpack",
     "h1": "Open an LPK File Without ArcGIS",
     "description": "No ArcGIS licence? Open an .lpk layer package for free: convert it online in your browser, unpack it with 7-Zip and use QGIS, or run GDAL. Works on Windows and Mac.",
-    "lead": "To open an LPK file without ArcGIS, drop it into the tool below and export the layers, or extract it with 7-Zip (Keka on Mac), open the highest version folder such as v108 and drag the .gdb folder into QGIS.",
+    "lead": "To open an LPK file without ArcGIS, drop it into the tool above and export the layers, or extract it with 7-Zip (Keka on Mac), open the highest version folder such as v108 and drag the .gdb folder into QGIS.",
     "defaultFormat": "shp",
     "steps": [
-      "Easiest: drop the .lpk below and export to Shapefile, GeoPackage or KML.",
+      "Easiest: drop the .lpk into the box above and export to SHP (Shapefile), GeoPackage or KML.",
       "With QGIS: extract the .lpk with 7-Zip, then drag the .gdb folder from the 'v10'/'v108' subfolder into QGIS.",
       "With GDAL: extract it, then run ogr2ogr -f GPKG out.gpkg path/to/data.gdb."
     ],
@@ -334,7 +334,7 @@
     "lead": "To open an LPK file in QGIS, extract the .lpk with 7-Zip or Keka, go into the highest version folder (such as v108) and drag the .gdb folder onto the QGIS map. Or skip the unpacking: convert it to GeoPackage with the tool above and drag the .gpkg in.",
     "defaultFormat": "gpkg",
     "steps": [
-      "Fastest: drop the .lpk above, choose GPKG and click Convert & download. Drag the .gpkg into QGIS.",
+      "Fastest: drop the .lpk above, choose GeoPackage and click Convert & download. Drag the .gpkg into QGIS.",
       "By hand: open the .lpk with 7-Zip (it is a 7-Zip archive; renaming it to .7z also works) and extract it.",
       "In the extracted folder, open the 'v10', 'v106' or 'v108' subfolder and find the folder ending in .gdb.",
       "In QGIS, drag that .gdb folder onto the map, or use Layer > Add Layer > Add Vector Layer > Directory > OpenFileGDB."
@@ -424,14 +424,14 @@
     "title": "Error Reading Package Contents (LPK/MPK): What to Try | GeoUnpack",
     "h1": "“Error Reading Package Contents”",
     "description": "ArcMap says “Invalid package. Error reading package contents.” when opening an .lpk or .mpk? See the usual causes, and get the data out in your browser without ArcGIS.",
-    "lead": "“Error reading package contents” comes from the ArcGIS package handler, not from the data itself. Drop the package below: GeoUnpack opens it without the ArcGIS file handler and lists the layers inside.",
+    "lead": "“Error reading package contents” comes from the ArcGIS package handler, not from the data itself. Drop the package into the box above: GeoUnpack opens it without the ArcGIS file handler and lists the layers inside.",
     "subtitle": "ArcGIS won’t open the package? Check the causes below, or extract the layers here.",
     "from": "ANY",
     "defaultFormat": "gpkg",
     "steps": [
-      "Drop the .lpk, .mpk, .lpkx or .mpkx that ArcGIS refused into the box below.",
+      "Drop the .lpk, .mpk, .lpkx or .mpkx that ArcGIS refused into the box at the top of the page.",
       "Wait for the layer list. If layers appear, the package itself is fine and the problem was on the ArcGIS side.",
-      "Choose GeoPackage, Shapefile or another format and click Convert & download.",
+      "Choose GeoPackage, SHP (Shapefile) or another format and click Convert & download.",
       "If GeoUnpack can’t open it either, the file is probably incomplete: download it again or ask the sender for a new copy."
     ],
     "faq": [
@@ -481,13 +481,13 @@
     "title": "QGIS: GDB “Is Not a Valid or Recognized Data Source” Fix | GeoUnpack",
     "h1": "QGIS: “Is Not a Valid or Recognized Data Source”",
     "description": "QGIS says a .gdb or .lpk “is not a valid or recognized data source”? Learn the common causes, the right way to add a file geodatabase, and a browser converter to GeoPackage.",
-    "lead": "QGIS says a .gdb “is not a valid or recognized data source” when no driver can read what you gave it. Often the fix is just choosing the .gdb folder the right way; if not, convert the data to GeoPackage below and drag that into QGIS.",
+    "lead": "QGIS says a .gdb “is not a valid or recognized data source” when no driver can read what you gave it. Often the fix is just choosing the .gdb folder the right way; if not, convert the data to GeoPackage with the tool above and drag that into QGIS.",
     "subtitle": "QGIS won’t load the geodatabase or package? Check the causes, or convert it to GeoPackage here.",
     "from": "GDB",
     "defaultFormat": "gpkg",
     "steps": [
       "Zip the whole .gdb folder (right-click › Compress or Send to › Compressed folder). For an .lpk or .mpk, use the file as it is.",
-      "Drop the .zip or the package into the box below and wait for the layer list.",
+      "Drop the .zip or the package into the box above and wait for the layer list.",
       "Keep GeoPackage selected and click Convert & download.",
       "Drag the .gpkg file into QGIS. All layers and long field names are kept."
     ],
@@ -539,13 +539,13 @@
     "title": "“Compressed (Zipped) Folder Is Invalid” for LPK or MPK Files | GeoUnpack",
     "h1": "“The Compressed (Zipped) Folder Is Invalid” for .lpk and .mpk",
     "description": "Renamed an .lpk or .mpk to .zip and Windows says the compressed (zipped) folder is invalid? These packages are 7-Zip archives. Open them with 7-Zip or convert them in your browser.",
-    "lead": "Windows says “the Compressed (zipped) Folder is invalid” because Esri layer and map packages are usually 7-Zip archives, not zip files. Drop the original file below to get the layers out without renaming anything.",
+    "lead": "Windows says “the Compressed (zipped) Folder is invalid” because Esri layer and map packages are usually 7-Zip archives, not zip files. Drop the original file into the box above to get the layers out without renaming anything.",
     "subtitle": "Windows won’t open the renamed package? Drop the original file here instead.",
     "from": "ANY",
     "defaultFormat": "shp",
     "steps": [
       "Rename the file back to its original extension (.lpk, .lpkx, .mpk or .mpkx). GeoUnpack also accepts it as .zip or .7z, but the original name is safest.",
-      "Drop it into the box below. GeoUnpack unpacks the 7-Zip archive in your browser.",
+      "Drop it into the box above. GeoUnpack unpacks the 7-Zip archive in your browser.",
       "Pick the layers and an output format, then click Convert & download."
     ],
     "faq": [
@@ -602,7 +602,7 @@
     "title": "LPKX to Shapefile: Convert ArcGIS Pro Layer Packages Online | GeoUnpack",
     "h1": "LPKX to Shapefile Converter",
     "description": "Convert ArcGIS Pro .lpkx layer packages to Shapefile, GeoPackage or GeoJSON online. No ArcGIS Pro needed, files are not uploaded.",
-    "lead": "To convert LPKX to Shapefile, drop the ArcGIS Pro .lpkx below. GeoUnpack reads the vector layers inside and exports each one as a zipped Shapefile, or to GeoPackage, GeoJSON or KML.",
+    "lead": "To convert LPKX to Shapefile, drop the ArcGIS Pro .lpkx into the converter at the top. GeoUnpack reads the vector layers inside and exports each one as a zipped Shapefile, or to GeoPackage, GeoJSON or KML.",
     "defaultFormat": "shp",
     "steps": [
       "Drop the .lpkx file into the box.",
@@ -658,7 +658,7 @@
     "title": "MPK Viewer: Open .mpk Map Packages Online, Free | GeoUnpack",
     "h1": "MPK Viewer",
     "description": "Open an ArcGIS .mpk map package in your browser without ArcGIS. See every layer and table, feature counts and a map preview, then export to Shapefile, KML or CSV.",
-    "lead": "To open an .mpk file without ArcGIS, drop it below: this MPK viewer unpacks the map package in your browser, lists every layer and table, and previews them on a map. In ArcMap or ArcGIS Pro you simply double-click it.",
+    "lead": "To open an .mpk file without ArcGIS, drop it into the box above: this MPK viewer unpacks the map package in your browser, lists every layer and table, and previews them on a map. In ArcMap or ArcGIS Pro you simply double-click it.",
     "defaultFormat": "gpkg",
     "steps": [
       "Drop the .mpk or .mpkx file into the box.",
@@ -708,7 +708,7 @@
     "title": "MPK to Shapefile Converter: Extract Layers from ArcGIS Map Packages | GeoUnpack",
     "h1": "MPK to Shapefile Converter",
     "description": "Extract every layer from an ArcGIS .mpk or .mpkx map package and convert it to Shapefile, GeoPackage, KML or CSV. Free online, no ArcGIS.",
-    "lead": "To convert MPK to Shapefile, drop the .mpk or .mpkx below and tick the layers you need. Each layer is exported as its own Shapefile, all in a single .zip download.",
+    "lead": "To convert MPK to Shapefile, drop the .mpk or .mpkx into the box and tick the layers you need. Each layer is exported as its own Shapefile, all in a single .zip download.",
     "defaultFormat": "shp",
     "steps": [
       "Drop the .mpk or .mpkx file into the box.",
@@ -760,7 +760,7 @@
     "title": "GDB to Shapefile Converter: File Geodatabase to SHP Online | GeoUnpack",
     "h1": "GDB to Shapefile Converter",
     "description": "Convert Esri file geodatabase feature classes to Shapefile online. Zip your .gdb folder, drop it in, export. No ArcGIS, no upload.",
-    "lead": "To convert GDB to Shapefile, zip the whole .gdb folder, drop it below and export any feature class. A file geodatabase is a folder, not a single file, so the zip keeps its parts together.",
+    "lead": "To convert GDB to Shapefile, zip the whole .gdb folder, drop the zip into the box above and export any feature class. A file geodatabase is a folder, not a single file, so the zip keeps its parts together.",
     "defaultFormat": "shp",
     "steps": [
       "Right-click the .gdb folder and compress it to a .zip file.",
@@ -825,7 +825,7 @@
     "title": "GDB to KML Converter: Open File Geodatabases in Google Earth | GeoUnpack",
     "h1": "GDB to KML Converter",
     "description": "Convert feature classes from an Esri file geodatabase to KML for Google Earth. Free online, private, no ArcGIS required.",
-    "lead": "To convert GDB to KML, zip the .gdb folder, drop it below and export any feature class. GeoUnpack reprojects it to WGS84 so it lands in the right place in Google Earth.",
+    "lead": "To convert GDB to KML, zip the .gdb folder, drop it into the upload box and export any feature class. GeoUnpack reprojects it to WGS84 so it lands in the right place in Google Earth.",
     "defaultFormat": "kml",
     "steps": [
       "Compress the .gdb folder to a .zip.",
@@ -876,7 +876,7 @@
     "title": "GDB to GeoJSON Converter Online: File Geodatabase to GeoJSON | GeoUnpack",
     "h1": "GDB to GeoJSON Converter",
     "description": "Convert Esri file geodatabase feature classes to GeoJSON (WGS84) online. Free, runs in your browser, nothing uploaded.",
-    "lead": "To convert GDB to GeoJSON, zip the .gdb folder, drop it below and export feature classes for web maps, Python or JavaScript. Coordinates are reprojected to WGS84 longitude and latitude.",
+    "lead": "To convert GDB to GeoJSON, zip the .gdb folder, drop it into the converter above and export feature classes for web maps, Python or JavaScript. Coordinates are reprojected to WGS84 longitude and latitude.",
     "defaultFormat": "geojson",
     "steps": [
       "Compress the .gdb folder to a .zip.",
@@ -924,7 +924,7 @@
     "title": "GDB to CSV / Excel: Export File Geodatabase Attribute Tables | GeoUnpack",
     "h1": "GDB to CSV Converter",
     "description": "Export Esri file geodatabase feature classes and tables to CSV you can open in Excel or Google Sheets. Geometry included as WKT. Free, private.",
-    "lead": "To convert GDB to CSV, zip the .gdb folder, drop it below and export any feature class or standalone table. You get one CSV per layer with every attribute field, ready for Excel or Google Sheets.",
+    "lead": "To convert GDB to CSV, zip the .gdb folder, drop it into the box and export any feature class or standalone table. You get one CSV per layer with every attribute field, ready for Excel or Google Sheets.",
     "defaultFormat": "csv",
     "steps": [
       "Compress the .gdb folder to a .zip.",
@@ -938,7 +938,7 @@
       ],
       [
         "Why are the coordinates such large numbers?",
-        "They are in the feature class's own projected system, often feet or metres. Choose Excel (XLSX) for point layers to get longitude and latitude instead."
+        "They are in the feature class's own projected system, often feet or metres. Choose Excel for point layers to get longitude and latitude instead."
       ]
     ],
     "subtitle": "Export geodatabase attribute tables to CSV for Excel or Google Sheets.",
@@ -953,7 +953,7 @@
       {
         "h2": "Need longitude and latitude columns? Choose Excel",
         "p": [
-          "CSV keeps the original coordinates, which is what you want when the file goes back into a GIS. If you need separate longitude and latitude columns, for example to plot points in a spreadsheet tool, choose Excel (XLSX) instead: point layers are reprojected to WGS84 and get `longitude` and `latitude` columns, while lines and polygons keep their shape as WKT text in a `geometry_wkt` column. A line or polygon cannot be reduced to a single X/Y pair in either format."
+          "CSV keeps the original coordinates, which is what you want when the file goes back into a GIS. If you need separate longitude and latitude columns, for example to plot points in a spreadsheet tool, choose Excel instead: point layers are reprojected to WGS84 and get `longitude` and `latitude` columns, while lines and polygons keep their shape as WKT text in a `geometry_wkt` column. A line or polygon cannot be reduced to a single X/Y pair in either format."
         ]
       },
       {
@@ -1052,7 +1052,7 @@
     "updated": "2026-12-06",
     "description": "Convert Esri file geodatabase feature classes to KMZ for Google Earth and Google My Maps. Runs in your browser, nothing uploaded, no ArcGIS needed.",
     "subtitle": "Convert file geodatabase feature classes to compressed KMZ for Google Earth and My Maps.",
-    "lead": "To convert GDB to KMZ, zip your .gdb folder, drop it below and export any feature class as a .kmz: reprojected to WGS84 and compressed, ready for Google Earth or Google My Maps.",
+    "lead": "To convert GDB to KMZ, zip your .gdb folder, drop it into the box at the top and export any feature class as a .kmz: reprojected to WGS84 and compressed, ready for Google Earth or Google My Maps.",
     "steps": [
       "Compress the .gdb folder to a .zip.",
       "Drop the .zip into the box.",
@@ -1104,7 +1104,7 @@
     "updated": "2026-12-06",
     "description": "Open an ArcGIS Pro .mpkx map package in your browser without ArcGIS Pro. List every layer and table, preview it on a map, export to Shapefile, GeoPackage, KML or CSV.",
     "subtitle": "Open ArcGIS Pro map packages (.mpkx), browse every layer and export the data. No ArcGIS Pro needed.",
-    "lead": "To open an .mpkx file without ArcGIS Pro, drop it below: this MPKX viewer unpacks the map package in your browser, lists every layer and table and previews them on a map. In ArcGIS Pro, just double-click it.",
+    "lead": "To open an .mpkx file without ArcGIS Pro, drop it into the box at the top of the page: this MPKX viewer unpacks the map package in your browser, lists every layer and table and previews them on a map. In ArcGIS Pro, just double-click it.",
     "steps": [
       "Drop the .mpkx file into the box.",
       "Click Preview on any layer to see it on the map.",
@@ -1160,7 +1160,7 @@
     "updated": "2026-12-06",
     "description": "Open an ArcGIS Pro .lpkx layer package in your browser: see the layers, attributes and coordinate system on a map, then export to Shapefile, GeoPackage, KML or CSV.",
     "subtitle": "See what's inside an ArcGIS Pro layer package (.lpkx) and export the data. No ArcGIS Pro needed.",
-    "lead": "To open an .lpkx file without ArcGIS Pro, drop it below: this LPKX viewer unpacks the layer package in your browser, lists its layers and previews them on a map. In ArcGIS Pro you can simply double-click it; ArcMap cannot open .lpkx at all.",
+    "lead": "To open an .lpkx file without ArcGIS Pro, drop it on the upload box above: this LPKX viewer unpacks the layer package in your browser, lists its layers and previews them on a map. In ArcGIS Pro you can simply double-click it; ArcMap cannot open .lpkx at all.",
     "steps": [
       "Drop the .lpkx file into the box.",
       "Check the layer list and click Preview to see it on the map.",
@@ -1210,11 +1210,11 @@
     "updated": "2026-12-06",
     "description": "Convert KML to Shapefile (SHP) in your browser. Keeps placemark names, descriptions and ExtendedData attributes, splits points, lines and polygons into separate shapefiles. Files are not uploaded.",
     "subtitle": "Turn a Google Earth or Google My Maps KML into shapefiles for ArcGIS or QGIS. The file never leaves your computer.",
-    "lead": "Convert KML to Shapefile without installing anything: drop a .kml (or .kmz) file below. GeoUnpack reads every folder and placemark, shows them on a map, and writes a Shapefile set (.shp, .shx, .dbf, .prj) you can open in ArcGIS, QGIS or any GIS.",
+    "lead": "Convert KML to Shapefile without installing anything: drop a .kml (or .kmz) file into the box above. GeoUnpack reads every folder and placemark, shows them on a map, and writes a Shapefile set (.shp, .shx, .dbf, .prj) you can open in ArcGIS, QGIS or any GIS.",
     "steps": [
       "Drop the .kml file into the box (a .kmz works too).",
       "Check the layers: one per KML folder, split into points, lines and polygons where a folder mixes them.",
-      "Tick the layers you need, keep SHP selected and click Convert & download. You get a .zip with the shapefile parts."
+      "Tick the layers you need, keep SHP (Shapefile) selected and click Convert & download. You get a .zip with the shapefile parts."
     ],
     "faq": [
       [
@@ -1268,11 +1268,11 @@
     "updated": "2026-12-06",
     "description": "Convert a KMZ file from Google Earth or Google My Maps to Shapefile (SHP) in your browser. Unzips the KMZ, keeps names and attributes, splits points, lines and polygons. No upload.",
     "subtitle": "Unzip a Google Earth KMZ and save its placemarks as shapefiles. Everything happens in your browser.",
-    "lead": "A .kmz is a zipped KML: a doc.kml file plus any icons or images it uses. To convert KMZ to Shapefile, drop it below: GeoUnpack unzips it, reads the KML inside and converts each folder to a shapefile you can open in ArcGIS or QGIS.",
+    "lead": "A .kmz is a zipped KML: a doc.kml file plus any icons or images it uses. To convert KMZ to Shapefile, drop it into the converter above: GeoUnpack unzips it, reads the KML inside and converts each folder to a shapefile you can open in ArcGIS or QGIS.",
     "steps": [
       "Drop the .kmz file into the box.",
       "Preview the layers on the map: one per folder, split by points, lines and polygons.",
-      "Tick the layers you need, keep SHP selected and click Convert & download."
+      "Tick the layers you need, keep SHP (Shapefile) selected and click Convert & download."
     ],
     "faq": [
       [
@@ -1466,7 +1466,7 @@
     "updated": "2026-12-06",
     "description": "Convert KML or KMZ from Google Earth or Google My Maps to GPX for GPS devices and hiking apps. Points become waypoints, lines become tracks. Runs in your browser, no upload.",
     "subtitle": "Take a route you drew in Google Earth or My Maps to your GPS or phone app. Nothing is uploaded.",
-    "lead": "Drop a .kml or .kmz below to convert KML to GPX. GeoUnpack reads its placemarks, shows them on a map, and writes a GPX file that Garmin devices, Garmin BaseCamp and outdoor apps such as Gaia GPS, OsmAnd or AllTrails can import.",
+    "lead": "Drop a .kml or .kmz into the box above to convert KML to GPX. GeoUnpack reads its placemarks, shows them on a map, and writes a GPX file that Garmin devices, Garmin BaseCamp and outdoor apps such as Gaia GPS, OsmAnd or AllTrails can import.",
     "steps": [
       "Drop the .kml or .kmz file into the box.",
       "Check the layers: points and lines from each folder are listed separately.",
@@ -1568,7 +1568,7 @@
     "updated": "2026-12-06",
     "description": "Convert KML or KMZ placemarks to CSV for Excel or Google Sheets: one row per placemark with name, description, attributes and longitude/latitude columns. Runs in your browser.",
     "subtitle": "Get the placemarks from a Google Earth or My Maps file into a spreadsheet. Nothing is uploaded.",
-    "lead": "Drop a .kml or .kmz below to convert KML to CSV. Each layer becomes a CSV with one row per placemark: X (longitude) and Y (latitude) columns for points, then its name, description and every ExtendedData attribute.",
+    "lead": "Drop a .kml or .kmz into the box at the top to convert KML to CSV. Each layer becomes a CSV with one row per placemark: X (longitude) and Y (latitude) columns for points, then its name, description and every ExtendedData attribute.",
     "steps": [
       "Drop the .kml or .kmz file into the box.",
       "Check the layers: one per folder, with points, lines and polygons listed separately.",
@@ -1618,7 +1618,7 @@
     "updated": "2026-12-06",
     "description": "Open a KML or KMZ file online and see it on a map, with every placemark's attributes, or open it in Google Earth, My Maps or QGIS. Free, no install, no upload.",
     "subtitle": "Open a KML file in Google Earth, Google My Maps or QGIS, or see what is in a .kml or .kmz right now, in this browser tab.",
-    "lead": "To open a KML file you can use Google Earth Pro, Google Earth on the web, Google My Maps or QGIS, or just drop the .kml or .kmz below to see it on a map in your browser: every folder becomes a layer, and clicking a placemark shows its name, description and attributes. Nothing is uploaded. If you need it in another program, convert it to Shapefile, GeoJSON, GPX or CSV.",
+    "lead": "To open a KML file you can use Google Earth Pro, Google Earth on the web, Google My Maps or QGIS, or just drop the .kml or .kmz into the box above to see it on a map in your browser: every folder becomes a layer, and clicking a placemark shows its name, description and attributes. Nothing is uploaded. If you need it in another program, convert it to Shapefile, GeoJSON, GPX or CSV.",
     "steps": [
       "Drop the .kml or .kmz into the box.",
       "Click a layer's Preview to see it on the map, then click a placemark to read its attributes.",
@@ -1731,7 +1731,7 @@
     "updated": "2026-12-01",
     "description": "Convert KML to KMZ in your browser: a smaller, zipped file for Google Earth and Google My Maps, with names, descriptions and attributes kept. No upload, no sign-up.",
     "subtitle": "Make a compact KMZ from a KML file, ready to email or upload. Nothing is uploaded.",
-    "lead": "Drop a .kml below. GeoUnpack reads its placemarks and writes a .kmz: the same data in a zipped file that is usually several times smaller and opens in Google Earth and Google My Maps.",
+    "lead": "Drop a .kml into the box above. GeoUnpack reads its placemarks and writes a .kmz: the same data in a zipped file that is usually several times smaller and opens in Google Earth and Google My Maps.",
     "steps": [
       "Drop the .kml file into the box.",
       "Check the layers: one per folder, with points, lines and polygons listed separately.",
@@ -1769,11 +1769,11 @@
     "updated": "2026-12-01",
     "description": "Convert KML or KMZ placemarks to an Excel (.xlsx) sheet: name, description, every attribute, plus longitude and latitude columns for points. Runs in your browser, no upload.",
     "subtitle": "Get Google Earth and My Maps placemarks into an Excel sheet. Nothing is uploaded.",
-    "lead": "Drop a .kml or .kmz below. Each layer becomes an .xlsx file with one row per placemark: its name, description and ExtendedData attributes, plus longitude and latitude columns for points, or the shape as WKT text for lines and polygons.",
+    "lead": "Drop a .kml or .kmz into the converter above. Each layer becomes an .xlsx file with one row per placemark: its name, description and ExtendedData attributes, plus longitude and latitude columns for points, or the shape as WKT text for lines and polygons.",
     "steps": [
       "Drop the .kml or .kmz file into the box.",
       "Check the layers: one per folder, with points, lines and polygons listed separately.",
-      "Tick the layers you need, choose Excel (XLSX) and click Convert & download."
+      "Tick the layers you need, choose Excel and click Convert & download."
     ],
     "faq": [
       [
@@ -1811,7 +1811,7 @@
     "steps": [
       "Make sure the table has a longitude and a latitude column in decimal degrees, for example 106.8272 and -6.1754.",
       "Drop the .xlsx or .csv into the box and check the points on the map.",
-      "Choose KML (or KMZ, Shapefile) and click Convert & download."
+      "Choose KML, KMZ or SHP (Shapefile) and click Convert & download."
     ],
     "faq": [
       [
@@ -1851,7 +1851,7 @@
     "steps": [
       "Pilih file .kml atau .kmz, atau seret file tersebut ke kotak di atas.",
       "Periksa daftar layer. Setiap folder KML menjadi satu layer. Jika satu folder berisi beberapa jenis geometri, titik, garis, dan poligon dipisahkan ke layer masing-masing.",
-      "Centang layer yang Anda perlukan. Pastikan formatnya SHP, lalu klik Konversi & unduh. File .zip hasil unduhan berisi semua file SHP yang diperlukan."
+      "Centang layer yang Anda perlukan. Pastikan formatnya SHP (Shapefile), lalu klik Konversi & unduh. File .zip hasil unduhan berisi semua file SHP yang diperlukan."
     ],
     "faq": [
       [
@@ -1876,7 +1876,7 @@
         "list": [
           "Pilih file .kml atau .kmz di kotak di atas. File KMZ diekstrak secara otomatis.",
           "Periksa layer di peta pratinjau. Setiap folder KML menjadi satu layer, dan titik, garis, serta poligon dipisah karena satu SHP hanya bisa berisi satu jenis geometri.",
-          "Centang layer yang Anda perlukan, pilih format SHP, lalu klik Konversi & unduh. Jika Anda mengekspor satu layer, file .shp, .shx, .dbf, dan .prj langsung ada di dalam .zip, tanpa folder."
+          "Centang layer yang Anda perlukan, pilih format SHP (Shapefile), lalu klik Konversi & unduh. Jika Anda mengekspor satu layer, file .shp, .shx, .dbf, dan .prj langsung ada di dalam .zip, tanpa folder."
         ]
       },
       {
@@ -1936,7 +1936,7 @@
     "steps": [
       "Pilih atau seret file .kmz ke kotak.",
       "Periksa pratinjau layer di peta. Jika satu folder berisi beberapa jenis geometri, titik, garis, dan poligonnya ditampilkan sebagai layer terpisah.",
-      "Centang layer yang Anda perlukan, pastikan formatnya SHP, lalu klik Konversi & unduh."
+      "Centang layer yang Anda perlukan, pastikan formatnya SHP (Shapefile), lalu klik Konversi & unduh."
     ],
     "faq": [
       [
@@ -1961,7 +1961,7 @@
         "list": [
           "Seret file .kmz ke kotak di atas. GeoUnpack membaca KML di dalamnya secara otomatis.",
           "Periksa layer di peta pratinjau. Titik, garis, dan poligon dipisah ke layer masing-masing karena satu SHP hanya bisa berisi satu jenis geometri.",
-          "Centang layer yang Anda perlukan, pilih SHP, lalu klik Konversi & unduh untuk mendapatkan file .zip."
+          "Centang layer yang Anda perlukan, pilih SHP (Shapefile), lalu klik Konversi & unduh untuk mendapatkan file .zip."
         ]
       },
       {
@@ -2084,7 +2084,7 @@
     "steps": [
       "Di Google Earth Pro, klik Add Polygon dan gambar batas lokasi usaha mengikuti batas lahan. Beri nama, lalu klik kanan poligon > Save Place As dan simpan sebagai .kml atau .kmz.",
       "Pilih file .kml atau .kmz tersebut di kotak di atas, lalu periksa poligonnya di peta pratinjau.",
-      "Centang layer poligon saja, pastikan formatnya SHP, lalu klik Konversi & unduh. Anda mendapat satu file .zip berisi .shp, .shx, .dbf, dan .prj (serta .cpg) yang siap diunggah."
+      "Centang layer poligon saja, pastikan formatnya SHP (Shapefile), lalu klik Konversi & unduh. Anda mendapat satu file .zip berisi .shp, .shx, .dbf, dan .prj (serta .cpg) yang siap diunggah."
     ],
     "faq": [
       [
@@ -2201,7 +2201,7 @@
     "steps": [
       "Pilih file .kml atau .kmz, atau seret file tersebut ke kotak di atas.",
       "Periksa daftar layer. Setiap folder menjadi satu layer, dan titik, garis, serta poligon ditampilkan terpisah.",
-      "Centang layer yang Anda perlukan, pilih Excel (XLSX), lalu klik Konversi & unduh."
+      "Centang layer yang Anda perlukan, pilih Excel, lalu klik Konversi & unduh."
     ],
     "faq": [
       [
@@ -2241,7 +2241,7 @@
     "steps": [
       "Pastikan tabel memiliki kolom bujur dan lintang dalam derajat desimal, misalnya 106.8272 dan -6.1754.",
       "Pilih file .xlsx atau .csv, atau seret file tersebut ke kotak di atas, lalu periksa titiknya di peta.",
-      "Pilih KML (atau KMZ, Shapefile), lalu klik Konversi & unduh."
+      "Pilih KML, KMZ, atau SHP (Shapefile), lalu klik Konversi & unduh."
     ],
     "faq": [
       [

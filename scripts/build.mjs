@@ -257,7 +257,7 @@ for (const p of pages) {
     .replaceAll('{{title}}', esc(fitTitle(p.title)))
     .replace('{{ogimage}}', OG_IMAGE)
     .replace('{{example}}', p.slug === 'lpk-to-shapefile'
-      ? '<div id="survey-example"><p><button type="button" id="try-survey">Try the two-layer example</button> · <a id="survey-download" href="/examples/survey.lpk" download>Download the two-layer survey example</a> (CC0)</p><p>Preview stations or routes and click a feature. In the Shapefile export, <code>inspection_label</code> becomes <code>inspection</code> and <code>inspection_status</code> becomes <code>inspecti_1</code>. This synthetic package models the embedded geodatabase only.</p></div>'
+      ? '<div id="survey-example"><p><button type="button" id="try-survey">Try the three-layer example</button> · <a id="survey-download" href="/examples/survey.lpk" download>Download the three-layer survey example</a> (CC0)</p><p>It is a small made-up survey of Bryant Park in New York (two stations, a route and the park outline): open it, click Preview next to a layer, then click a shape on the map to see its details. Shapefile allows only 10 characters per column name, so in the download <code>inspection_label</code> becomes <code>inspection</code> and <code>inspection_status</code> becomes <code>inspecti_1</code>.</p></div>'
       : '')
     .replace('{{body}}', body)
     .replaceAll('{{description}}', esc(p.description))
