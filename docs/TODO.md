@@ -233,7 +233,7 @@
   - Search Console（12-12 晚）：已收录 30 页，4 个“网页会自动重定向”都是网址变体，没有抓取或收录错误。
   - About 页 “based in Canada”：Jiayi 定保持不变。
 - 12-13 已做好、未合并的两个分支（都已推送，全部测试 failures: 0）：
-  - `feat-email-capture`：**12-13 晚已合并上线**（Jiayi 要求提前上，不等 1-09）。看邮箱：D1 控制台 `SELECT * FROM subscribers`；有人回信退订就删掉那一行；以后用发信服务群发要先在隐私页写上服务商。
+  - `feat-email-capture`：**12-13 晚已合并上线**（Jiayi 要求提前上，不等 1-09）。看邮箱：D1 控制台 `SELECT * FROM subscribers`；有人回信退订由 Claude 删掉那一行（Jiayi 12-13 定：退订都交给 Claude 处理；退订回信会到 hello@ 转发的 Gmail，周检时顺便看一眼）；以后用发信服务群发要先在隐私页写上服务商。
   - `copy-unify-esri-sample`（最后 0dffaf0）：交接第 8、9 件——33 页（英 28、印尼 5）“drop … below”改成与布局一致、步骤里的格式名统一成下拉框写法、LPK 页示例说明改成白话；Esri 示例加 Bryant Park 面图层（3 层）。计划在第 7 件标题改完 2 周后合并，合并时把这 33 页的 `updated` 改成当天，并在线上看一眼面图层和底图对不对齐。
   - 合并这两个分支时 docs/TODO.md、DEV_NOTES 可能有冲突，手动保留两边内容。
 - 12-13 草稿（不上线）：`docs/drafts/titles-2027-01.md`（交接第 7 件：只有 4 页标题 >60 字符——mpk-to-shapefile 67、lpk-to-kml 64、lpk-to-shapefile 62、mygeodata-alternative 62，各给了新标题和备选；1-09 先记 GSC 基线再一次改完）；`docs/drafts/terms-draft.md`、`refund-draft.md`（开始收费前用，Jiayi 要定的点都标了【待确认】；Creem 要求：条款和隐私页、价格清楚、支持邮箱与后台一致、产品内可取消订阅、3 个工作日内回复）。注意 docs/HANDOFF.md 里收款还写着 Stripe，以 Creem 为准。
