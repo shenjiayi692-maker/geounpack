@@ -48,7 +48,7 @@ const noOverflow = (pg) => pg.evaluate(() => document.documentElement.scrollWidt
     const pg = await exportSample(ctx, '/kml-to-shapefile/');
     check(!!(await pg.$('.email-capture form, form.email-capture')), 'box appears after a successful export');
     const label = await pg.textContent('.ec-label');
-    check(label === 'Get one email when batch conversion or new formats launch (optional)', 'English label', JSON.stringify(label));
+    check(label === 'Get an email when batch conversion or new formats launch (optional)', 'English label', JSON.stringify(label));
     check((await pg.getAttribute('.ec-privacy', 'href')) === '/privacy/#email', 'privacy link');
     await pg.focus('#export'); await pg.keyboard.press('Tab');
     check((await pg.evaluate(() => document.activeElement.id)) === 'ec-email', 'Tab from the export button reaches the email field');
