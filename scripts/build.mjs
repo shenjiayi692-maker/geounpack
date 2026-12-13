@@ -41,13 +41,13 @@ const workerHash = crypto.createHash('sha256').update(fs.readFileSync(path.join(
 const appJs = fs.readFileSync(path.join(dist, 'app.js'), 'utf8');
 if (!appJs.includes("new Worker('/worker.js'")) throw new Error('build: worker URL not found in app.js');
 let appOut = appJs.replace("new Worker('/worker.js'", `new Worker('/worker.js?v=${workerHash}'`);
-// Optional "leave your email" line after a successful export (decided by Jiayi 2026-12-13; launch date not
-// set yet, pages are frozen until 2027-01-09). Off: the site is built exactly as without this feature.
-// To switch it on, change false to true (EMAIL_CAPTURE=1 in the environment does the same, for tests).
+// Optional "leave your email" line after a successful export (decided by Jiayi; launched 2026-12-13 at her
+// request, before the 2027-01-09 page freeze ends). Off: the site is built exactly as without this feature.
+// On since 2026-12-13. EMAIL_CAPTURE=1 / EMAIL_CAPTURE=0 in the environment force it on / off (tests).
 // On: src/email-capture.js is pasted into app.js, src/email-capture.css is added to styles.css, and the
 // privacy page gets its "Email (optional)" section. Addresses go to functions/api/subscribe.js (D1).
-const EMAIL_CAPTURE = false;
-const EMAIL_ON = EMAIL_CAPTURE || process.env.EMAIL_CAPTURE === '1';
+const EMAIL_CAPTURE = true;
+const EMAIL_ON = process.env.EMAIL_CAPTURE === '0' ? false : (EMAIL_CAPTURE || process.env.EMAIL_CAPTURE === '1');
 if (EMAIL_ON) {
   const ecAnchor = '  async function doExport() {';
   const ecHook = "      if (broken.length) addReportLink('layer', reportDetail, exportNote(failNote, 'error'));\n";
