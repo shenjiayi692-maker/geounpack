@@ -211,6 +211,7 @@
   - Fazier：徽章已关（build.mjs `FAZIER_BADGE = false`）。等 DR>0、要去点 Verify Badge 之前，先改回 true 并把隐私页那句加回去，上线后再点。
   - 2027-01-09 冻结期结束后：Esri 页标题缩到 60 字符内；约 28 个英文页的导语把“drop … below”改成与页面一致的说法；步骤里的格式名和下拉框统一。
   - 等 Jiayi 决定：导出后要不要放“留邮箱”的框（涉及收集个人信息和隐私页）；输出坐标系功能做不做（先看 `pro_click` 的 `crs` 次数）；关于页“based in Canada”要不要改。
+  - 2026-12-13 留邮箱框已在分支 feat-email-capture 做好，开关默认关，等 Jiayi 定上线时间（建议 1-09 解冻后）。Jiayi 已定：存在 Cloudflare D1、只收邮箱、隐私页写明只用于通知付费版或新功能、回复任意一封即退订。打开方法见 DEV_NOTES 2026-12-13。
 - 12-12 下午（云端会话，按交接文档第 1–3 件）：
   - 自动化测试全部跑过：smoke-kml-shp（含 GeoJSON 3 例）failures: 0；smoke-browser（survey.lpk、survey-gdb.zip、curves_gdb.zip；ArcGIS Online 真实样本下载被网络拦住）failures: 0；smoke-id、smoke-tables failures: 0；check-lpk-example.py 通过（两层 Alpha/Beta/Connector，inspecti_1=demo）。两个按新提示改过的脚本断言都对。
   - 真实 Chromium 核对（脚本 /tmp/rc/check.cjs、fail.cjs，不在仓库）：① 鼠标移到上传框才开始下载引擎（之前 0 个请求，移上去后 gdal3.js/.data 开始下载）✅；② 把 .kml 拖到页面标题上照常列出 4 个图层、不离开页面 ✅；③ 158 MB 文件提示超限并显示“Yes, count my vote”按钮 ✅；④ 带独立表的 GDB 导出 Excel，提示末尾有 “Tables without geometry were saved as CSV.” ✅；⑤ 人为让一个图层转换出错：状态保持绿色“Done: 1 of 2”，另起一行红字说明失败图层并带 “Email us the file” 链接 ✅。

@@ -40,7 +40,23 @@ for (const f of ['app.js', 'worker.js', 'styles.css']) fs.copyFileSync(path.join
 const workerHash = crypto.createHash('sha256').update(fs.readFileSync(path.join(src, 'worker.js'))).digest('hex').slice(0, 10);
 const appJs = fs.readFileSync(path.join(dist, 'app.js'), 'utf8');
 if (!appJs.includes("new Worker('/worker.js'")) throw new Error('build: worker URL not found in app.js');
-fs.writeFileSync(path.join(dist, 'app.js'), appJs.replace("new Worker('/worker.js'", `new Worker('/worker.js?v=${workerHash}'`));
+let appOut = appJs.replace("new Worker('/worker.js'", `new Worker('/worker.js?v=${workerHash}'`);
+// Optional "leave your email" line after a successful export (decided by Jiayi 2026-12-13; launch date not
+// set yet, pages are frozen until 2027-01-09). Off: the site is built exactly as without this feature.
+// To switch it on, change false to true (EMAIL_CAPTURE=1 in the environment does the same, for tests).
+// On: src/email-capture.js is pasted into app.js, src/email-capture.css is added to styles.css, and the
+// privacy page gets its "Email (optional)" section. Addresses go to functions/api/subscribe.js (D1).
+const EMAIL_CAPTURE = false;
+const EMAIL_ON = EMAIL_CAPTURE || process.env.EMAIL_CAPTURE === '1';
+if (EMAIL_ON) {
+  const ecAnchor = '  async function doExport() {';
+  const ecHook = "      if (broken.length) addReportLink('layer', reportDetail, exportNote(failNote, 'error'));\n";
+  if (!appOut.includes(ecAnchor) || !appOut.includes(ecHook)) throw new Error('build: email capture anchors not found in app.js');
+  appOut = appOut.replace(ecAnchor, fs.readFileSync(path.join(src, 'email-capture.js'), 'utf8') + ecAnchor)
+    .replace(ecHook, `${ecHook}      showEmailCapture();\n`);
+  fs.appendFileSync(path.join(dist, 'styles.css'), fs.readFileSync(path.join(src, 'email-capture.css'), 'utf8'));
+}
+fs.writeFileSync(path.join(dist, 'app.js'), appOut);
 fs.cpSync(path.join(root, 'public'), dist, { recursive: true });
 
 // Date the page content last really changed (per page: "updated" in pages.json / prose.json).
@@ -296,6 +312,13 @@ for (const p of pages) {
 
 // simple prose pages
 const prose = JSON.parse(fs.readFileSync(path.join(src, 'prose.json'), 'utf8'));
+// privacy page section for the optional email box (only when the box is on; see EMAIL_CAPTURE above)
+const EMAIL_PRIVACY = '<h2 id="email">Email (optional)</h2><p>After a file has been converted, the page shows an optional box where you can leave your email address. Nothing is sent unless you type your address and press the button. If you do, we store only that email address (no name), together with the page you were on, its language and the date, in a database (Cloudflare D1) in our own Cloudflare account.</p><p>We use it only to send one-off notices when a paid version of GeoUnpack or new features (such as batch conversion or new formats) become available. We do not sell it or use it for anything else.</p><p>To unsubscribe, reply to any of those emails, or write to <a href="mailto:hello@geounpack.com">hello@geounpack.com</a>. To have your address deleted, write to the same address and we will delete it.</p>';
+if (EMAIL_ON) {
+  const privacy = prose.find((p) => p.slug === 'privacy');
+  if (!privacy) throw new Error('build: privacy page not found in prose.json');
+  privacy.html += EMAIL_PRIVACY;
+}
 for (const p of prose) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">${NOINDEX ? '<meta name="robots" content="noindex, nofollow">' : ''}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)} | GeoUnpack</title><meta name="description" content="${esc(p.description)}"><link rel="canonical" href="${url(p.slug)}">

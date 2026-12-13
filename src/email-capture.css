@@ -1,0 +1,21 @@
+
+/* ---- optional "leave your email" line after an export (EMAIL_CAPTURE in scripts/build.mjs; the build adds
+   this file to styles.css only when the flag is on). The words come from app.js, not from CSS, so there is
+   no :lang(id) rule here. ---- */
+.email-capture { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--bg-soft); font-size: .9rem; }
+.ec-label { display: block; margin: 0 0 8px; color: var(--fg); }
+.ec-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.ec-row input[type=email] { flex: 1 1 200px; min-width: 0; font: inherit; font-size: .9rem; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); }
+.ec-row input[type=email]:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.ec-row input[aria-invalid=true] { border-color: var(--warn); }
+.ec-send { background: var(--card); border: 1px solid var(--line); border-radius: 999px; color: var(--fg); cursor: pointer; font: inherit; font-size: .9rem; font-weight: 600; padding: 6px 16px; }
+.ec-send:hover { border-color: var(--fg); }
+.ec-send:disabled { opacity: .6; cursor: default; }
+.ec-privacy { color: var(--muted); }
+.ec-close { margin-left: auto; color: var(--muted); font-size: 1.25rem; line-height: 1; padding: 2px 6px; }
+.ec-close:hover { color: var(--fg); text-decoration: none; }
+.ec-close:focus-visible, .ec-send:focus-visible, .ec-privacy:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.ec-msg { margin: 6px 0 0; color: var(--warn); }
+.ec-msg:empty { display: none; }
+.ec-thanks { color: var(--ok); }
+.ec-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
