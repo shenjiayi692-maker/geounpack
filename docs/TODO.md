@@ -50,6 +50,7 @@
 - 日期：2026-12-01 更新
 
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
+- 12-15 外链周（定时）：上周 5 封（Yale、Waterloo、Dartmouth、KU、UChicago）都没有回信、没有退信（Gmail 里的两封退信是 CadHop 的）。Chrome 连不上，改用 Gmail 直接存草稿：UT Austin、UTK（只提 layer package）、GISGeography 3 封新外联 + Georgia DNR 跟进（同一邮件串，只跟这一次），都在草稿箱等 Jiayi 发。GIS SE #28939（无链接）回答整理在 docs/promotion/geounpack/gis-se-28939-ready.md，Jiayi 自己粘贴发；501823 的分数这次没法查（浏览器不在线），下次补看。
 - 背景：`docs/promotion/geounpack/other-channels.md`（11-21 核实）准备好了文案：① QGIS Canada 用户组自我介绍（1A）→ 1–2 周后问能否做 5 分钟演示（1B）；② Mapstodon 注册、养一周再发工具介绍；③ Show HN（只发一次，要有 1–2 小时守着回复）；④ HANDOFF B4 的 AlternativeTo 收录。Geography Realm、Geoawesome 可选。
 - 状态（11-28 核查）：④ AlternativeTo 已提交（11-13 注册，11-15 进普通审核队列，11-22 最后一封提醒：队列几千个、可能很久不审，可付一次性费用插队，1–2 个工作日审，审前可全额退款）。① QGIS Canada、② Mapstodon、③ Show HN 都没找到记录（OSGeo Discourse、Mapstodon、HN 搜不到 geounpack，Gmail 里也没有这几个网站的注册邮件），按没做处理。
 - 11-28 Jiayi 决定：AlternativeTo 不付费插队，留在普通队列。其余按 ①→③ 每周一项，Claude 每次先核实文案和规则还适用，发帖由 Jiayi 点发送。

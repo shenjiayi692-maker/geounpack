@@ -22,9 +22,9 @@
 | Fazier | 目录 | 表单 + 徽章 | 免费 | — | / | — | — | 等 DR>0 再点 Verify Badge |
 | YouTube 视频 4（英/印尼） | 录屏教程 | 自己发 | 免费 | 待查 | /kml-to-shapefile/、/id/ | 2026-12-02 | — | 已发 |
 | 高校图书馆指南：GWU、UNT、Manitoba、UBC、McMaster | 资源页 | 邮件 | 免费 | — | / | 2026-11-22 发，12-06 跟进 | — | 无回复，不再写 |
-| Georgia DNR | 政府说明页 | 邮件 | 免费 | — | / | 2026-12-01 | — | 12-15 跟进一次 |
+| Georgia DNR | 政府说明页 | 邮件 | 免费 | — | / | 2026-12-01 | — | 无回复；12-15 跟进草稿已存进 Gmail（同一封邮件串），发完不再写 |
 | Yale、Waterloo、Dartmouth、KU、UChicago | 资源页 | 邮件 | 免费 | — | / | 2026-12-07 | — | 已发，等回复 |
-| UT Austin、UTK、GISGeography | 资源页 | 邮件 | 免费 | — | / | 计划 12-14 前后 | — | 草稿在 resource-outreach-2026-12.md |
+| UT Austin、UTK、GISGeography | 资源页 | 邮件 | 免费 | — | / | 2026-12-15 草稿已存进 Gmail 草稿箱 | — | 等 Jiayi 点发送 |
 | TerraLab 博客、QGIS in Mineral Exploration、Sedgwick County | 教程/手册/政府页 | 表单 / GitHub issue | 免费 | — | / | 之后 | — | 草稿在 resource-outreach-2026-12.md |
 
 ## 待开发的渠道类型（照 MyGeodata 的外链来源，12-08）
