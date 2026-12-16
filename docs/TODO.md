@@ -101,6 +101,7 @@
 - 12-01 推广材料：`docs/promotion/geounpack/indonesia.md`（OSS/KKPR 的 SHP 多边形需求、两家印尼语教程作者的外联邮件、Facebook 群组回答模板）；YouTube 视频 4（KML to SHP，英文 + 印尼语版）在 `youtube-scripts.md`。OSS/KKPR 印尼语页面 Jiayi 决定先做，12-01 已上线 /id/shp-polygon-oss/。
 - 12-01 外联：印尼两家博客复核后不值得联系（见 indonesia.md）；改给 Georgia DNR 环境审查（Nongame.Review@dnr.ga.gov）发邮件，建议在其 shapefile 制作说明里加 GeoUnpack，Jiayi 12-01 已发送，等回复。Facebook：12-01 Jiayi 已在内置浏览器登录；但 Facebook 被列为高风险网站，Claude 每读一次页面都要她点一次批准，而且页面文字被打乱，效率很低。只找到 1 个候选：群组“Grup Belajar Arcgis”里有人问 KML 转 SHP（发帖日期看不到，可能是旧帖）。改为 Jiayi 自己加入 2–3 个印尼 GIS 群、在群内搜 “kml ke shp”“shp oss”，用 indonesia.md 第 3 节的模板回答。Mapstodon：Jiayi 12-01 已注册，12-02 仍没收到确认邮件（注册页显示邮箱正确、已重发）；不是关键渠道，收不到就先放着。12-02 决定：Facebook 群回帖降为可选——Jiayi 也没找到那条帖子，印尼流量主要靠 Google 搜索页面，不再专门花时间找帖子。
 - 注意：印尼用户多数直接用英文词搜（kml to shp），英文页 /kml-to-shapefile/ 也在竞争这些词；标题里已有“KML to SHP”。
+- 12-16 真人母语校对已回：界面文字和 3 个未收录页已改好上线；已收录 4 页的 35 处修改（含标题以外的描述、副标题、正文、问答；OSS 页按真实表单改用 Tipe Gambar Peta / Point / Polygon / SHP Complete，删掉了“25 MB”的说法）在分支 `id-proofread-2026-12`，**1-09 解冻复盘时合并**（同时把这 4 页 updated 改成合并当天）。
 - 日期：2026-12-01 记录
 
 ### 9. 批量上页面风险自评（12-02，只评估，改动等 Jiayi 确认）

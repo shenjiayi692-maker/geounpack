@@ -2154,13 +2154,13 @@
     "h1": "Konversi KML ke KMZ",
     "from": "KML",
     "defaultFormat": "kmz",
-    "updated": "2026-12-01",
+    "updated": "2026-12-16",
     "description": "Ubah file KML menjadi KMZ di browser: file lebih kecil untuk Google Earth dan Google My Maps, dengan nama, deskripsi, dan atribut tetap ada. Gratis, file tidak diunggah.",
     "subtitle": "Buat file KMZ yang lebih ringkas dari KML, siap dikirim lewat email atau diunggah. File Anda tidak diunggah.",
-    "lead": "Pilih atau seret file .kml ke kotak di atas. GeoUnpack membaca placemark-nya dan membuat file .kmz, yaitu data yang sama dalam arsip ZIP yang biasanya beberapa kali lebih kecil dan bisa dibuka di Google Earth maupun Google My Maps.",
+    "lead": "Pilih file .kml atau seret ke kotak di atas. GeoUnpack membaca placemark-nya dan membuat file .kmz, berisi objek dari layer yang Anda pilih. Hasilnya biasanya lebih kecil dan bisa dibuka di Google Earth maupun Google My Maps.",
     "steps": [
       "Pilih file .kml, atau seret file tersebut ke kotak di atas.",
-      "Periksa daftar layer. Setiap folder menjadi satu layer, dan titik, garis, serta poligon ditampilkan terpisah.",
+      "Periksa daftar layer. Objek dikelompokkan berdasarkan folder. Titik, garis, dan poligon ditampilkan dalam layer terpisah.",
       "Centang layer yang Anda perlukan, pastikan formatnya KMZ, lalu klik Konversi & unduh."
     ],
     "faq": [
@@ -2170,7 +2170,7 @@
       ],
       [
         "Apakah style ikut tersimpan?",
-        "Tidak. GeoUnpack menyusun ulang KML dari datanya: geometri, nama, deskripsi, dan atribut ExtendedData. Warna dan ikon memakai tampilan bawaan Google Earth. Jika Anda hanya ingin mengemas file asli beserta style-nya, masukkan file .kml ke dalam .zip lalu ubah ekstensinya menjadi .kmz."
+        "Tidak. GeoUnpack menyusun ulang KML dari datanya: geometri, nama, deskripsi, dan atribut ExtendedData. Warna dan ikon memakai tampilan bawaan Google Earth. Jika Anda hanya ingin mengemas file asli beserta style-nya, kemas file .kml asli beserta ikon dan gambar yang dirujuknya dalam satu arsip ZIP. Pertahankan susunan folder agar tautannya tetap berfungsi, lalu ubah ekstensi arsip menjadi .kmz."
       ],
       [
         "Apakah Google My Maps bisa menerimanya?",
@@ -2194,13 +2194,13 @@
     "h1": "Konversi KML ke Excel",
     "from": "KML",
     "defaultFormat": "xlsx",
-    "updated": "2026-12-01",
+    "updated": "2026-12-16",
     "description": "Ubah placemark KML atau KMZ menjadi file Excel (.xlsx): nama, deskripsi, semua atribut, serta kolom longitude dan latitude untuk titik. Berjalan di browser, file tidak diunggah.",
     "subtitle": "Pindahkan placemark dari Google Earth dan My Maps ke lembar Excel. File Anda tidak diunggah.",
-    "lead": "Pilih atau seret file .kml atau .kmz ke kotak di atas. Setiap layer menjadi file .xlsx dengan satu baris per placemark: nama, deskripsi, dan atribut ExtendedData, ditambah kolom longitude (bujur) dan latitude (lintang) untuk titik, atau bentuknya sebagai teks WKT untuk garis dan poligon.",
+    "lead": "Pilih file .kml atau .kmz, atau seret file tersebut ke kotak di atas. Setiap layer menjadi file .xlsx dengan satu baris per placemark: nama, deskripsi, dan atribut ExtendedData, ditambah kolom longitude (bujur) dan latitude (lintang) untuk titik, atau bentuknya sebagai teks WKT untuk garis dan poligon.",
     "steps": [
       "Pilih file .kml atau .kmz, atau seret file tersebut ke kotak di atas.",
-      "Periksa daftar layer. Setiap folder menjadi satu layer, dan titik, garis, serta poligon ditampilkan terpisah.",
+      "Periksa daftar layer. Objek dikelompokkan berdasarkan folder. Titik, garis, dan poligon ditampilkan dalam layer terpisah.",
       "Centang layer yang Anda perlukan, pilih Excel (XLSX), lalu klik Konversi & unduh."
     ],
     "faq": [
@@ -2210,18 +2210,18 @@
       ],
       [
         "Apakah tabelnya bisa diubah kembali ke KML?",
-        "Bisa. Pertahankan kolom longitude dan latitude, lalu gunakan konverter Excel ke KML."
+        "Bisa. Untuk titik, pertahankan kolom longitude dan latitude. Untuk garis dan poligon, pertahankan kolom geometry_wkt. Lalu buka tabel di konverter Excel ke KML."
       ],
       [
         "Pilih XLSX atau CSV?",
-        "Isinya sama. XLSX terbuka di Excel dengan huruf beraksen dan angka yang tampil benar, sedangkan CSV lebih sederhana dan didukung lebih banyak aplikasi."
+        "Pilih XLSX jika Anda bekerja di Excel. Pilih CSV jika Anda memerlukan tabel teks yang mudah dibuka di berbagai aplikasi. Saat mengimpor CSV, periksa encoding dan pemisah kolom agar teks dan angka terbaca dengan benar."
       ]
     ],
     "body": [
       {
         "h2": "Contoh penggunaan",
         "p": [
-          "Membuat daftar lokasi, pelanggan, atau titik survei yang ditandai di Google Earth atau My Maps; memeriksa nilai atribut; atau mengirim koordinat kepada rekan yang bekerja di Excel."
+          "Anda bisa membuat daftar lokasi pelanggan atau titik survei yang sudah ditandai di Google Earth atau My Maps. Gunakan tabelnya untuk memeriksa atribut atau berbagi koordinat dengan rekan yang bekerja di Excel."
         ]
       }
     ]
@@ -2234,19 +2234,19 @@
     "h1": "Konversi Excel ke KML",
     "from": "XLSX",
     "defaultFormat": "kml",
-    "updated": "2026-12-01",
+    "updated": "2026-12-16",
     "description": "Ubah tabel Excel (.xlsx) atau CSV yang berisi kolom lintang dan bujur menjadi KML atau KMZ untuk Google Earth, atau menjadi Shapefile. Berjalan di browser, file tidak diunggah.",
     "subtitle": "Ubah tabel koordinat menjadi titik di Google Earth. File Anda tidak diunggah.",
-    "lead": "Pilih atau seret file .xlsx atau .csv yang berisi satu baris per lokasi dengan kolom bujur dan lintang. GeoUnpack menemukan kolom tersebut, menampilkan titiknya di peta, lalu mengonversinya ke KML, KMZ, Shapefile, atau GeoJSON. Kolom lainnya disimpan sebagai atribut.",
+    "lead": "Siapkan file .xlsx atau .csv dengan satu baris per lokasi serta kolom bujur dan lintang. Pilih file atau seret ke kotak di atas. GeoUnpack menemukan kolom tersebut, menampilkan titiknya di peta, lalu mengonversinya ke KML, KMZ, Shapefile, atau GeoJSON. Kolom lainnya disimpan sebagai atribut.",
     "steps": [
       "Pastikan tabel memiliki kolom bujur dan lintang dalam derajat desimal, misalnya 106.8272 dan -6.1754.",
       "Pilih file .xlsx atau .csv, atau seret file tersebut ke kotak di atas, lalu periksa titiknya di peta.",
-      "Pilih KML (atau KMZ, Shapefile), lalu klik Konversi & unduh."
+      "Pilih format KML, KMZ, atau Shapefile, lalu klik Konversi & unduh."
     ],
     "faq": [
       [
-        "Apa nama kolom koordinat yang dikenali?",
-        "Nama longitude dan latitude paling disarankan. Nama lon/lat, lng, long, x/y, serta bujur/lintang juga dikenali. Setiap sheet di file .xlsx menjadi layer tersendiri."
+        "Nama kolom apa saja yang dikenali untuk bujur dan lintang?",
+        "Nama longitude dan latitude paling disarankan. Nama lon/lat, lng, long, x/y, serta bujur/lintang juga dikenali. Setiap lembar kerja dalam file .xlsx menjadi layer tersendiri."
       ],
       [
         "Apakah file .xls lama bisa dipakai?",

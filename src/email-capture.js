@@ -3,13 +3,13 @@
   // same function, so it can use w, isId, NOTRACK, panel...) and calls showEmailCapture() after an export
   // that worked. With the flag off app.js is built exactly as before. Server side: functions/api/subscribe.js.
   Object.assign(ID_WORDS, {
-    'Get an email when batch conversion or new formats launch (optional)': 'Dapatkan email saat konversi banyak file atau format baru tersedia (opsional)',
+    'Get an email when batch conversion or new formats launch (optional)': 'Beri tahu saya lewat email saat fitur konversi banyak file sekaligus atau format baru tersedia (opsional)',
     'Notify me': 'Beri tahu saya',
     Privacy: 'Privasi',
     'No thanks': 'Tidak, terima kasih',
     "Thanks! We'll email you when it launches.": 'Terima kasih! Kami akan mengirim email saat fitur itu tersedia.',
     'Please check the email address.': 'Periksa kembali alamat email Anda.',
-    'Could not send. Please try again later.': 'Gagal mengirim. Silakan coba lagi nanti.',
+    'Could not send. Please try again later.': 'Permintaan Anda belum terkirim. Silakan coba lagi nanti.',
   });
   const EC_KEY = 'gu_email_capture'; // "done" or "dismissed": never shown again in this browser
   const ecSeen = () => { try { return !!localStorage.getItem(EC_KEY); } catch (_) { return false; } };
