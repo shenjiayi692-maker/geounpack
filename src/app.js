@@ -179,7 +179,7 @@
   ID_TEXT.push(
     [/ Points get longitude and latitude columns; lines and polygons get their shape as WKT text in a geometry_wkt column\./, ' Untuk titik, tabel memuat kolom longitude (bujur) dan latitude (lintang). Untuk garis dan poligon, geometri disimpan sebagai teks WKT dalam kolom geometry_wkt.'],
     [/^Old Excel \.xls files cannot be read here\.[\s\S]*?(?= Jika Anda|$)/, 'File Excel lama (.xls) tidak bisa dibaca di sini. Di Excel, pilih File > Save As > Excel Workbook (.xlsx) atau CSV, lalu buka file tersebut.'],
-    [/^No longitude\/latitude columns were found\.[\s\S]*?(?= Jika Anda|$)/, 'Kolom bujur/lintang tidak ditemukan. Gunakan longitude untuk nama kolom bujur dan latitude untuk nama kolom lintang. Isi koordinat dalam derajat desimal dengan titik sebagai pemisah, misalnya 106.8272. Untuk garis atau poligon, simpan geometri dalam kolom WKT.'],
+    [/^No longitude\/latitude columns were found\.[\s\S]*?(?= Jika Anda|$)/, 'Kolom bujur/lintang tidak ditemukan. Gunakan longitude untuk nama kolom bujur dan latitude untuk nama kolom lintang (nama lon/lat, lng, x/y, atau bujur/lintang juga dikenali). Isi koordinat dalam derajat desimal dengan titik sebagai pemisah, misalnya 106.8272. Untuk garis atau poligon, simpan geometri dalam kolom WKT.'],
     [/^Reading the table…/, 'Membaca tabel…'],
     [/^This table is empty\./, 'Tabel ini kosong.'],
     [/^This is not a valid GeoJSON file[\s\S]*$/, 'Ini bukan file GeoJSON yang valid: isinya tidak bisa dibaca sebagai JSON. File mungkin rusak atau tidak lengkap.'],
