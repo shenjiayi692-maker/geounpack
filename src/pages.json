@@ -1846,12 +1846,12 @@
     "defaultFormat": "shp",
     "updated": "2026-12-06",
     "description": "Cara convert KML ke SHP langsung di browser: pilih file KML atau KMZ dari Google Earth, lalu unduh .zip berisi .shp, .shx, .dbf, dan .prj. Gratis, file tidak diunggah.",
-    "subtitle": "Ubah file KML atau KMZ dari Google Earth dan Google My Maps menjadi SHP untuk QGIS, ArcGIS, atau OSS. File Anda tidak pernah keluar dari komputer.",
-    "lead": "Cara convert KML ke SHP paling cepat: pilih file .kml atau .kmz di kotak di atas, centang layer yang Anda perlukan, lalu klik Konversi & unduh. Hasilnya file .zip berisi .shp, .shx, .dbf, dan .prj yang bisa langsung dibuka di QGIS atau ArcGIS. Tidak perlu menginstal aplikasi, dan file Anda tidak diunggah ke server.",
+    "subtitle": "Ubah file KML atau KMZ dari Google Earth dan Google My Maps menjadi SHP untuk QGIS, ArcGIS, atau OSS. Selama konversi, file Anda tetap di perangkat Anda.",
+    "lead": "Untuk mengonversi KML ke SHP, pilih file .kml atau .kmz di kotak di atas, centang layer yang Anda perlukan, lalu klik Konversi & unduh. Anda akan mendapatkan file .zip berisi .shp, .shx, .dbf, dan .prj yang bisa langsung dibuka di QGIS atau ArcGIS. Tidak perlu menginstal aplikasi, dan file Anda tidak diunggah ke server.",
     "steps": [
       "Pilih file .kml atau .kmz, atau seret file tersebut ke kotak di atas.",
-      "Periksa daftar layer. Setiap folder KML menjadi satu layer. Jika satu folder berisi beberapa jenis geometri, titik, garis, dan poligon dipisahkan ke layer masing-masing.",
-      "Centang layer yang Anda perlukan. Pastikan formatnya SHP, lalu klik Konversi & unduh. File .zip hasil unduhan berisi semua file SHP yang diperlukan."
+      "Periksa daftar layer. Layer dikelompokkan berdasarkan folder KML. Jika satu folder berisi beberapa jenis geometri, setiap jenis ditampilkan sebagai layer terpisah.",
+      "Centang layer yang Anda perlukan. Pastikan formatnya SHP, lalu klik Konversi & unduh. File .zip hasil unduhan berisi semua komponen shapefile yang diperlukan."
     ],
     "faq": [
       [
@@ -1860,11 +1860,11 @@
       ],
       [
         "Apa sistem koordinat SHP hasil konversi?",
-        "KML selalu menggunakan bujur dan lintang dalam WGS84. SHP hasil konversi dilengkapi file .prj yang mencantumkan WGS84 (EPSG:4326). Jika proyek Anda menggunakan sistem koordinat lain, misalnya UTM, lakukan reproyeksi di QGIS atau ArcGIS."
+        "KML selalu menggunakan bujur dan lintang dalam WGS 84. SHP hasil konversi dilengkapi file .prj yang mencantumkan WGS 84 (EPSG:4326). Jika proyek Anda menggunakan sistem koordinat lain, misalnya UTM, lakukan reproyeksi di QGIS atau ArcGIS."
       ],
       [
         "Apakah saya perlu menginstal QGIS atau ArcGIS?",
-        "Tidak. GeoUnpack berjalan di browser, jadi bisa dipakai di laptop kantor atau Chromebook tanpa menginstal aplikasi dan tanpa mendaftar akun."
+        "Tidak. GeoUnpack berjalan di browser, jadi bisa dipakai di laptop kantor atau Chromebook tanpa menginstal aplikasi dan tanpa membuat akun."
       ]
     ],
     "body": [
@@ -1875,7 +1875,7 @@
         ],
         "list": [
           "Pilih file .kml atau .kmz di kotak di atas. File KMZ diekstrak secara otomatis.",
-          "Periksa layer di peta pratinjau. Setiap folder KML menjadi satu layer, dan titik, garis, serta poligon dipisah karena satu SHP hanya bisa berisi satu jenis geometri.",
+          "Periksa layer di pratinjau peta. GeoUnpack mengelompokkan objek berdasarkan folder dan jenis geometri. Setiap shapefile hanya bisa memuat satu jenis geometri.",
           "Centang layer yang Anda perlukan, pilih format SHP, lalu klik Konversi & unduh. Jika Anda mengekspor satu layer, file .shp, .shx, .dbf, dan .prj langsung ada di dalam .zip, tanpa folder."
         ]
       },
@@ -1894,7 +1894,7 @@
       {
         "h2": "Tanpa upload, data OSS/KKPR tetap di perangkat Anda",
         "p": [
-          "Banyak konverter KML ke SHP online meminta Anda mengunggah file ke server mereka. Jika Anda mengunggah data batas lahan, titik survei, atau lokasi usaha untuk pengajuan OSS atau KKPR, data tersebut bisa tersimpan di server pihak lain.",
+          "Banyak konverter KML ke SHP online meminta Anda mengunggah file ke server mereka. Jika Anda mengunggah data batas lahan, titik survei, atau lokasi usaha untuk pengajuan perizinan melalui OSS atau permohonan KKPR, data tersebut bisa tersimpan di server pihak lain.",
           "GeoUnpack bekerja di browser Anda dengan GDAL yang dikompilasi ke WebAssembly. File KML yang Anda pilih dan SHP hasilnya tidak dikirim ke server mana pun."
         ],
         "list": [
@@ -1914,7 +1914,7 @@
           "Satu KML menjadi beberapa SHP. Satu folder KML bisa berisi titik, garis, dan poligon sekaligus, sedangkan satu SHP hanya bisa berisi satu jenis. GeoUnpack membuat layer terpisah, misalnya “Batas lahan (poligon)” dan “Batas lahan (titik)”.",
           "Warna, ikon, dan label hilang. SHP hanya menyimpan geometri dan atribut, bukan style. Atur ulang simbologinya di QGIS atau ArcGIS.",
           "Nama kolom terpotong. Di file .dbf, nama kolom maksimal 10 karakter dan nilai teks maksimal 254 karakter.",
-          "Sistem koordinat layer berbeda dengan sistem koordinat proyek. SHP hasil konversi dari KML selalu menggunakan WGS84 (EPSG:4326). Jika proyek Anda memakai UTM, lakukan reproyeksi di QGIS atau ArcGIS.",
+          "Sistem koordinat layer berbeda dengan sistem koordinat proyek. SHP hasil konversi dari KML selalu menggunakan WGS 84 (EPSG:4326). Jika proyek Anda memakai UTM, lakukan reproyeksi di QGIS atau ArcGIS.",
           "Ketinggian (altitude) tidak ikut. GeoUnpack membuat SHP 2D yang hanya berisi koordinat X dan Y.",
           "Muncul pesan bahwa tidak ada titik, garis, atau poligon. KML tersebut mungkin hanya berisi gambar (ground overlay) atau network link. Bagian seperti itu tidak bisa diubah menjadi SHP."
         ]
@@ -1931,17 +1931,17 @@
     "defaultFormat": "shp",
     "updated": "2026-12-06",
     "description": "Cara convert KMZ ke SHP di browser: KMZ dari Google Earth atau Google My Maps diekstrak otomatis, lalu disimpan sebagai .shp, .shx, .dbf, dan .prj. Gratis, tanpa upload.",
-    "subtitle": "KMZ adalah file KML yang dikompres (ZIP). GeoUnpack mengekstraknya dan menyimpan placemark-nya sebagai SHP. Seluruh proses berlangsung di browser Anda.",
-    "lead": "Untuk convert KMZ ke SHP, Anda tidak perlu mengekstrak KMZ terlebih dahulu. Seret file .kmz ke kotak di atas. GeoUnpack membuka arsipnya, membaca file KML di dalamnya (biasanya doc.kml), lalu mengubah data tiap folder menjadi satu atau beberapa SHP yang bisa Anda buka di QGIS atau ArcGIS.",
+    "subtitle": "KMZ adalah arsip ZIP yang berisi file KML dan dapat memuat ikon atau gambar. GeoUnpack mengekstraknya dan menyimpan placemark-nya sebagai SHP. Seluruh proses berlangsung di browser Anda.",
+    "lead": "Untuk mengonversi KMZ ke SHP, Anda tidak perlu mengekstrak KMZ terlebih dahulu. Seret file .kmz ke kotak di atas. GeoUnpack membuka arsipnya, membaca file KML di dalamnya (biasanya doc.kml), lalu mengubah data tiap folder menjadi satu atau beberapa SHP yang bisa Anda buka di QGIS atau ArcGIS.",
     "steps": [
-      "Pilih atau seret file .kmz ke kotak.",
+      "Pilih file .kmz atau seret ke kotak di atas.",
       "Periksa pratinjau layer di peta. Jika satu folder berisi beberapa jenis geometri, titik, garis, dan poligonnya ditampilkan sebagai layer terpisah.",
       "Centang layer yang Anda perlukan, pastikan formatnya SHP, lalu klik Konversi & unduh."
     ],
     "faq": [
       [
         "Apakah ikon dan foto di dalam KMZ ikut dikonversi?",
-        "Tidak. Ikon dan foto hanya dipakai untuk tampilan di Google Earth. SHP menyimpan geometri dan atribut seperti nama, deskripsi, dan nilai ExtendedData. Jika Anda tetap memerlukan tampilan aslinya, unduh KML asli dari KMZ lewat tautan yang muncul setelah file dibuka."
+        "Tidak. Ikon dan foto hanya dipakai untuk tampilan di Google Earth. SHP menyimpan geometri dan atribut seperti nama, deskripsi, dan nilai ExtendedData. Jika Anda memerlukan style asli, Anda bisa mengunduh KML asli setelah membuka KMZ. Simpan juga KMZ aslinya jika style tersebut menggunakan ikon atau gambar di dalam arsip."
       ],
       [
         "Apakah atribut di KMZ tetap ada di SHP?",
@@ -1949,7 +1949,7 @@
       ],
       [
         "Apakah SHP dari KMZ bisa dipakai untuk OSS?",
-        "Jika KMZ berisi poligon lokasi usaha, ekspor layer poligonnya saja. Hasilnya satu .zip berisi .shp, .shx, .dbf, dan .prj dalam WGS84, tanpa folder di dalamnya. Ketentuan unggahan bisa berbeda, jadi tetap ikuti petunjuk di formulir OSS atau DPMPTSP setempat."
+        "Jika KMZ berisi poligon lokasi usaha, ekspor layer poligonnya saja. Hasilnya satu .zip berisi .shp, .shx, .dbf, dan .prj dalam WGS 84, tanpa folder di dalamnya. Ketentuan unggahan bisa berbeda, jadi tetap ikuti petunjuk di formulir OSS atau DPMPTSP setempat."
       ]
     ],
     "body": [
@@ -1960,14 +1960,14 @@
         ],
         "list": [
           "Seret file .kmz ke kotak di atas. GeoUnpack membaca KML di dalamnya secara otomatis.",
-          "Periksa layer di peta pratinjau. Titik, garis, dan poligon dipisah ke layer masing-masing karena satu SHP hanya bisa berisi satu jenis geometri.",
+          "Periksa layer di pratinjau peta. Titik, garis, dan poligon dipisah ke layer masing-masing karena satu SHP hanya bisa berisi satu jenis geometri.",
           "Centang layer yang Anda perlukan, pilih SHP, lalu klik Konversi & unduh untuk mendapatkan file .zip."
         ]
       },
       {
-        "h2": "Cara mengubah KMZ ke SHP di QGIS",
+        "h2": "Cara mengubah KMZ ke SHP di QGIS atau ArcGIS Pro",
         "p": [
-          "QGIS biasanya bisa membuka KMZ secara langsung. Seret file .kmz ke peta, klik kanan layer, pilih Export > Save Features As, lalu pilih format ESRI Shapefile. Jika QGIS tidak bisa membaca KMZ Anda, ubah ekstensinya menjadi .zip, ekstrak, lalu buka file doc.kml di dalamnya dengan cara yang sama.",
+          "QGIS biasanya bisa membuka KMZ secara langsung. Seret file .kmz ke peta, klik kanan layer, pilih Export > Save Features As, lalu pilih format ESRI Shapefile. Jika QGIS tidak bisa membaca KMZ Anda, ubah ekstensinya menjadi .zip, ekstrak, lalu buka file KML utama di dalamnya (biasanya doc.kml) dengan cara yang sama.",
           "Di ArcGIS Pro, jalankan tool KML To Layer, lalu ekspor layer yang Anda perlukan ke SHP dengan Feature Class To Shapefile."
         ]
       },
@@ -1987,7 +1987,7 @@
           "Satu KMZ menjadi beberapa SHP. Jika satu folder berisi titik, garis, dan poligon, GeoUnpack membuat satu SHP untuk tiap jenis dan menamainya berdasarkan nama folder.",
           "Warna, ikon, dan label tidak ikut. SHP tidak menyimpan style. Atur ulang simbologinya di QGIS atau ArcGIS.",
           "Nama kolom terpotong karena format .dbf hanya mendukung nama kolom hingga 10 karakter. Ini merupakan batasan format, bukan kesalahan konversi.",
-          "SHP hasil konversi menggunakan WGS84 (EPSG:4326), sama seperti KML di dalam KMZ. Jika proyek Anda memakai UTM, lakukan reproyeksi di QGIS atau ArcGIS.",
+          "SHP hasil konversi menggunakan WGS 84 (EPSG:4326), sama seperti KML di dalam KMZ. Jika proyek Anda memakai UTM, lakukan reproyeksi di QGIS atau ArcGIS.",
           "Muncul pesan KMZ tidak bisa diekstrak. File mungkin rusak atau belum selesai diunduh. Unduh ulang file KMZ tersebut, lalu coba lagi."
         ]
       }
@@ -2002,9 +2002,9 @@
     "from": "SHP",
     "defaultFormat": "kml",
     "updated": "2026-12-06",
-    "description": "Cara convert SHP ke KML atau KMZ di browser untuk Google Earth dan Google My Maps. Koordinat UTM diubah ke WGS84 berdasarkan file .prj, atribut tetap ada. Gratis, tanpa upload.",
-    "subtitle": "Pilih file .shp, .shx, .dbf, dan .prj sekaligus, atau satu file .zip yang berisi semuanya, lalu unduh hasilnya sebagai KML untuk Google Earth.",
-    "lead": "SHP bukan satu file, melainkan beberapa file dengan nama dasar yang sama: .shp (bentuk), .shx (indeks), .dbf (atribut), dan .prj (sistem koordinat). Untuk convert SHP ke KML, pilih semua file itu sekaligus atau seret satu file .zip yang berisi semuanya. GeoUnpack mengubah koordinatnya menjadi bujur dan lintang WGS84, lalu membuat file KML yang bisa Anda buka di Google Earth dan Google My Maps.",
+    "description": "Cara convert SHP ke KML atau KMZ di browser untuk Google Earth dan Google My Maps. GeoUnpack membaca sistem koordinat dari file .prj, mengubah koordinat ke WGS 84, dan menyertakan atribut. Gratis, tanpa upload.",
+    "subtitle": "Pilih file .shp beserta file pendamping yang tersedia, atau pilih satu file .zip yang berisi semuanya. Unduh hasilnya sebagai KML untuk Google Earth.",
+    "lead": "SHP bukan satu file, melainkan beberapa file dengan nama dasar yang sama: .shp (geometri), .shx (indeks), .dbf (atribut), dan .prj (sistem koordinat). Untuk mengonversi SHP ke KML, pilih semua file itu sekaligus atau seret satu file .zip yang berisi semuanya. GeoUnpack mengubah koordinatnya menjadi bujur dan lintang WGS 84, lalu membuat file KML yang bisa Anda buka di Google Earth dan Google My Maps.",
     "steps": [
       "Pilih file .shp, .shx, dan .dbf sekaligus. Sertakan .prj jika ada, atau seret satu file .zip yang berisi semua file SHP.",
       "Lihat pratinjau layer di peta untuk memastikan posisinya benar.",
@@ -2013,7 +2013,7 @@
     "faq": [
       [
         "Apakah SHP tanpa file .prj tetap bisa dikonversi ke KML?",
-        "Bisa, jika koordinatnya sudah berupa bujur dan lintang dalam WGS84. GeoUnpack akan memberi tahu Anda bahwa koordinat digunakan apa adanya. Jika data menggunakan koordinat proyeksi, misalnya UTM dalam meter, mintalah file .prj dari pembuat data atau tetapkan sistem koordinat asal yang benar di QGIS terlebih dahulu."
+        "Bisa, jika koordinatnya sudah berupa bujur dan lintang dalam WGS 84. GeoUnpack akan memberi tahu Anda bahwa koordinat digunakan apa adanya. Jika data menggunakan koordinat proyeksi, misalnya UTM dalam meter, mintalah file .prj dari pembuat data atau tetapkan sistem koordinat asal yang benar di QGIS terlebih dahulu."
       ],
       [
         "Apakah atribut SHP tetap ada di KML?",
@@ -2049,10 +2049,10 @@
           "Pilih semua file dengan nama dasar yang sama, misalnya batas_desa.shp, batas_desa.shx, batas_desa.dbf, dan batas_desa.prj. Cara paling aman adalah mengemas semuanya dalam satu file .zip."
         ],
         "list": [
-          ".shp berisi bentuk (titik, garis, atau poligon) dan wajib ada.",
+          ".shp menyimpan geometri (titik, garis, atau poligon) dan wajib ada.",
           ".shx adalah indeks bentuk. Jika tidak ada, GeoUnpack membangunnya ulang dari file .shp.",
           ".dbf berisi atribut. Tanpa file ini, KML hanya berisi bentuk dan nomor urut, tanpa atribut.",
-          ".prj berisi sistem koordinat. Tanpa file ini, GeoUnpack menganggap koordinat sudah berupa bujur dan lintang WGS84.",
+          ".prj berisi sistem koordinat. Tanpa file ini, GeoUnpack menganggap koordinat sudah berupa bujur dan lintang WGS 84.",
           ".cpg (jika ada) menunjukkan encoding teks, sehingga huruf di atribut tetap terbaca dengan benar."
         ]
       },
@@ -2064,7 +2064,7 @@
         "list": [
           "Objek tidak muncul atau muncul di lokasi yang salah. Biasanya file .prj tidak ikut, padahal datanya memakai UTM atau sistem koordinat proyeksi lain. Sertakan .prj, atau tetapkan sistem koordinat asal di QGIS terlebih dahulu.",
           "Warna dan simbol dari QGIS atau ArcGIS tidak ikut. SHP tidak menyimpan style, jadi KML hasilnya memakai tampilan bawaan Google Earth. Anda bisa mengubah warnanya di Google Earth.",
-          "KML selalu menggunakan bujur dan lintang WGS84. GeoUnpack membaca sistem koordinat asal dari file .prj, lalu mengubah koordinatnya ke WGS84 dengan GDAL.",
+          "KML selalu menggunakan bujur dan lintang WGS 84. GeoUnpack membaca sistem koordinat asal dari file .prj, lalu mengubah koordinatnya ke WGS 84 dengan GDAL.",
           "Data terlalu besar untuk Google My Maps. My Maps menerima sekitar 2.000 objek per layer. Untuk data yang lebih besar, buka hasilnya di Google Earth."
         ]
       }
@@ -2078,18 +2078,18 @@
     "from": "KML",
     "defaultFormat": "shp",
     "updated": "2026-12-06",
-    "description": "Cara membuat SHP untuk OSS: ubah poligon lokasi usaha dari Google Earth (KML/KMZ) menjadi .zip berisi .shp, .shx, .dbf, dan .prj (WGS84) untuk OSS RBA atau KKPR. Gratis, tanpa upload.",
+    "description": "Cara membuat SHP untuk OSS: ubah poligon lokasi usaha dari Google Earth (KML/KMZ) menjadi .zip berisi .shp, .shx, .dbf, dan .prj (WGS 84) untuk OSS RBA atau KKPR. Gratis, tanpa upload.",
     "subtitle": "Gambar lokasi usaha di Google Earth, simpan sebagai KML, lalu ubah di sini menjadi .zip berisi .shp, .shx, .dbf, dan .prj. File Anda tidak dikirim ke server mana pun.",
-    "lead": "Cara membuat SHP untuk OSS tanpa QGIS: gambar poligon lokasi usaha di Google Earth, simpan sebagai KML, lalu ubah di halaman ini menjadi satu .zip berisi file SHP. Di OSS RBA, lokasi usaha bisa diisi sebagai titik (lintang dan bujur) atau sebagai poligon. Untuk poligon, Anda perlu mengunggah file SHP lengkap dalam satu .zip; permohonan KKPR juga meminta koordinat lokasi berupa SHP poligon. GeoUnpack bukan layanan resmi OSS; selalu ikuti petunjuk terbaru di oss.go.id dan dinas perizinan (DPMPTSP) setempat.",
+    "lead": "Cara membuat SHP untuk OSS tanpa QGIS: gambar poligon lokasi usaha di Google Earth, simpan sebagai KML, lalu ubah di halaman ini menjadi satu .zip berisi file SHP. Periksa bagian Tipe Gambar Peta pada formulir OSS. Jika formulir meminta Polygon, siapkan batas lokasi sebagai SHP lengkap dalam satu file .zip. Untuk permohonan KKPR, ikuti persyaratan yang tercantum pada formulir Anda. GeoUnpack merupakan alat independen. Untuk pengajuan, ikuti petunjuk terbaru di oss.go.id atau hubungi DPMPTSP setempat.",
     "steps": [
       "Di Google Earth Pro, klik Add Polygon dan gambar batas lokasi usaha mengikuti batas lahan. Beri nama, lalu klik kanan poligon > Save Place As dan simpan sebagai .kml atau .kmz.",
-      "Pilih file .kml atau .kmz tersebut di kotak di atas, lalu periksa poligonnya di peta pratinjau.",
-      "Centang layer poligon saja, pastikan formatnya SHP, lalu klik Konversi & unduh. Anda mendapat satu file .zip berisi .shp, .shx, .dbf, dan .prj (serta .cpg) yang siap diunggah."
+      "Pilih file .kml atau .kmz tersebut di kotak di atas, lalu periksa poligonnya di pratinjau peta.",
+      "Centang layer poligon saja, pastikan formatnya SHP, lalu klik Konversi & unduh. Anda mendapat satu file .zip berisi .shp, .shx, .dbf, dan .prj serta .cpg. Periksa isi arsip sebelum mengunggahnya ke OSS."
     ],
     "faq": [
       [
         "Apakah file .zip ini bisa langsung diunggah ke OSS?",
-        "File .zip berisi .shp, .shx, .dbf, dan .prj langsung di tingkat teratas arsip, tanpa folder di dalamnya. Koordinatnya WGS84 (EPSG:4326) dan nama filenya tanpa spasi. Itulah format yang umum diminta, tetapi ketentuan bisa berbeda dan berubah. Periksa petunjuk di formulir OSS atau tanyakan ke DPMPTSP setempat."
+        "File .zip berisi .shp, .shx, .dbf, dan .prj langsung di tingkat teratas arsip, tanpa folder di dalamnya. Koordinatnya WGS 84 (EPSG:4326) dan nama file di dalamnya tanpa spasi. Itulah format yang umum diminta, tetapi ketentuan bisa berbeda dan berubah. Periksa petunjuk di formulir OSS atau tanyakan ke DPMPTSP setempat."
       ],
       [
         "Kenapa hasilnya lebih dari satu layer?",
@@ -2108,20 +2108,20 @@
       {
         "h2": "Periksa file SHP OSS sebelum mengunggah",
         "p": [
-          "Gunakan daftar ini sebelum mengunggah polygon OSS atau melampirkannya ke permohonan KKPR:"
+          "Gunakan daftar ini sebelum mengunggah file poligon ke OSS atau melampirkannya ke permohonan KKPR:"
         ],
         "list": [
           "Poligon tertutup dan mengikuti batas lahan atau bangunan usaha yang dimohonkan.",
           "Tidak ada area di dalam poligon yang tidak termasuk dalam permohonan.",
           "File .zip berisi .shp, .shx, .dbf, dan .prj dengan nama dasar yang sama.",
           "Nama file .zip sederhana dan tanpa spasi, misalnya lokasi_usaha.zip.",
-          "Ukuran file kecil. Batasnya bergantung pada formulir; panduan KKPR di beberapa daerah menyebut maksimal 25 MB."
+          "Pastikan ukuran file .zip sesuai dengan batas yang tertera pada formulir pengajuan."
         ]
       },
       {
         "h2": "Kapan harus menggunakan titik atau poligon di OSS?",
         "p": [
-          "Pada data lokasi usaha, OSS menanyakan tipe gambar peta: titik (isi lintang dan bujur) atau poligon (unggah SHP). Poligon umumnya diminta untuk usaha non-UMK dan untuk KKPR. Ikuti pilihan yang diminta formulir Anda."
+          "Pada bagian Tipe Gambar Peta, ikuti pilihan yang sesuai dengan pengajuan Anda. Jika memilih Point, isi lintang dan bujur lokasi usaha. Jika memilih Polygon, unggah batas lokasi dalam format SHP Complete sesuai petunjuk formulir."
         ]
       },
       {
@@ -2134,13 +2134,13 @@
           "File tersimpan dalam subfolder di dalam arsip .zip. Saat Anda mengekspor satu layer, GeoUnpack menaruh file langsung di tingkat teratas .zip.",
           "Nama file mengandung spasi atau tanda kurung. GeoUnpack otomatis menggantinya dengan garis bawah, misalnya Lokasi_Usaha.shp.",
           "Pin atau garis ikut terekspor. KML dari Google Earth sering berisi penanda (pin) selain poligon. Centang layer poligon saja.",
-          "Sistem koordinat berbeda. SHP dari KML Google Earth selalu menggunakan WGS84. Jika SHP Anda dibuat konsultan dalam sistem koordinat lain, misalnya UTM, tanyakan sistem koordinat yang diminta ke DPMPTSP setempat."
+          "Sistem koordinat berbeda. SHP dari KML Google Earth selalu menggunakan WGS 84. Jika SHP Anda dibuat konsultan dalam sistem koordinat lain, misalnya UTM, tanyakan kepada DPMPTSP setempat sistem koordinat yang perlu Anda gunakan."
         ]
       },
       {
         "h2": "Cara membuat SHP untuk OSS dengan QGIS",
         "p": [
-          "Jika Anda memakai QGIS, seret file .kml ke peta, lalu klik kanan layer > Export > Save Features As. Pilih format ESRI Shapefile dan atur CRS ke WGS 84, lalu hilangkan centang pada opsi Include z-dimension agar hasilnya berupa data 2D. SHP dari GeoUnpack sudah 2D dan menggunakan WGS84 (EPSG:4326).",
+          "Jika Anda memakai QGIS, seret file .kml ke peta, lalu klik kanan layer > Export > Save Features As. Pilih format ESRI Shapefile dan atur CRS ke WGS 84, lalu hilangkan centang pada opsi Include z-dimension agar hasilnya berupa data 2D. SHP dari GeoUnpack sudah 2D dan menggunakan WGS 84 (EPSG:4326).",
           "Beberapa pihak juga menyediakan alat untuk menggambar poligon OSS langsung di browser, misalnya DPB Universitas Padjadjaran. Halaman ini cocok jika Anda sudah punya file KML atau KMZ, misalnya dari Google Earth, konsultan, atau surveyor."
         ]
       }
