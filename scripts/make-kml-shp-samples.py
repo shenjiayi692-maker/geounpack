@@ -48,3 +48,15 @@ _json.dump({"type": "FeatureCollection", "crs": {"type": "name", "properties": {
            open(os.path.join(gj, 'merc.json'), 'w'))
 open(os.path.join(gj, 'bad.geojson'), 'w').write('{not json')
 print('GeoJSON samples in', gj)
+
+# Not-quite-valid KML that Google Earth still opens (2026-12-17): text before the XML, an undeclared gx: prefix,
+# a bare "&" in a name and a control character. GeoUnpack repairs and retries once; real garbage still fails.
+open(os.path.join(out, 'messy.kml'), 'w', encoding='utf-8').write(
+    'exported by tool\n<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document>'
+    '<Placemark><name>Fish & Chips\x01</name><gx:balloonVisibility>1</gx:balloonVisibility><Point><coordinates>-0.12,51.5,0</coordinates></Point></Placemark>'
+    '<Placemark><name>Route</name><LineString><gx:altitudeMode>clampToGround</gx:altitudeMode><coordinates>-0.12,51.5 -0.13,51.51</coordinates></LineString></Placemark>'
+    '</Document></kml>\n')
+with zipfile.ZipFile(os.path.join(out, 'messy.kmz'), 'w', zipfile.ZIP_DEFLATED) as z:
+    z.write(os.path.join(out, 'messy.kml'), 'doc.kml')
+open(os.path.join(out, 'garbage.kml'), 'w').write('<kml><Placemark><name>broken</Placemark>')
+print('messy KML samples in', out)

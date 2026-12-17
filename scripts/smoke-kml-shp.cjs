@@ -31,6 +31,10 @@ const cases = [
   { page: '/', files: ['../gj/mixed.geojson'], formats: ['shp', 'kml'] },
   { page: '/', files: ['../gj/merc.json'], formats: ['kml', 'shp'] },
   { page: '/', files: ['../gj/bad.geojson'], formats: [], expectError: /not a valid GeoJSON/ },
+  // not strictly valid KML that Google Earth opens (2026-12-17): repaired and retried; real garbage still fails
+  { page: '/kml-to-shapefile/', files: ['messy.kml'], formats: ['shp', 'kml'] },
+  { page: '/kmz-to-shapefile/', files: ['messy.kmz'], formats: ['shp'] },
+  { page: '/kml-to-shapefile/', files: ['garbage.kml'], formats: [], expectError: /valid KML/ },
 ];
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });

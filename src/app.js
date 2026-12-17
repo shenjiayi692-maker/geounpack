@@ -110,7 +110,10 @@
         : 'The converter stopped unexpectedly, most likely because the browser ran out of memory. Please open the file again and export one layer at a time.';
       try { worker.terminate(); } catch (_) { /* ignore */ }
       worker = null;
-      track(/downloaded/.test(msg) ? 'engine_fail' : 'crash', errKind(e.message || ''));
+      // 'other' crashes (2 on 2026-12-13) say nothing; keep the first word of the browser's message, e.g. "rangeerror".
+      const kind = errKind(e.message || '');
+      const hint = (e.message || 'nomsg').replace(/^Uncaught\s+/i, '').split(/[\s:]/)[0].slice(0, 20);
+      track(/downloaded/.test(msg) ? 'engine_fail' : 'crash', kind === 'other' ? `other:${hint}` : kind);
       const waiting = [...pending.values()];
       pending.clear();
       if (waiting.length) waiting.forEach((p) => p.reject(new Error(msg)));
@@ -409,8 +412,31 @@
       push(k, { type: 'Feature', properties: cleanProps(f.properties), geometry: { type: multi[k], coordinates: coords } });
     }
   }
+  // KML from many tools is not strictly valid XML (undeclared gx:/xsi: prefixes, a bare "&" in a name,
+  // control characters, text before the first tag). Google Earth opens such files, so repair and retry
+  // once before saying the file is not KML (4 such failures on 2026-12-12/13).
+  const KNOWN_NS = { gx: 'http://www.google.com/kml/ext/2.2', xsi: 'http://www.w3.org/2001/XMLSchema-instance', atom: 'http://www.w3.org/2005/Atom', xal: 'urn:oasis:names:tc:ciq:xsdschema:xAL:2.0', kml: 'http://www.opengis.net/kml/2.2' };
+  function repairKml(text) {
+    let t = text.replace(/^[\s\S]*?(?=<(\?xml|kml|[A-Za-z_]))/, '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+    t = t.replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g, '&amp;');
+    const used = new Set();
+    for (const m of t.matchAll(/<\/?([A-Za-z_][\w.-]*):[A-Za-z_]/g)) used.add(m[1]);
+    for (const m of t.matchAll(/\s([A-Za-z_][\w.-]*):[A-Za-z_][\w.-]*\s*=/g)) if (m[1] !== 'xmlns' && m[1] !== 'xml') used.add(m[1]);
+    const missing = [...used].filter((p) => !new RegExp(`xmlns:${p}\\s*=`).test(t));
+    if (missing.length) {
+      const decl = missing.map((p) => ` xmlns:${p}="${KNOWN_NS[p] || 'urn:x-' + p}"`).join('');
+      t = t.replace(/<(?!\?|!)([A-Za-z_][\w.:-]*)/, (m0) => m0 + decl); // first element = root
+    }
+    return t;
+  }
+  function parseKml(text) {
+    const bad = (d) => d.getElementsByTagName('parsererror').length > 0;
+    let doc = new DOMParser().parseFromString(text, 'text/xml');
+    if (bad(doc)) { const fixed = new DOMParser().parseFromString(repairKml(text), 'text/xml'); if (!bad(fixed)) doc = fixed; }
+    return doc;
+  }
   function kmlToLayers(text, stem) {
-    const doc = new DOMParser().parseFromString(text, 'text/xml');
+    const doc = parseKml(text);
     if (doc.getElementsByTagName('parsererror').length || !doc.getElementsByTagName('kml').length && !doc.getElementsByTagName('Placemark').length) {
       throw new Error("This doesn't look like a valid KML file. It may be damaged, or it may be a different format with a .kml name.");
     }
