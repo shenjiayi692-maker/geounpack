@@ -126,6 +126,7 @@
 - 建议顺序（都等 Jiayi 确认）：① 现在对上面 6 个 C 候选页加 noindex、移出 sitemap；② 12-19 前不再加任何新页面；③ 12-19 看 11-28/29 那 10 页和 /id/ 页的收录与展示，同时按第 2 项改 B 组标题；④ 以后每批最多 10 页，上一批大部分收录且有展示才上下一批，优先做有独特功能或独特需求的页（像 shp-polygon-oss），不做只换格式名的页。
 - 12-02 Jiayi 同意，已做第①步：6 个 C 候选页在 pages.json 加了 `noindex` 字段，构建时输出 `noindex, follow`、移出 sitemap 和 llms.txt、去掉 hreflang 对应；页面照常在线，站内链接不动。放开方法：删掉该页的 `noindex` 字段再构建。②③④按上面的时间做。
 - 暂缓的页面（这 6 页和以后的新页）等上一批有收录和展示后再一批一批放开，每批最多 10 页。
+- 12-18 Jiayi：“都按你的建议来”。12-19 复盘按数据决定这 6 个 noindex 页要不要放开（每批最多 10 页，上一批大部分收录且有展示才放）；复盘可以直接按这条执行并在本项记录结果，不用再等她确认。12-19 前不加新页面。
 - 日期：2026-12-02 更新
 
 ### 10. 打开失败的新分类：看 12-05 修复后的效果
@@ -215,6 +216,7 @@
   - Fazier：徽章已关（build.mjs `FAZIER_BADGE = false`）。等 DR>0、要去点 Verify Badge 之前，先改回 true 并把隐私页那句加回去，上线后再点。
   - 2027-01-09 冻结期结束后：Esri 页标题缩到 60 字符内；约 28 个英文页的导语把“drop … below”改成与页面一致的说法；步骤里的格式名和下拉框统一。
   - 等 Jiayi 决定：导出后要不要放“留邮箱”的框（涉及收集个人信息和隐私页）；输出坐标系功能做不做（先看 `pro_click` 的 `crs` 次数）；关于页“based in Canada”要不要改。
+  - （12-18 注：留邮箱框 12-13 晚已提前上线，见 DEV_NOTES 2026-12-13 晚；下面这条是上线前的记录。）
   - 2026-12-13 留邮箱框已在分支 feat-email-capture 做好，开关默认关，等 Jiayi 定上线时间（建议 1-09 解冻后）。Jiayi 已定：存在 Cloudflare D1、只收邮箱、隐私页写明只用于通知付费版或新功能、回复任意一封即退订。打开方法见 DEV_NOTES 2026-12-13。
 - 12-12 下午（云端会话，按交接文档第 1–3 件）：
   - 自动化测试全部跑过：smoke-kml-shp（含 GeoJSON 3 例）failures: 0；smoke-browser（survey.lpk、survey-gdb.zip、curves_gdb.zip；ArcGIS Online 真实样本下载被网络拦住）failures: 0；smoke-id、smoke-tables failures: 0；check-lpk-example.py 通过（两层 Alpha/Beta/Connector，inspecti_1=demo）。两个按新提示改过的脚本断言都对。
