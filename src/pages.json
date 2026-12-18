@@ -62,7 +62,7 @@
   {
     "slug": "lpk-to-shapefile",
     "updated": "2026-12-06",
-    "title": "LPK to Shapefile Converter: ArcGIS Layer Package to SHP Online | GeoUnpack",
+    "title": "LPK to Shapefile Converter: ArcGIS Layer Package to SHP",
     "h1": "LPK to Shapefile Converter",
     "description": "Convert .lpk and .lpkx layer packages to Shapefile (.shp) online without ArcGIS. Free, runs in your browser, files are never uploaded.",
     "lead": "To convert LPK to Shapefile, drop the .lpk or .lpkx below. GeoUnpack unpacks the layer package, finds the data inside (usually a file geodatabase) and exports it as a zipped Shapefile you can open in QGIS, AutoCAD Map 3D, Global Mapper or any GIS.",
@@ -123,7 +123,7 @@
   },
   {
     "slug": "lpk-to-kml",
-    "title": "LPK to KML Converter: Open ArcGIS Layer Packages in Google Earth | GeoUnpack",
+    "title": "LPK to KML Converter: Open Layer Packages in Google Earth",
     "h1": "LPK to KML Converter",
     "description": "Turn an ArcGIS .lpk or .lpkx layer package into a KML file you can open in Google Earth. Free online, no ArcGIS, no upload.",
     "lead": "To convert LPK to KML, drop the .lpk or .lpkx below. GeoUnpack extracts the layer, reprojects it to WGS84 and writes a KML file Google Earth can open.",
@@ -328,9 +328,9 @@
   },
   {
     "slug": "open-lpk-in-qgis",
-    "title": "Open an LPK File in QGIS: 2 Free Ways (Step by Step) | GeoUnpack",
+    "title": "How to Open an LPK File in QGIS (Free, Step by Step)",
     "h1": "Open an LPK File in QGIS",
-    "description": "QGIS can't open .lpk files directly. Convert the layer package to GeoPackage in your browser in one step, or unpack it with 7-Zip and load the .gdb. Both methods explained.",
+    "description": "QGIS can't open .lpk layer packages directly. Two free ways: convert the .lpk to GeoPackage in your browser in one step, or unpack it with 7-Zip and add the .gdb.",
     "lead": "To open an LPK file in QGIS, extract the .lpk with 7-Zip or Keka, go into the highest version folder (such as v108) and drag the .gdb folder onto the QGIS map. Or skip the unpacking: convert it to GeoPackage with the tool above and drag the .gpkg in.",
     "defaultFormat": "gpkg",
     "steps": [
@@ -705,7 +705,7 @@
   },
   {
     "slug": "mpk-to-shapefile",
-    "title": "MPK to Shapefile Converter: Extract Layers from ArcGIS Map Packages | GeoUnpack",
+    "title": "MPK to Shapefile Converter: Extract Layers from Map Packages",
     "h1": "MPK to Shapefile Converter",
     "description": "Extract every layer from an ArcGIS .mpk or .mpkx map package and convert it to Shapefile, GeoPackage, KML or CSV. Free online, no ArcGIS.",
     "lead": "To convert MPK to Shapefile, drop the .mpk or .mpkx below and tick the layers you need. Each layer is exported as its own Shapefile, all in a single .zip download.",
@@ -822,9 +822,9 @@
   },
   {
     "slug": "gdb-to-kml",
-    "title": "GDB to KML Converter: Open File Geodatabases in Google Earth | GeoUnpack",
+    "title": "GDB to KML Converter Online: Geodatabase to Google Earth",
     "h1": "GDB to KML Converter",
-    "description": "Convert feature classes from an Esri file geodatabase to KML for Google Earth. Free online, private, no ArcGIS required.",
+    "description": "Convert an Esri file geodatabase (.gdb) to KML for Google Earth: zip the .gdb folder, pick the feature classes and download. Free, no ArcGIS, nothing uploaded.",
     "lead": "To convert GDB to KML, zip the .gdb folder, drop it below and export any feature class. GeoUnpack reprojects it to WGS84 so it lands in the right place in Google Earth.",
     "defaultFormat": "kml",
     "steps": [
@@ -971,7 +971,7 @@
   },
   {
     "slug": "mygeodata-alternative",
-    "title": "MyGeodata Converter Alternative That Doesn't Upload Your Files | GeoUnpack",
+    "title": "MyGeodata Converter Alternative That Doesn't Upload Files",
     "h1": "MyGeodata Converter Alternative That Keeps Your Files Local",
     "updated": "2026-12-06",
     "description": "Looking for a MyGeodata Converter alternative for Esri files? GeoUnpack opens LPK, MPK and GDB files in your browser. No upload, no account.",
@@ -1097,12 +1097,12 @@
   },
   {
     "slug": "mpkx-viewer",
-    "title": "MPKX Viewer: Open .mpkx Files Online Without ArcGIS Pro | GeoUnpack",
+    "title": "MPKX File Viewer: Open .mpkx Map Packages Online, Free",
     "h1": "MPKX File Viewer",
     "from": "MPKX",
     "defaultFormat": "gpkg",
     "updated": "2026-12-06",
-    "description": "Open an ArcGIS Pro .mpkx map package in your browser without ArcGIS Pro. List every layer and table, preview it on a map, export to Shapefile, GeoPackage, KML or CSV.",
+    "description": "What is an .mpkx file? An ArcGIS Pro map package. Open it free in your browser, see every layer and table on a map, and export to Shapefile, GeoPackage, KML or CSV.",
     "subtitle": "Open ArcGIS Pro map packages (.mpkx), browse every layer and export the data. No ArcGIS Pro needed.",
     "lead": "To open an .mpkx file without ArcGIS Pro, drop it below: this MPKX viewer unpacks the map package in your browser, lists every layer and table and previews them on a map. In ArcGIS Pro, just double-click it.",
     "steps": [
@@ -1153,12 +1153,12 @@
   },
   {
     "slug": "lpkx-viewer",
-    "title": "LPKX File Viewer: Open .lpkx Files Online, No ArcGIS Pro | GeoUnpack",
+    "title": "LPKX File Viewer: Open .lpkx Layer Packages Online, Free",
     "h1": "LPKX File Viewer",
     "from": "LPKX",
     "defaultFormat": "gpkg",
     "updated": "2026-12-06",
-    "description": "Open an ArcGIS Pro .lpkx layer package in your browser: see the layers, attributes and coordinate system on a map, then export to Shapefile, GeoPackage, KML or CSV.",
+    "description": "An .lpkx file is an ArcGIS Pro layer package. Open it free in your browser, check the layers, attributes and coordinate system on a map, then export to Shapefile or KML.",
     "subtitle": "See what's inside an ArcGIS Pro layer package (.lpkx) and export the data. No ArcGIS Pro needed.",
     "lead": "To open an .lpkx file without ArcGIS Pro, drop it below: this LPKX viewer unpacks the layer package in your browser, lists its layers and previews them on a map. In ArcGIS Pro you can simply double-click it; ArcMap cannot open .lpkx at all.",
     "steps": [
