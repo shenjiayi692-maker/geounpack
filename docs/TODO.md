@@ -22,7 +22,9 @@
 - 证据：Search Console 3 个月数据（截至 11-21）：mpkx 有 25 次展示、0 次点击；gdb to kml 约 5 次、gdb to csv 2 次、gdb to shp 2 次展示，都没有点击。
 - 状态：这些词都已经有对应页面（mpkx-viewer、gdb-to-kml、gdb-to-csv、gdb-to-shapefile）。mpkx-viewer 是 11-21 才建的，大部分展示发生在建页之前，现在下结论太早。
 - 下一步：12-19 前后按 DEV_NOTES 11-21 那条做 4 周对比，展示多、点击少的页面再改标题和描述。
-- 日期：2026-11-24 记录
+- **12-18 四周复盘结论（GSC，数据到 12-16）**：全站 11-25 以后没有回升——11-16～24 每天 37–123 次展示、排名 6–10；12-09～15 每天 0–7 次，查询词排名都掉到 50～79（lpk file 50、lpkx file 54、mpkx file type 57）。这是全站被压，不是某几页点击率低。B 组在 11-26～12-16 的数据：open-lpk-in-qgis 20 展示 1 点击（5%）、首页 28 展示 4 点击（14%）、gdb-to-kml 0、mpkx-viewer 1、open-lpk-without-arcgis 1——“展示多、点击少”的前提已经不存在，现在改标题测不出效果，还会和冻结期冲突。
+- 处理：**现在不改线上**。按 11-16～25 高峰期的查询词把 B 组标题和描述改好，和交接第 7 件的 4 个标题缩短合成同一批，放在分支 `titles-2027-01`（已推送、未合并）：mpkx-viewer（对准查询 mpkx / mpkx file type）、lpkx-viewer（lpkx file，52 展示 1 点击）、gdb-to-kml（gdb to kml converter，并把 120 字的描述补到 166 字）、open-lpk-in-qgis（对准 how to open lpk file，90 展示 2 点击）。首页（点击率 10.8%）和 open-lpk-without-arcgis（排第 10，点击率低属正常）不改。构建、smoke-id、smoke-tables、溢出检查都过，所有页标题 ≤60 字符。1-09 解冻时先记 8 页基线，再一次合并上线（方案见 docs/drafts/titles-2027-01.md）。
+- 日期：2026-11-24 记录；2026-12-18 复盘
 
 ### 4. 大学图书馆外联：12-6 跟进
 - 状态：11-22 已给 GWU、UNT、Manitoba、UBC、McMaster 发出 5 封（`docs/promotion/geounpack/libguides-outreach.md` 第 1–5 行，表格已记日期）。
@@ -127,6 +129,7 @@
 - 12-02 Jiayi 同意，已做第①步：6 个 C 候选页在 pages.json 加了 `noindex` 字段，构建时输出 `noindex, follow`、移出 sitemap 和 llms.txt、去掉 hreflang 对应；页面照常在线，站内链接不动。放开方法：删掉该页的 `noindex` 字段再构建。②③④按上面的时间做。
 - 暂缓的页面（这 6 页和以后的新页）等上一批有收录和展示后再一批一批放开，每批最多 10 页。
 - 12-18 Jiayi：“都按你的建议来”。12-19 复盘按数据决定这 6 个 noindex 页要不要放开（每批最多 10 页，上一批大部分收录且有展示才放）；复盘可以直接按这条执行并在本项记录结果，不用再等她确认。12-19 前不加新页面。
+- **12-18 复盘结果：6 个 noindex 页继续不放。** 依据（GSC 页面报告）：已收录 30、未收录 13（4 个跳转属正常，9 个“已发现-尚未编入索引”）。这 9 个里有上一批 11-28/29 的 8 页（gpx-to-kml、kml-to-csv、kml-to-gpx、kmz-to-kml、open-kml-file、shapefile-to-kmz、shapefile-viewer 等）和 /id/shp-polygon-oss/、changelog；上一批 10 页里只有 kml-to-shapefile 有 2 次展示。按规则“上一批大部分收录且有展示才放下一批”，条件不满足。另外全站从 11-25 起展示掉到每天个位数，这时再加页风险更大。下次看：1-09 复查（上一批收录过半、开始有展示再放，第一批放 kml-to-kmz/kml-to-excel/excel-to-kml 三个英文页）。
 - 日期：2026-12-02 更新
 
 ### 10. 打开失败的新分类：看 12-05 修复后的效果
