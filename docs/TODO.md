@@ -251,6 +251,13 @@
 - 12-13 草稿（不上线）：`docs/drafts/titles-2027-01.md`（交接第 7 件：只有 4 页标题 >60 字符——mpk-to-shapefile 67、lpk-to-kml 64、lpk-to-shapefile 62、mygeodata-alternative 62，各给了新标题和备选；1-09 先记 GSC 基线再一次改完）；`docs/drafts/terms-draft.md`、`refund-draft.md`（开始收费前用，Jiayi 要定的点都标了【待确认】；Creem 要求：条款和隐私页、价格清楚、支持邮箱与后台一致、产品内可取消订阅、3 个工作日内回复）。注意 docs/HANDOFF.md 里收款还写着 Stripe，以 Creem 为准。
 - 日期：2026-12-12 记录
 
+### 14. Cloudflare 记录里的 404 小修：根目录加 favicon.ico（等 Jiayi 说可以再上线）
+- 问题：站点根目录没有 favicon.ico（页面只声明了 favicon.svg）。
+- 证据：Cloudflare 的 AI Crawl Control，12-12 至 12-19：/favicon.ico 1 次 404。
+- 状态：12-19 在分支 `fix-404-2026-12-19` 加了 `public/favicon.ico`（16、32、48 像素，由 favicon.svg 生成）。页面本身没有改。
+- 下一步：Jiayi 说可以后合并到 `mvp-v0.1`（上线）和 `main`，上线后打开 /favicon.ico 确认。
+- 日期：2026-12-19 记录
+
 ## 最近完成
 - 2026-12-17 查错后修 KML：12-12、12-13 有 4 次 `bad_kml`（3 个 KML、1 个 KMZ）。原来用浏览器严格的 XML 解析，文件里有一点小毛病就整份拒绝，而 Google Earth 照样能开。现在先照常解析，失败时自动修一遍再试：去掉 XML 前面的杂字、给没声明的 `gx:` `xsi:` 等前缀补上声明、把名字里单独的 `&` 改成 `&amp;`、去掉控制字符；修完还不行才报“不是有效的 KML”。另外“其他原因”的崩溃（12-13 有 2 次）现在记下浏览器报错的第一个词（`crash` detail 变成 `other:<词>`），下次能看出原因。测试：样本脚本加 messy.kml / messy.kmz / garbage.kml，smoke-kml-shp 22 个用例 failures: 0，pyogrio 核对导出的 Shapefile 名字是“Fish & Chips”。没跑完整 Esri 样本（这次只改了 KML 和崩溃统计，survey.lpk 回归已过）。
 - 2026-12-07 Mac 压缩的 .gdb 修复：12-06 /gdb-to-shapefile/ 有 2 次“内存不足”和 2 次引擎崩溃（1–10 MB 的 zip）。用真实 .gdb 测试，大小不是原因；带 `__MACOSX/` 的 zip（Mac 访达“压缩”常带）会让 GDAL 把 `__MACOSX/x.gdb` 当成地理数据库去读而失败，线上复现了整个文件打不开。现在跳过 `__MACOSX`、`._` 文件和 .DS_Store，一个数据库读不了也不再拖垮其他数据；wasm 的“越界”不再被误报成“内存不足”，改为提示数据读不了、建议重新压缩（统计记 `bad_data`）。用户原文件拿不到，所以没法百分之百确认就是这个原因，12-19 复盘时看 `memory`、`bad_data` 是否还出现。7 个真实样本（含 Mac 版 zip）回归 failures: 0。
