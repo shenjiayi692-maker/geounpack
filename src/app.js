@@ -17,6 +17,17 @@
   // "?notrack" in the address switches the counter off, so our own tests on the live site are not counted.
   const NOTRACK = /[?&]notrack\b/.test(location.search);
   const track = (e, d) => { if (NOTRACK) return; try { navigator.sendBeacon('/api/e', JSON.stringify({ e, d: d || '', p: location.pathname })); } catch (_) { /* ignore */ } };
+  // Where this visit came from, as one short word: "utm:<name>", the referring site's host name, "internal" or "direct".
+  // Only the host name is sent, never the full address of the page the visitor came from.
+  const viewSource = () => {
+    const u = /[?&]utm_source=([^&#]+)/.exec(location.search);
+    if (u) return 'utm:' + decodeURIComponent(u[1]);
+    let h = '';
+    try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (_) { /* ignore */ }
+    if (!h) return 'direct';
+    return h === location.hostname.replace(/^www\./, '') ? 'internal' : h;
+  };
+  track('view', viewSource());
   const errKind = (m) => (/memory/i.test(m) ? 'memory' : /Part of this file could not be read/i.test(m) ? 'bad_data' : /could not be read\. It may be damaged or incomplete/i.test(m) ? 'gdb_unreadable' : /tile package/i.test(m) ? 'tiles' : /contains raster data/i.test(m) ? 'raster' : /only the layer settings/i.test(m) ? 'ref_only' : /no shapes in it/i.test(m) ? 'shp_empty' : /valid (KML|GPX)/i.test(m) ? 'bad_kml' : /\.xls files/i.test(m) ? 'old_xls' : /unpacked|damaged/i.test(m) ? 'unpack' : /No geodatabase|raster|No points, lines|not a valid GeoJSON|No KML file|No \.shp|No waypoints|No longitude/i.test(m) ? 'no_vector' : /companion files/i.test(m) ? 'shp_parts' : /engine/i.test(m) ? 'engine' : 'other');
   // For diagnosing failed opens without knowing the file: its extension and what its first bytes say it really is.
   const extOf = (name) => { const m = /\.([a-z0-9]{1,7})$/i.exec(name); return m ? m[1].toLowerCase() : 'none'; };
