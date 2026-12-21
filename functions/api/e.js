@@ -6,6 +6,10 @@ const SITES = {
   'geounpack.com': ['view', 'engine_fail', 'open_ok', 'open_fail', 'preview_fail', 'export_ok', 'export_fail', 'export_skip', 'pro_click', 'crash'],
   'openolder.com': ['analyze_ok', 'analyze_fail', 'convert_ok', 'convert_fail', 'als_ok', 'als_fail', 'als_convert_ok', 'als_convert_fail'],
 };
+// Search-engine renderers and other robots run our page scripts too (Googlebot renders JavaScript).
+// Their visits are counted once per page and day under detail "bot", and their other events are dropped,
+// so the "view" numbers reflect people. Only the User-Agent header is checked; it is not stored.
+const BOT = /bot\b|bot\/|crawl|spider|slurp|google-inspectiontool|googleother|google-extended|mediapartners|adsbot|bingpreview|facebookexternalhit|embedly|headlesschrome|lighthouse|pagespeed|gtmetrix|pingdom|uptime|ahrefs|semrush|mj12|petalbot|yandex|baiduspider|duckduckgo|applebot|bytespider|gptbot|claudebot|perplexity|ccbot|python-requests|curl\/|wget/i;
 const clean = (s, max) => String(s || '').toLowerCase().replace(/[^a-z0-9_.:/-]+/g, '').slice(0, max);
 
 export async function onRequestPost({ request, env }) {
@@ -20,8 +24,11 @@ export async function onRequestPost({ request, env }) {
   try { body = JSON.parse(await request.text()); } catch (_) { return new Response(null, { status: 204 }); }
   const event = clean(body.e, 24);
   if (!events.includes(event)) return new Response(null, { status: 204 });
+  const ua = request.headers.get('user-agent') || '';
+  const isBot = !ua || BOT.test(ua);
+  if (isBot && event !== 'view') return new Response(null, { status: 204 });
   const page = clean(body.p, 60) || '/';
-  const detail = clean(body.d, 40);
+  const detail = isBot ? 'bot' : clean(body.d, 40);
   const day = new Date().toISOString().slice(0, 10);
   await env.DB.prepare(
     'INSERT INTO counts (day, site, page, event, detail, n) VALUES (?, ?, ?, ?, ?, 1) ' +
