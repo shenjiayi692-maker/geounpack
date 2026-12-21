@@ -52,6 +52,13 @@
 - 日期：2026-12-01 更新
 
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
+- **12-21 外链周（定时）**：
+  - 回信：近 8 天没有外联对象回信（只有 SellWithBoost、DodoLaunch、PeerPush、BacklinkLog 等推销付费收录的冷邮件，不理）。退订请求 0。
+  - 本周 5 封新外联（Gmail 草稿，等 Jiayi 在网页版点发送；**5 封的链接都已在网页版 Gmail 改回直链，连接器读回确认没有 google.com/url**）：Montana MBMG（/mpk-viewer/）、UC Irvine（/gdb-to-shapefile/）、UW 图书馆（首页）、MIT（首页）、Duke（/gdb-to-shapefile/，顶替 Corvallis——Corvallis 页面已跳转到 ArcGIS Hub 门户，Arc Explorer 那句没了，按预备文件不发）。
+  - 跟进 5 封（草稿，同一邮件串，不带新链接，每家只这一次）：12-07 的 Yale、Waterloo、Dartmouth、KU、UChicago（14 天无回信）。12-16 的 UT Austin、UTK、GISGeography 才 5 天，下周（12-28）再跟。Georgia DNR 不再跟。
+  - 论坛/清单本周 2 项写在 `docs/promotion/geounpack/weekly-2026-12-21.md`：B2 Awesome-WebAssembly PR、A2 Global Mapper 回答（无链接；本次没能重新打开帖子核实）。GIS SE 打不开，N3/N4 不排；501823 分数没查成。
+  - 来源（D1 view，12-19 上线后 3 天，去掉自测）：direct 54、bing.com 2、Google 0、外链域名 0。
+  - 累计：发出外联邮件 21 封（14 家，含 7 封跟进/回复），收到真人回复 2 家（UNT 转交、Manitoba 说期末忙），外联确认上线的外链域名 0 个。
 - 12-15 外链周（定时）：上周 5 封（Yale、Waterloo、Dartmouth、KU、UChicago）都没有回信、没有退信（Gmail 里的两封退信是 CadHop 的）。Chrome 连不上，改用 Gmail 直接存草稿：UT Austin、UTK（只提 layer package）、GISGeography 3 封新外联 + Georgia DNR 跟进（同一邮件串，只跟这一次），都在草稿箱等 Jiayi 发。GIS SE #28939（无链接）回答整理在 docs/promotion/geounpack/gis-se-28939-ready.md，Jiayi 自己粘贴发；501823 的分数这次没法查（浏览器不在线），下次补看。
 - 12-19 已上线访客来源统计（view 事件，见 DEV_NOTES 12-19）。下周一外链周和 1-09 复查时看 D1 里 view 的来源分布：哪些外链真带来了人、Google/Bing/直接访问各占多少。
 - **12-19 补查结果**：① 请求编入索引三页都已提交（/id/shp-polygon-oss/ 12-18；/kmz-to-kml/、/shapefile-viewer/ 12-19）。三页此前 Google 都没抓取过；站点地图正常（39 页，Google 12-14 读过）。② Ahrefs：DR 仍是 0；它显示 404 条外链、368 个来源网站，但抽看前 20 条，除 GIS SE 一条外全是垃圾外链站（一串数字的 .xyz/.shop 域名，页面是卖外链服务的广告，自动把各种域名写进去）——不是我们做的，新域名常见。Google 这边：Search Console“链接”报告只认 6 条外链、2 个来源（saashub.com 4、stackexchange.com 2）；“人工处置措施”和“安全问题”都是“未发现问题”。结论：不用处理、不做 disavow（Google 对这类链接通常直接忽略；只有收到人工处置才需要），1-09 和 2-13 复查时再看一眼人工处置页。DR=0 所以 Fazier 徽章继续不放。③ D1 每周打开/导出（open_ok/export_ok）：11-21 周 35/38，11-28 周 18/17，12-05 周 36/36，12-12 周 40/33（其中示例 5 次；以 mpk 为主 19 次，zip 5，kml 3）。**Google 展示掉到个位数，但工具使用量没掉**，说明使用者主要不是从 Google 来的（GeoUnpack 没记来源，无法确认是 Bing、GIS SE 回答还是直接访问）。pro_click 12-12 起：crs 1、batch 1；export_skip 2（gpx 遇到面）；留邮箱 0 人（subscribers 表还没建，说明没人提交过）。crs 只有 1 次点击，交接第 4 件（输出坐标系）先不做。④ YouTube：英文 KML→SHP 23 次观看，印尼语 14 次。
