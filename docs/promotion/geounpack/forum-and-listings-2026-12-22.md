@@ -309,6 +309,6 @@ https://github.com/shenjiayi692-maker/esri-package-unpack (unpack Esri .lpk/.mpk
 1. **A3** Autodesk KML 点帖（带链接）——和 A1 隔一周。发前确认 /kml-to-csv/ 的导出列。
 2. **B1** GDAL 官网 “Software using GDAL” 的 PR——元旦前后维护者可能回得慢，提了以后不用催，记进 backlink-library.md 等着就行。
 
-之后再排（每周 1–2 项，无链接的可以随时穿插）：A2 Global Mapper（无链接）、A5 Esri（无链接）、B3 no-login 列表 PR、B4 nologin.tools 表单；A4、A6 可做可不做；B5 等 2027 年 2 月以后。
+之后再排（每周 1–2 项，无链接的可以随时穿插）：~~A2 Global Mapper~~（12-21 Jiayi 决定跳过：要专门注册论坛账号）、A5 Esri（无链接）、B3 no-login 列表 PR、B4 nologin.tools 表单；A4、A6 可做可不做；B5 等 2027 年 2 月以后。
 
 每做完一项，在 backlink-library.md 里加一行（来源、日期、落地页、状态）。
