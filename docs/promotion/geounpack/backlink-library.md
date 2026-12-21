@@ -38,3 +38,4 @@
 - 可再分发的示例文件 + 一步步打开的教程（最值得推）。
 - 开源 CLI（esri-package-unpack）。
 - 对比表（/mygeodata-alternative/）。
+| mcuking/Awesome-WebAssembly-Applications | 2026-12-21 | https://geounpack.com/ | PR #173 已开，等合并 |

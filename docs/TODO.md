@@ -58,6 +58,7 @@
   - 跟进 5 封（12-21 已发，同一邮件串，不带新链接，每家只这一次）：12-07 的 Yale、Waterloo、Dartmouth、KU、UChicago（14 天无回信）。12-16 的 UT Austin、UTK、GISGeography 才 5 天，下周（12-28）再跟。Georgia DNR 不再跟。
   - 论坛/清单本周 2 项写在 `docs/promotion/geounpack/weekly-2026-12-21.md`：B2 Awesome-WebAssembly PR、A2 Global Mapper 回答（无链接）。两项 12-21 续都已用 Chrome 核实：Awesome-WebAssembly 里还没有 GeoUnpack，条目已按最新写法改；Global Mapper 帖只有 2 条回复、没人提 7-Zip。GIS SE 打不开，N3/N4 不排；501823 分数没查成。
   - 来源（D1 view，12-19 上线后 3 天，去掉自测）：direct 54、bing.com 2、Google 0、外链域名 0。
+  - 12-21 Jiayi 让 Claude 代做：Awesome-WebAssembly PR 已开（#173，她的账号 fork 后提交）；Global Mapper 论坛她没登录，没发，等她登录。
   - **12-21 Jiayi 说“都发”**：10 封（5 新 + 5 跟进）已在网页版 Gmail 逐封打开、确认无 google.com/url 后点发送，读回已发邮件确认链接是直链。下次（12-28）看回信，并给 12-16 的 UT Austin、UTK、GISGeography 跟进。
   - 累计（含 12-21 这 10 封）：发出外联邮件 31 封（19 家，含 12 封跟进/回复），收到真人回复 2 家（UNT 转交、Manitoba 说期末忙），外联确认上线的外链域名 0 个。
 - 12-15 外链周（定时）：上周 5 封（Yale、Waterloo、Dartmouth、KU、UChicago）都没有回信、没有退信（Gmail 里的两封退信是 CadHop 的）。Chrome 连不上，改用 Gmail 直接存草稿：UT Austin、UTK（只提 layer package）、GISGeography 3 封新外联 + Georgia DNR 跟进（同一邮件串，只跟这一次），都在草稿箱等 Jiayi 发。GIS SE #28939（无链接）回答整理在 docs/promotion/geounpack/gis-se-28939-ready.md，Jiayi 自己粘贴发；501823 的分数这次没法查（浏览器不在线），下次补看。
