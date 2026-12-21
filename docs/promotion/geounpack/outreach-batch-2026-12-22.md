@@ -274,12 +274,12 @@ Jiayi
 
 | 序号 | 机构 | 发送日期 | 跟进（最多一次） | 结果 |
 |---|---|---|---|---|
-| 1 | Montana MBMG | 12-21 草稿（直链已改好） | | |
+| 1 | Montana MBMG | 12-21 已发（网页版 Gmail，直链） | | |
 | 2 | City of Corvallis | 不发：12-21 核实页面已改成 ArcGIS Hub 门户，Arc Explorer 那句没了 | | |
-| 3 | UC Irvine | 12-21 草稿（直链已改好） | | |
-| 4 | Univ. of Washington | 12-21 草稿（直链已改好） | | |
-| 5 | MIT | 12-21 草稿（直链已改好） | | |
-| 6 | Duke | 12-21 草稿（顶替 Corvallis，直链已改好） | | |
+| 3 | UC Irvine | 12-21 已发（网页版 Gmail，直链） | | |
+| 4 | Univ. of Washington | 12-21 已发（网页版 Gmail，直链） | | |
+| 5 | MIT | 12-21 已发（网页版 Gmail，直链） | | |
+| 6 | Duke | 12-21 已发（顶替 Corvallis，网页版 Gmail，直链） | | |
 | 7 | Colorado State | | | |
 | 8 | Clackamas County | | | |
 | 9 | Univ. of Oregon | | | |
