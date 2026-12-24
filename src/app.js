@@ -171,6 +171,9 @@
     [/ No coordinate system was found \(missing \.prj file\): KML, KMZ and GeoJSON output will assume the coordinates are already longitude\/latitude\./, ' File .prj tidak ditemukan. Untuk ekspor ke KML, KMZ, dan GeoJSON, GeoUnpack menganggap koordinat sumber sudah berupa bujur dan lintang dalam WGS 84.'],
     [/^Showing (.+) on the map \(first 2,000 features shown\)\. Click a feature to see its attributes\./, 'Menampilkan $1 di peta (hanya 2.000 objek pertama). Klik objek untuk melihat atributnya.'],
     [/^Showing (.+) on the map\. Click a feature to see its attributes\./, 'Menampilkan $1 di peta. Klik objek untuk melihat atributnya.'],
+    [/^Length: /, 'Panjang: '],
+    [/ · Elevation: (.+?) to (.+?) · Total climb: (.+?) · Total descent: /, ' · Ketinggian: $1 sampai $2 · Total tanjakan: $3 · Total turunan: '],
+    [/ \(first 2,000 features only\)/, ' (hanya 2.000 objek pertama)'],
     [/^This file is (\d+) MB\. The current limit is (\d+) MB so your browser does not run out of memory\./, 'Ukuran file ini $1 MB. Batasnya saat ini $2 MB agar memori browser Anda tidak habis.'],
     [/ This is a large file \((\d+) MB\): opening and converting can take 1–2 minutes\. Keep this tab open; it is still working\./, ' Ukuran file ini cukup besar ($1 MB). Proses membuka dan mengonversi file bisa memerlukan waktu 1–2 menit. Biarkan tab ini tetap terbuka selama proses berlangsung.'],
     [/^Select at least one layer to export\./, 'Pilih setidaknya satu layer untuk diekspor.'],
@@ -333,7 +336,72 @@
   }
 
   function multiSource() { return new Set(layers.map((l) => l.source)).size > 1; }
-  function firstGeomIndex() { return layers.findIndex((l) => l.geometryType && l.featureCount > 0); }
+  function firstGeomIndex() {
+    // GPX: show the track (or route) first, so its length and elevation summary appears straight away
+    const line = layers.findIndex((l) => /^(tracks|routes)$/i.test(l.name) && /line/i.test(l.geometryType || '') && l.featureCount > 0);
+    return line >= 0 ? line : layers.findIndex((l) => l.geometryType && l.featureCount > 0);
+  }
+
+  // Length and elevation summary for line layers (GPS tracks, routes, KML paths), computed from the preview GeoJSON.
+  // Distance: great-circle (haversine) on a 6,371 km sphere, summed per segment. Elevation: from the Z coordinate
+  // (GPX <ele>), shown only when present. Climb/descent ignore wiggles under 3 m, like most GPS apps.
+  function lineStats(gj) {
+    const R = 6371008.8, rad = Math.PI / 180;
+    let len = 0, parts = 0, zMin = Infinity, zMax = -Infinity, up = 0, down = 0, zCount = 0, bad = false;
+    const lines = [];
+    for (const f of gj.features || []) {
+      const g = f.geometry; if (!g) continue;
+      if (g.type === 'LineString') lines.push(g.coordinates);
+      else if (g.type === 'MultiLineString') lines.push(...g.coordinates);
+    }
+    for (const pts of lines) {
+      if (!pts || pts.length < 2) continue;
+      parts++;
+      let ref = null;
+      for (let i = 0; i < pts.length; i++) {
+        const [x, y, z] = pts[i];
+        if (Math.abs(x) > 180 || Math.abs(y) > 90) { bad = true; break; }
+        if (i) {
+          const [x0, y0] = pts[i - 1];
+          const dLat = (y - y0) * rad, dLon = (x - x0) * rad;
+          const h = Math.sin(dLat / 2) ** 2 + Math.cos(y0 * rad) * Math.cos(y * rad) * Math.sin(dLon / 2) ** 2;
+          len += 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+        }
+        if (typeof z === 'number' && isFinite(z)) {
+          zCount++; zMin = Math.min(zMin, z); zMax = Math.max(zMax, z);
+          if (ref === null) ref = z;
+          else if (z - ref >= 3) { up += z - ref; ref = z; }
+          else if (ref - z >= 3) { down += ref - z; ref = z; }
+        }
+      }
+      if (bad) break;
+    }
+    if (bad || !parts || !(len > 0)) return null;
+    return { len, parts, ele: zCount >= 2 && zMax > zMin ? { min: zMin, max: zMax, up, down } : null };
+  }
+
+  function statsText(st) {
+    const km = st.len / 1000, mi = st.len / 1609.344;
+    const num = (v, d) => v.toLocaleString(isId ? 'id-ID' : 'en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+    const dist = km < 1 ? `${num(st.len, 0)} m (${num(st.len * 3.28084, 0)} ft)` : `${num(km, km < 100 ? 2 : 1)} km (${num(mi, mi < 100 ? 2 : 1)} mi)`;
+    let t = `Length: ${dist}`;
+    if (st.ele) {
+      const m = (v) => `${num(Math.round(v), 0)} m`;
+      t += ` · Elevation: ${m(st.ele.min)} to ${m(st.ele.max)} · Total climb: ${m(st.ele.up)} · Total descent: ${m(st.ele.down)}`;
+    }
+    return t + '.';
+  }
+
+  function showStats(l, gj) {
+    document.getElementById('line-stats')?.remove();
+    if (!/line/i.test(l.geometryType || '')) return;
+    const st = lineStats(gj);
+    if (!st) return;
+    const p = document.createElement('p');
+    p.id = 'line-stats'; p.className = 'status extra';
+    p.textContent = tr(statsText(st) + (l.featureCount > 2000 ? ' (first 2,000 features only)' : ''));
+    status.after(p);
+  }
 
   function selected() {
     return [...layersEl.querySelectorAll('input[type=checkbox]:checked')].map((c) => layers[+c.dataset.idx]);
@@ -349,6 +417,7 @@
     }
     mapEl.hidden = false;
     map.invalidateSize();
+    document.getElementById('line-stats')?.remove();
     setStatus(`Loading preview of ${l.name}…`, 'busy');
     try {
       const gj = await call('preview', { source: l.source, layer: l.name, maxFeatures: 2000, noCrs: !l.crs });
@@ -364,6 +433,7 @@
       }).addTo(map);
       const b = previewLayer.getBounds();
       if (b.isValid()) map.fitBounds(b, { padding: [20, 20] });
+      showStats(l, gj);
       const note = l.featureCount > 2000 ? ' (first 2,000 features shown)' : '';
       setStatus(`Showing ${l.name} on the map${note}. Click a feature to see its attributes.`, 'ok');
     } catch (err) {

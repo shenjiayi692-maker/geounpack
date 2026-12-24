@@ -23,7 +23,9 @@ const cases = [
   { page: '/', files: [path.join(__dirname, '../public/examples/survey.lpk')], formats: ['shp', 'kmz'] },
   { page: '/kml-to-gpx/', files: ['trails.kml'], formats: ['gpx'], only: /points|Trailheads|lines/ },
   { page: '/kml-to-gpx/', files: ['trails.kml'], formats: ['gpx'], expectPartial: true },
-  { page: '/gpx-to-kml/', files: ['hike.gpx'], formats: ['kml', 'kmz', 'csv', 'gpx'] },
+  { page: '/gpx-to-kml/', files: ['hike.gpx'], formats: ['kml', 'kmz', 'csv', 'gpx'], expectStats: /^Length: 661 m \(2,167 ft\) · Elevation: 30 m to 210 m · Total climb: 110 m · Total descent: 0 m\.$/ },
+  // length/elevation summary (2026-12-24): shapefile lines get a length but no elevation
+  { page: '/shapefile-viewer/', files: ['roads_shp.zip'], formats: [], expectStats: /^Length: 2\.95 km \(1\.83 mi\)\.$/ },
   { page: '/kml-to-csv/', files: ['trails.kmz'], formats: ['csv'] },
   { page: '/open-kml-file/', files: ['trails.kml'], formats: [] },
   { page: '/shapefile-viewer/', files: ['roads_shp.zip'], formats: ['csv'] },
@@ -58,6 +60,13 @@ const cases = [
     const names = await page.$$eval('#layers tr', (trs) => trs.map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()));
     console.log(`${ci} ${c.page} ${c.files[0]}: ${status.slice(0, 160)}\n   layers: ${names.join(' | ')}`);
     if (/error/.test(await page.getAttribute('#status', 'class'))) { failures++; await ctx.close(); continue; }
+    if (c.expectStats) {
+      let txt = '';
+      try { await page.waitForSelector('#line-stats', { timeout: 60000 }); txt = await page.textContent('#line-stats'); } catch (_) { /* missing */ }
+      const ok = c.expectStats.test(txt);
+      console.log(`${ok ? 'ok  ' : 'FAIL'} stats ${c.page} ${c.files.join('+')}: ${txt || '(none)'}`);
+      if (!ok) failures++;
+    }
     if (c.expectNote) {
       const notes = (await page.$$eval('.status.extra', (ps) => ps.map((p) => p.textContent))).join(' ');
       const ok = c.expectNote.test(notes);
