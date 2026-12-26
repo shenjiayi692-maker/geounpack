@@ -452,7 +452,7 @@
       {
         "h2": "What “Error reading package contents” means",
         "p": [
-          "In ArcMap (ArcGIS Desktop) the exact text is usually `Invalid package` followed by `Error reading package contents.` It appears when the ArcGIS package handler (`ArcGISFileHandler.exe`) cannot unpack a layer or map package. Esri’s support articles name several causes: the package was made in a newer ArcGIS version, or one with service packs the recipient lacks; the Packages folder that ArcGIS unpacks into is damaged; or, in ArcMap 10.8.2, Windows Security’s Controlled folder access blocks the handler ([Esri support](https://support.esri.com/en-us/knowledge-base/analyst-knowledge-issue-with-opening-map-package-000033980)). Note also that ArcMap cannot open the newer .lpkx and .mpkx packages from ArcGIS Pro at all ([Esri documentation](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/introduction-to-sharing-packages.html))."
+          "In ArcMap (ArcGIS Desktop) the exact text is usually `Invalid package` followed by `Error reading package contents.` It appears when the ArcGIS package handler (`ArcGISFileHandler.exe`) cannot unpack a layer or map package. Esri’s support articles name several causes: the package was made in a newer ArcGIS version, or one with service packs the recipient lacks; the Documents folder is redirected to a network path, or the Packages folder that ArcGIS unpacks into is damaged; or, in ArcMap 10.8.2, Windows Security’s Controlled folder access blocks the handler ([Esri support](https://support.esri.com/en-us/knowledge-base/analyst-knowledge-issue-with-opening-map-package-000033980)). Note also that ArcMap cannot open the newer .lpkx and .mpkx packages from ArcGIS Pro at all ([Esri documentation](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/introduction-to-sharing-packages.html))."
         ],
         "list": []
       },
@@ -1727,7 +1727,7 @@
       {
         "h2": "Other free shapefile viewers",
         "p": [
-          "QGIS (desktop, free and open source) opens shapefiles by dragging the .shp in and is the best choice for real editing. ArcGIS Pro needs a licence. Google Earth Pro can import a shapefile and use its fields for labels and descriptions ([Google Earth help](https://support.google.com/earth/answer/176685)). This page needs no install and works on a Chromebook or a locked-down computer."
+          "QGIS (desktop, free and open source) opens shapefiles by dragging the .shp in and is the best choice for real editing. ArcGIS Pro needs a licence. Google Earth Pro can open a shapefile and use its fields for labels and styles ([Google Earth help](https://support.google.com/earth/answer/176685)). This page needs no install and works on a Chromebook or a locked-down computer."
         ]
       }
     ]
