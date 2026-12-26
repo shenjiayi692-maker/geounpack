@@ -335,3 +335,10 @@
 3. 把 “does one job” 那句改成现状（也支持 KML/KMZ、Shapefile、GPX、GeoJSON、Excel/CSV）。
 4. 短板一节保留并放在表后；FAQ 保留。
 5. 大罗的建议是这类对比尽量发在第三方平台：可以把同一张表整理成 GIS SE / 论坛回答的素材，但发不发由 Jiayi 定，且遵守“两周内不再发带链接的 GIS SE 回答”。
+
+### GEO 自查后续（2026-12-26，Jiayi 已确认方案）
+- **第 1 项补查完成：过。** Claude 用 Jiayi 的 Chrome 看了 Cloudflare 后台（geounpack.com，只看没改）：Security → Settings → Bot traffic 里“AI Crawler and Agent access policies”的 Search、Training、Agents 三项都是 Allow (do not block)，各家 Personal Agents 也都是 Allow；AI Labyrinth 关；Bot fight mode 关；AI Crawl Control 的 Bot Preference Sync 关（所以 robots.txt 没被插入内容）。近 24 小时 AI 爬虫请求 61 次全部放行，其中 OpenAI（ChatGPT-User 等）10 次；ClaudeBot、PerplexityBot、CCBot 为 0 次是“没来”，不是被拦。
+- **草稿分支 `geo-2027-01`（已推送，未合并，线上没动）**：① 8 个英文页第一句改成“这页做什么、支持什么”；首页和 kmz-to-shapefile 写进 150 MB 和不上传；② 3 处描述里的 private 换成 no upload；③ `/mygeodata-alternative/` 改成“什么情况选谁”的表，MyGeodata 一列全部来自它官网并挂原页面链接（资料在该分支 `docs/drafts/geo-2027-01-mygeodata-sources.md`，12-26 读取）；④ `scripts/build.mjs` 的 `rich()` 支持 `[文字](https://…)` 链接，对比表格子也走 `rich()`。
+- 说明：“max 150 MB”那行是 12-06 按哥飞“减少全站重复文字”特意用样式显示的，所以不在每页加同一句，只把数字写进各页自己的第一句。
+- 合并前还要做：对比页描述 161 字符压到 160 内；QGIS 一列补 QGIS 文档出处或删掉拿不准的格子；合并当天重读 MyGeodata 价格页并改“read 26 Dec 2026”的日期；改 `updated`；5 个印尼语页第一句交母语校对；其余页面的出处链接（两个查出处的 agent 结果回来后加进本分支）。
+- 合并顺序在 1-09 复查时定：和 `titles-2027-01`、`id-proofread-2026-12` 不要同一天上，同一页不要同时改标题和正文，否则看不出是哪次改动起的作用。
