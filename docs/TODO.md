@@ -357,3 +357,10 @@
   另：My Maps 每层上限是整 2,000，不是 “about 2,000”，英文 6 处已改；印尼语 2 处 “sekitar 2.000” 留给母语校对。
 - **找不到官方出处、暂不加链接也不改的说法**：“.lpk/.mpk 是 7-Zip 压缩包”（11 页；Esri 只说“压缩文件”，这是本站自己实测的结论，可改成“we tested”式表述）；包内 v10/v108/p20/p30 文件夹名；“几乎总是 file geodatabase”；Windows 那句报错原文；Google Earth “默认存 KMZ”；Garmin/Gaia 等 App 的导入清单。
 - **印尼语 OSS/KKPR 页**：ATR/BPN《Juknis 6/Juknis-PF.01/VIII/2023》确认了 SHP polygon、至少 .shp/.shx/.dbf/.prj、打成 .zip、不超过 25 MB、WGS 84。页面把 25 MB 写成“部分地区指南”，其实是全国性技术指引（但它早于 PP 28/2025，没找到新规重申）。坐标系：Juknis 只写 WGS 84 没写 EPSG 代码，2026 年 2 月一份 ATR/BPN 讲义写 “EPSG 9518 – WGS 84”，本站写 EPSG:4326，**有出入，需要印尼语校对人或实际用户确认，先不改**。“zip 顶层放文件”“文件名不带空格”“非 UMK 必须 polygon”没有官方出处，应写成经验建议。这些都要母语校对后再动。
+
+### 2026-12-26 纯事实更正已上线（Jiayi 批准：冻结期内只放行这一类，其他照旧等 1-09）
+- 上线前 Claude 逐条重新打开出处核对：My Maps 导入页（可导入 GPX；KML/KMZ 的 5 MB 按解压后算）、My Maps 图层页（每层 2,000、每张地图 10,000）、Google Earth 网页版导入文档（New > Import file > Upload from device；不支持 GPX）、Google Earth Pro 导入帮助（矢量用 File > Open；字段可做标签和样式，**没说可做描述**，所以写成 “labels and styles”）、Esri 图层包帮助（选项名是 Include Enterprise and UNC Path Data）、Esri 000011862（Packages 文件夹损坏）和 NIM068057（Documents 重定向到网络路径时报 Invalid Package）。
+- 更正了上一条里的第 4 点：线上原句“文档文件夹重定向”其实有出处（NIM068057），没出处的只是“文件夹不可写”（那是另一条报错 000011267）。现在写成“Documents 重定向到网络路径，或 Packages 文件夹损坏”。
+- 改动只在 `src/pages.json` 的正文和 FAQ 句子，共 11 页（10 个已收录页 + 未收录的 kml-to-kmz），`updated` 改为 2026-12-26；标题、H1、描述、第一段都没动，没加链接，没加页面。7 处更正见上一条清单；另把英文 6 处 “about 2,000” 改为 “2,000”。
+- 没动：印尼语两处 “sekitar 2.000”（等母语校对，和 `id-proofread-2026-12` 一起）；出处链接、第一句改写、对比页改写仍在 `geo-2027-01`，等 1-09。
+- 1-09 复查看展示数据时注意：这 10 个已收录页在 12-26 有过正文小改。
