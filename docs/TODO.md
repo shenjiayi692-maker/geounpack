@@ -304,3 +304,34 @@
 - 2026-11-24 失败提示后面加“Email us the file”链接，主题带 `[GeoUnpack feedback]`，正文自动填好页面和报错；工具下方的 Tell us 链接改用同样的主题（74c19c9）。
 - 2026-11-24 查看了 hello@geounpack.com 转发的 10 封邮件：都是域名推销，没有用户发来的文件。
 - 2026-11-23 多图层导出：一个图层失败不再中断整个导出，失败统计按类别细分（a775048）。
+
+## GEO 自查（2026-12-26，只评估，未改任何代码和页面）
+
+依据：哥飞知识库 `kb/00_时效更新说明.md`“GEO 的实操顺序”（2026-12-24 大罗，嘉宾经验，前提是基础 SEO 已做好）。本站冻结到 2027-01-09，下面“写法类”动作全部排到解冻后，并且和标题批次、印尼语校对错开；等 Jiayi 确认后再动。不为 GEO 新增页面。
+
+| 检查项 | 结果 | 证据 | 建议动作 | 要 Jiayi 操作吗 |
+|---|---|---|---|---|
+| 1 AI 爬虫能不能进 | robots：过；Cloudflare 开关：未知 | 线上 `https://geounpack.com/robots.txt` 只有 `User-agent: * / Allow: /` 和 Sitemap，没有 GPTBot、OAI-SearchBot、ChatGPT-User、ClaudeBot、PerplexityBot、Google-Extended、CCBot 的屏蔽，也没有 Cloudflare 自动插入的 Content-Signal 行（12-26 用非浏览器抓取和浏览器各取一次）。代码里没有拦截爬虫的逻辑：`functions/` 只有 `api/e.js`（统计，把爬虫记成 bot，不拦页面）和 `api/subscribe.js`；`public/_headers` 只给 pages.dev 预览域名加 noindex。旁证：12-22 起 D1 记到 20 次 bot 访问、4 次来自 chatgpt.com 的访问。 | 无代码动作。 | **要**：登录 Cloudflare → geounpack.com → Security（Bots）和 AI Crawl Control，看“Block AI bots / AI 训练”是不是关着，截图给 Claude。这一项 Claude 看不到。 |
+| 2 正文在不在 HTML 里 | 过 | 不执行 JS 取线上 `/lpk-to-shapefile/`、`/id/shp-polygon-oss/`、`/mygeodata-alternative/`（12-26）：H1、第一段、FAQ 问答、“Where GeoUnpack is narrower”都在返回的 HTML 文本里。构建产物抽查 8 个模板（首页、转换页、教程页、报错页、对比页、印尼语首页、印尼语 OSS 页、about）：H1、副标题、开头段、FAQ、支持格式表都在 HTML，另有 FAQPage / HowTo / SoftwareApplication 结构化数据。站点是静态生成，不是前端渲染。 | 无。 | 否 |
+| 3 第一句说清“做什么、支持什么” | 多数过；13 页偏弱 | HTML 里 H1 后第一句是副标题，多数副标题已说清（例：首页 “Open LPK, MPK and GDB files without ArcGIS. Preview the layers and convert them to Shapefile, GeoPackage, GeoJSON, KML or CSV.”）。偏弱的是“开头段第一句”只是操作指令或背景：见表下清单。 | 解冻后按清单各改一句（印尼语的要母语校对）。 | 解冻后确认 |
+| 4 没数字的形容词 | 少量 | 全站文案里：`private` 4 处（如 lpk-to-geojson 描述 “Free and private”）、`very large numbers`（shapefile 说明）、`files larger than a browser's memory allows`（对比页）、印尼语 `paling cepat`、`mudah` 5 处、`paling aman`；没有 fast/secure/best 式的自夸（`best` 3 处都是“某情况下的最佳选项”）。150 MB 上限只在首页 FAQ 的文字里，工具页没有。 | 解冻后：`private` → “files are not uploaded (runs in your browser)”；`larger than a browser's memory allows` → “over 150 MB”；每个工具页正文加一句真实数字：“最大 150 MB；地图预览显示前 2,000 个要素，导出不受此限；文件不上传”。支持的 ArcGIS 版本、耗时**没有实测数字，先不写**（大文件“1–2 分钟”只是界面提示，不当卖点）。 | 解冻后确认 |
+| 5 关键事实是否藏在图片/折叠/滑块/异步模块 | 基本过；1 处不过 | 没有图片承载的事实（每页只有 logo 类 2 张图），没有滑块和异步加载的正文。FAQ 用浏览器原生 `<details>`，文字在 HTML 里，另有 FAQPage 结构化数据。**不过的一处**：“max 150 MB” 写在 `data-t` 属性里靠 CSS 显示（`src/template.html` 第 63 行），去标签后的纯文本里没有。 | 解冻后把 150 MB 写成正文里的普通文字（和第 4 项同一句）。 | 解冻后确认 |
+| 6 结论旁有没有出处 | 不过 | 全站外链只有：7-zip.org（2 页）、github.com（2 页）、gdal.org、leafletjs.com、openstreetmap.org（各 1 页，多在 licenses/about）。带结论的句子都没有出处，例如“shapefile 字段名限 10 个字符”“My Maps 每层约 2,000 个要素”“.lpk 是 7-Zip 压缩包”“MyGeodata 在服务器上转换”“OSS 要求 SHP 放在 zip 里”。 | 解冻后给每类说法配 1 个官方出处：GDAL 驱动文档（Shapefile、OpenFileGDB、LIBKML）、Esri 帮助页（layer/map package）、Google My Maps 帮助页（导入上限）、oss.go.id / 各地 DPMPTSP 指南、MyGeodata 自己的说明页。每页 1–3 个，紧跟在那句话后面。 | 解冻后确认 |
+| 7 榜单 / alternative 页 | 没有榜单；对比页大体合格，有 4 点可改 | 全站没有“best / top 10”页。`/mygeodata-alternative/`：没有总排名；有“Where GeoUnpack is narrower”一节写自己的短板；FAQ 是“When should I use a cloud converter instead?”。问题：①没有数字；②说 MyGeodata 上传到服务器但没给出处；③写着 GeoUnpack “does one job”（只做 Esri 包），和现在已支持 KML/KMZ/SHP/GPX/Excel 不符；④“什么场景选谁”散在段落里。 | 解冻后改写方案见表下。 | 解冻后确认 |
+| 8 真实用户问题 + AI 来源访问 | 有 | GSC 近 3 个月带疑问词的查询（全部 29 个查询里）：`how to open lpk file`（6 次展示，排 4.2）、`how to open mpk file in qgis`（3，8.3）、`how to open mpk file in arcgis pro`（1，10）、`how to open mpk file`（1，31）、`mpkx file type`（1，57）。D1 来源统计（12-22～12-26，去掉爬虫和自测，共 27 次访问）：**`utm:chatgpt.com` 4 次**（12-22、12-23），落在 `/`、`/kml-to-csv/`、`/id/shp-polygon-oss/`；perplexity.ai、claude.ai、gemini 为 0；google.com 1、direct 13、其余是 Brave、DuckDuckGo、Ecosia、Bing、百度各 1。样本只有 5 天，只能说明 ChatGPT 已经在引用本站。 | 跟踪这 5 个真实问题 + 2 个由 ChatGPT 落地页反推的场景（KML 转 CSV、OSS 的 SHP polygon；原话未知，不编）。每周外链例行里继续报 AI 来源数。解冻后可考虑只对 AI 来源访客问一句“你当时是怎么问的”（界面改动，需确认）。 | 可选：用未登录无痕窗口把这 5 个问题在 ChatGPT、Perplexity、Claude、谷歌各问几次，记是否出现 GeoUnpack |
+
+### 第 3 项清单：开头段第一句偏弱的页面和改写建议（解冻后）
+- `/`：现 “Drop an Esri package or a zipped file geodatabase below.” → “GeoUnpack opens Esri .lpk, .lpkx, .mpk, .mpkx and zipped .gdb files in your browser and converts their layers to Shapefile, GeoPackage, GeoJSON, KML or CSV; files up to 150 MB, nothing is uploaded.”
+- `/mygeodata-alternative/`：现是反问句 → “GeoUnpack converts Esri packages, KML/KMZ, shapefiles and GPX inside your browser, so the file is never uploaded; MyGeodata Converter converts on its servers and covers more formats.”
+- `/kmz-to-shapefile/`：现 “A .kmz is a zipped KML…” → “This page converts a .kmz to zipped shapefiles (.shp, .shx, .dbf, .prj) in your browser, one shapefile per folder and geometry type.”
+- `/kmz-to-kml/`：现 “Some apps and websites accept KML but not KMZ.” → “This page extracts the .kml from a .kmz, or rebuilds a clean KML from its placemarks, in your browser.”
+- `/shapefile-to-kml/`：现 “A shapefile is several files with the same name.” → “This page converts a shapefile (.shp with .shx, .dbf, .prj, or a .zip of them) to KML or KMZ for Google Earth, reprojecting to WGS 84.”
+- `/kml-to-kmz/`、`/kml-to-excel/`、`/excel-to-kml/`（未收录的 3 页）：现 “Drop a … below.” → 第一句改成“这页把什么转成什么、得到什么”（如 “This page converts KML or KMZ placemarks to an Excel .xlsx with name, description, attributes and longitude/latitude columns.”）。
+- 印尼语 `/id/kmz-ke-shp/`、`/id/shp-ke-kml/`、`/id/kml-ke-kmz/`、`/id/kml-ke-excel/`、`/id/excel-ke-kml/`：同样问题（第一句是背景或操作指令）。印尼语句子由母语校对人写，不由 Claude 直接定稿；`/id/` 和 `/id/shp-polygon-oss/` 第一句已合格。
+
+### 第 7 项：`/mygeodata-alternative/` 改写方案（解冻后，不改 URL、不加新页）
+1. 不给总排名，改成一张“什么情况选谁”的 HTML 表：数据不能外传 / 只有 Esri 包 / 文件 ≤150 MB → GeoUnpack；要栅格、要选输出坐标系、文件 >150 MB、要批量 → MyGeodata 或桌面 QGIS。
+2. 每格写可验证的数字和事实：GeoUnpack 150 MB 上限、支持的输入输出格式清单、不上传（可在浏览器 Network 面板自己验证）、不支持栅格、不能选输出坐标系、不能批量。MyGeodata 一栏只写它官网写明的内容，并链接到它的原页面；价格等会变的数字写“截至某日”。
+3. 把 “does one job” 那句改成现状（也支持 KML/KMZ、Shapefile、GPX、GeoJSON、Excel/CSV）。
+4. 短板一节保留并放在表后；FAQ 保留。
+5. 大罗的建议是这类对比尽量发在第三方平台：可以把同一张表整理成 GIS SE / 论坛回答的素材，但发不发由 Jiayi 定，且遵守“两周内不再发带链接的 GIS SE 回答”。
