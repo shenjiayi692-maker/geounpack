@@ -342,3 +342,18 @@
 - 说明：“max 150 MB”那行是 12-06 按哥飞“减少全站重复文字”特意用样式显示的，所以不在每页加同一句，只把数字写进各页自己的第一句。
 - 合并前还要做：对比页描述 161 字符压到 160 内；QGIS 一列补 QGIS 文档出处或删掉拿不准的格子；合并当天重读 MyGeodata 价格页并改“read 26 Dec 2026”的日期；改 `updated`；5 个印尼语页第一句交母语校对；其余页面的出处链接（两个查出处的 agent 结果回来后加进本分支）。
 - 合并顺序在 1-09 复查时定：和 `titles-2027-01`、`id-proofread-2026-12` 不要同一天上，同一页不要同时改标题和正文，否则看不出是哪次改动起的作用。
+
+### GEO 出处核查结果（2026-12-26，三个 agent 查完；改动都在草稿分支 `geo-2027-01`，线上没动）
+资料表在草稿分支 `docs/drafts/geo-2027-01-{esri,kml-id,mygeodata}-sources.md`。核查是通过网页抓取的摘要做的，合并前每个链接要人工点开再看一眼。
+- **已在草稿分支加出处链接**：17 个英文页共 29 处（GDAL、Esri、Google、Microsoft、QGIS 文档、RFC 7946），加上对比页和 My Maps 上限，全站共 46 个外链。FAQ 答案里不放链接（FAQ 同时进结构化数据）。
+- **核查中发现线上有 7 处说法不准（草稿分支已改，线上要等解冻；是否提前改由 Jiayi 定）**：
+  1. `/lpk-to-shapefile/` FAQ 说把 .lpk 改名 .zip “Often yes”，和其他 4 页“改名不行”矛盾 → 改为 “Usually not”。
+  2. `/gdb-to-kmz/` FAQ 说 KMZ 小有助于过 My Maps 的 5 MB 上限；Google 的 5 MB 按解压后算 → 已改。
+  3. `/lpkx-to-shapefile/` 用了 Esri 没有的选项名 “reference all data” → 改成描述性说法。
+  4. `/error-reading-package-contents/` 把“文档文件夹重定向/不可写”归到这个报错，Esri 那篇文章其实是另一条报错（Error loading package contents）→ 改为“Packages 文件夹损坏”（Esri 000011862，合并前要点开确认）。
+  5. `/gpx-to-kml/` FAQ 说 My Maps 只吃 KML/KMZ；Google 帮助页写明 My Maps 可直接导入 GPX → 已改。
+  6. `/open-kml-file/` Google Earth 网页版的导入步骤是旧界面 → 改成 New > Import file > Upload from device。
+  7. `/shapefile-viewer/` 说 Google Earth Pro 导入 shapefile “只显示形状”；Google 帮助说字段可用于标签和描述 → 已改。
+  另：My Maps 每层上限是整 2,000，不是 “about 2,000”，英文 6 处已改；印尼语 2 处 “sekitar 2.000” 留给母语校对。
+- **找不到官方出处、暂不加链接也不改的说法**：“.lpk/.mpk 是 7-Zip 压缩包”（11 页；Esri 只说“压缩文件”，这是本站自己实测的结论，可改成“we tested”式表述）；包内 v10/v108/p20/p30 文件夹名；“几乎总是 file geodatabase”；Windows 那句报错原文；Google Earth “默认存 KMZ”；Garmin/Gaia 等 App 的导入清单。
+- **印尼语 OSS/KKPR 页**：ATR/BPN《Juknis 6/Juknis-PF.01/VIII/2023》确认了 SHP polygon、至少 .shp/.shx/.dbf/.prj、打成 .zip、不超过 25 MB、WGS 84。页面把 25 MB 写成“部分地区指南”，其实是全国性技术指引（但它早于 PP 28/2025，没找到新规重申）。坐标系：Juknis 只写 WGS 84 没写 EPSG 代码，2026 年 2 月一份 ATR/BPN 讲义写 “EPSG 9518 – WGS 84”，本站写 EPSG:4326，**有出入，需要印尼语校对人或实际用户确认，先不改**。“zip 顶层放文件”“文件名不带空格”“非 UMK 必须 polygon”没有官方出处，应写成经验建议。这些都要母语校对后再动。
