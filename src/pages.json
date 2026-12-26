@@ -36,8 +36,8 @@
       {
         "h2": "What these Esri files are",
         "p": [
-          "Layer packages (`.lpk`, `.lpkx`) and map packages (`.mpk`, `.mpkx`) are 7-Zip archives made by ArcMap or ArcGIS Pro. Inside is a layer or map definition plus a copy of the data, almost always a file geodatabase (`.gdb`) and sometimes shapefiles. A file geodatabase is a folder of binary tables that ArcGIS uses as its native storage.",
-          "The data itself is not locked to ArcGIS. The open-source GDAL library reads file geodatabases directly, and GeoUnpack runs GDAL inside your browser, so you get the same result as the command-line route without installing anything."
+          "Layer packages (`.lpk`, `.lpkx`) and map packages (`.mpk`, `.mpkx`) are 7-Zip archives made by ArcMap or ArcGIS Pro. Inside is a layer or map definition plus a copy of the data, almost always a file geodatabase (`.gdb`) and sometimes shapefiles. A file geodatabase is a folder of binary tables that ArcGIS uses as its native storage ([Esri documentation](https://desktop.arcgis.com/en/arcmap/latest/manage-data/geodatabases/types-of-geodatabases.htm)).",
+          "The data itself is not locked to ArcGIS. The open-source GDAL library reads file geodatabases directly, and GeoUnpack runs GDAL inside your browser, so you get the same result as the command-line route without installing anything ([GDAL documentation](https://gdal.org/en/stable/drivers/vector/openfilegdb.html))."
         ]
       },
       {
@@ -75,7 +75,7 @@
     "faq": [
       [
         "Can I just rename the .lpk to .zip?",
-        "Often yes. An .lpk is a 7-Zip archive. You can extract it with 7-Zip and load the .gdb folder in QGIS. GeoUnpack does the same in one step, and also converts the data if you don't have QGIS."
+        "Usually not. An .lpk is normally a 7-Zip archive, so Windows does not open it when it is renamed to .zip. Extract it with 7-Zip instead and load the .gdb folder in QGIS. GeoUnpack does the same in one step, and also converts the data if you don't have QGIS."
       ],
       [
         "Will the symbology be kept?",
@@ -105,12 +105,12 @@
           "Shapefile is an old format with hard limits. GeoUnpack applies the usual workarounds and tells you about them:"
         ],
         "list": [
-          "Field names are cut to 10 characters. `POPULATION_2020` becomes `POPULATION` and a second similar field becomes `POPULATI_1`.",
-          "Date-and-time fields keep only the date.",
+          "Field names are cut to 10 characters ([GDAL documentation](https://gdal.org/en/stable/drivers/vector/shapefile.html)). `POPULATION_2020` becomes `POPULATION` and a second similar field becomes `POPULATI_1`.",
+          "Date-and-time fields keep only the date ([Esri documentation](https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/geoprocessing-considerations-for-shapefile-output.htm)).",
           "Text longer than 254 characters is truncated, and very large whole numbers can lose digits.",
           "Z values are dropped, because mixed 2D/3D geometry makes the export fail.",
           "Each `.shp` holds one geometry type, so a package with point and polygon layers gives one Shapefile per layer. Each `.shp` and `.dbf` is capped at 2 GB.",
-          "The coordinate system is kept as is and written to the `.prj` file; text is stored as UTF-8 with a `.cpg` file."
+          "The coordinate system is kept as is and written to the `.prj` file; text is stored as UTF-8 with a `.cpg` file ([Esri documentation](https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/shapefile-file-extensions.htm))."
         ]
       },
       {
@@ -156,7 +156,7 @@
         "h2": "What changes from LPK to KML",
         "p": [],
         "list": [
-          "Attributes are written as ExtendedData and appear in each feature's balloon. KML stores them as text, so numbers and dates lose their type.",
+          "Attributes are written as ExtendedData and appear in each feature's balloon ([Google documentation](https://developers.google.com/kml/documentation/kmlreference)). KML stores them as text, so numbers and dates lose their type.",
           "A field called `Name` becomes the placemark label in Google Earth.",
           "The symbology in the package's `.lyr` or `.lyrx` file is not carried over. Google Earth shows its default pins and outlines, which you can change per folder.",
           "Coded-value domains and subtypes appear as their stored codes, not their descriptions.",
@@ -166,7 +166,7 @@
       {
         "h2": "Large layers in Google Earth",
         "p": [
-          "KML is verbose: expect the file to be several times larger than the same data as a Shapefile, and big polygon layers to pan slowly in Google Earth. Choose KMZ in the output list for the same KML zipped into a much smaller file. Google Earth Pro on a computer handles tens of thousands of features; Google My Maps takes 2,000 features per layer and 5 MB per file ([My Maps limits](https://support.google.com/mymaps/answer/3024925))."
+          "KML is verbose: expect the file to be several times larger than the same data as a Shapefile, and big polygon layers to pan slowly in Google Earth. Choose KMZ in the output list for the same KML zipped into a much smaller file ([Google documentation](https://developers.google.com/kml/documentation/kmzarchives)). Google Earth Pro on a computer handles tens of thousands of features; Google My Maps takes 2,000 features per layer and 5 MB per file ([My Maps limits](https://support.google.com/mymaps/answer/3024925))."
         ]
       }
     ],
@@ -200,7 +200,7 @@
       {
         "h2": "What LPK to GeoJSON output looks like",
         "p": [
-          "The output is one `FeatureCollection` per layer, following RFC 7946: coordinates are WGS84 with longitude first, then latitude, so a point in Denver is `[-104.9903, 39.7392]`. Layers stored in UTM, State Plane or another projected system are reprojected during export. Attribute fields become `properties` with their full names, since GeoJSON has no 10-character limit. Geometries are written as multi-part types (`MultiPolygon`, `MultiLineString`) so every feature in a layer has the same type, which keeps Leaflet, Mapbox GL and geopandas code simple."
+          "The output is one `FeatureCollection` per layer, following RFC 7946: coordinates are WGS84 with longitude first, then latitude, so a point in Denver is `[-104.9903, 39.7392]` ([RFC 7946](https://www.rfc-editor.org/rfc/rfc7946)). Layers stored in UTM, State Plane or another projected system are reprojected during export. Attribute fields become `properties` with their full names, since GeoJSON has no 10-character limit. Geometries are written as multi-part types (`MultiPolygon`, `MultiLineString`) so every feature in a layer has the same type, which keeps Leaflet, Mapbox GL and geopandas code simple."
         ]
       },
       {
@@ -264,7 +264,7 @@
       {
         "h2": "Limits of viewing without ArcGIS",
         "p": [
-          "You see the data, not the cartography. The colours, classifications and labels the author set up are stored in the `.lyr` file inside the package, in a format only ArcGIS draws. Raster layers (imagery, elevation) are not shown, and data stored as `.sdc` (Smart Data Compression, used by some street and reference data) can only be read by ArcGIS. If no layers are found, the package probably references data on a server rather than containing a copy; ask the sender to re-create it with the data included."
+          "You see the data, not the cartography. The colours, classifications and labels the author set up are stored in the `.lyr` file inside the package, in a format only ArcGIS draws. Raster layers (imagery, elevation) are not shown, and data stored as `.sdc` (Smart Data Compression, used by some street and reference data) can only be read by ArcGIS ([GDAL documentation](https://gdal.org/en/stable/drivers/vector/openfilegdb.html)). If no layers are found, the package probably references data on a server rather than containing a copy; ask the sender to re-create it with the data included."
         ]
       }
     ],
@@ -308,13 +308,13 @@
       {
         "h2": "Method 2: unpack it with 7-Zip and open it in QGIS",
         "p": [
-          "An `.lpk` is a 7-Zip archive. Install the free 7-Zip (Windows) or Keka (Mac), right-click the file and extract it. Renaming it to `.zip` does not help: Windows reports “The Compressed (zipped) Folder … is invalid”, because the built-in zip tools expect zip compression. Inside, open the version folder with the highest number (`v108` for ArcMap packages, `p30` for ArcGIS Pro `.lpkx`) and find the folder ending in `.gdb`. In QGIS, drag that folder onto the map window, or use Layer › Add Layer › Add Vector Layer with source type Directory. Raster data and `.sdc` files cannot be opened this way."
+          "An `.lpk` is a 7-Zip archive. Install the free 7-Zip (Windows) or Keka (Mac), right-click the file and extract it. Renaming it to `.zip` does not help: Windows reports “The Compressed (zipped) Folder … is invalid”, because the built-in zip tools expect zip compression. Inside, open the version folder with the highest number (`v108` for ArcMap packages, `p30` for ArcGIS Pro `.lpkx`) and find the folder ending in `.gdb`. In QGIS, drag that folder onto the map window, or use Layer › Add Layer › Add Vector Layer with source type Directory ([QGIS documentation](https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/opening_data.html)). Raster data and `.sdc` files cannot be opened this way."
         ]
       },
       {
         "h2": "Method 3: GDAL on the command line",
         "p": [
-          "After extracting as in method 2, GDAL converts the geodatabase in one line: `ogr2ogr -f GPKG output.gpkg path/to/data.gdb`. Use `ogrinfo path/to/data.gdb` first to list the layers. This is the best option for many files or for automation."
+          "After extracting as in method 2, GDAL converts the geodatabase in one line: `ogr2ogr -f GPKG output.gpkg path/to/data.gdb` ([GDAL documentation](https://gdal.org/en/stable/programs/ogr2ogr.html)). Use `ogrinfo path/to/data.gdb` first to list the layers. This is the best option for many files or for automation."
         ]
       },
       {
@@ -452,7 +452,7 @@
       {
         "h2": "What “Error reading package contents” means",
         "p": [
-          "In ArcMap (ArcGIS Desktop) the exact text is usually `Invalid package` followed by `Error reading package contents.` It appears when the ArcGIS package handler (`ArcGISFileHandler.exe`) cannot unpack a layer or map package. Esri’s support articles name several causes: the package was made in a newer ArcGIS version, or one with service packs the recipient lacks; the unpacking folder is not writable or the Documents folder is redirected; or, in ArcMap 10.8.2, Windows Security’s Controlled folder access blocks the handler. Note also that ArcMap cannot open the newer .lpkx and .mpkx packages from ArcGIS Pro at all."
+          "In ArcMap (ArcGIS Desktop) the exact text is usually `Invalid package` followed by `Error reading package contents.` It appears when the ArcGIS package handler (`ArcGISFileHandler.exe`) cannot unpack a layer or map package. Esri’s support articles name several causes: the package was made in a newer ArcGIS version, or one with service packs the recipient lacks; the Packages folder that ArcGIS unpacks into is damaged; or, in ArcMap 10.8.2, Windows Security’s Controlled folder access blocks the handler ([Esri support](https://support.esri.com/en-us/knowledge-base/analyst-knowledge-issue-with-opening-map-package-000033980)). Note also that ArcMap cannot open the newer .lpkx and .mpkx packages from ArcGIS Pro at all ([Esri documentation](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/introduction-to-sharing-packages.html))."
         ],
         "list": []
       },
@@ -517,10 +517,10 @@
         "h2": "Why QGIS says “not a valid or recognized data source”",
         "p": [],
         "list": [
-          "You picked a file inside the `.gdb` folder (such as a `.gdbtable`), or used the File source type. Use Layer › Add Layer › Add Vector Layer, set Source type to Directory, choose OpenFileGDB and select the `.gdb` folder itself.",
+          "You picked a file inside the `.gdb` folder (such as a `.gdbtable`), or used the File source type ([GDAL documentation](https://gdal.org/en/stable/drivers/vector/openfilegdb.html)). Use Layer › Add Layer › Add Vector Layer, set Source type to Directory, choose OpenFileGDB and select the `.gdb` folder itself.",
           "You dragged in an `.lpk`, `.mpk` or a `.zip` that wraps the folder in another folder. QGIS needs the extracted `.gdb`, which in a package sits inside a version folder such as `v108` or `p30`.",
-          "The geodatabase holds raster datasets. GDAL, which QGIS uses, reads file geodatabase rasters only from version 3.7; check Help › About for your GDAL version.",
-          "On macOS, a QGIS bug report (#18178) describes this error for a `.gdb` on an external exFAT drive that opened after copying it to another drive.",
+          "The geodatabase holds raster datasets. GDAL, which QGIS uses, reads file geodatabase rasters only from version 3.7; check Help › About for your GDAL version ([GDAL documentation](https://gdal.org/en/stable/drivers/raster/openfilegdb.html)).",
+          "On macOS, a QGIS bug report (#18178) describes this error for a `.gdb` on an external exFAT drive that opened after copying it to another drive ([QGIS issue 18178](https://issues.qgis.org/issues/18178)).",
           "The folder is incomplete, for example copied without all its files, or still being synced."
         ]
       },
@@ -637,7 +637,7 @@
             "href": "/lpk-to-shapefile/#survey-example",
             "label": "See how two fields with the same prefix appear in a Shapefile."
           },
-          "Text longer than 254 characters is cut, and date-and-time fields keep only the date.",
+          "Text longer than 254 characters is cut, and date-and-time fields keep only the date ([Esri documentation](https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/geoprocessing-considerations-for-shapefile-output.htm)).",
           "In LPKX to Shapefile export, 3D layers lose their Z values. GeoPackage and GeoJSON keep them.",
           "Each `.shp` holds one geometry type, so every layer becomes its own Shapefile; each `.shp` and `.dbf` is capped at 2 GB.",
           "The coordinate system is not changed: it goes into the `.prj` file as stored in the package."
@@ -648,7 +648,7 @@
         "p": [],
         "list": [
           "An `.lpkx` made from a raster, mosaic, scene or tile layer has no vector data to export, and GeoUnpack will tell you so.",
-          "Packages created with “reference all data” contain only the `.lyrx` and pointers to a network drive or enterprise database. GeoUnpack reports that only the layer settings are inside; ask the author to share the package with the data included."
+          "Packages that reference their data instead of including it contain only the `.lyrx` and pointers to a network drive or enterprise database. GeoUnpack reports that only the layer settings are inside; ask the author to share the package with the data included."
         ]
       }
     ]
@@ -681,7 +681,7 @@
       {
         "h2": "What is inside a map package",
         "p": [
-          "A map package is a 7-Zip archive holding the map document (`.mxd` for ArcMap `.mpk`, `.mapx` for ArcGIS Pro `.mpkx`) and a copy of the data for every layer in the map. The data usually sits in one or more file geodatabases, sometimes next to loose shapefiles, and is often duplicated for different ArcGIS versions. GeoUnpack scans all of it, keeps the newest copy, and shows one row per layer or table, labelled with the geodatabase it comes from when there are several."
+          "A map package is a 7-Zip archive holding the map document (`.mxd` for ArcMap `.mpk`, `.mapx` for ArcGIS Pro `.mpkx`) and a copy of the data for every layer in the map ([Esri documentation](https://desktop.arcgis.com/en/arcmap/latest/map/working-with-arcmap/creating-a-map-package.htm)). The data usually sits in one or more file geodatabases, sometimes next to loose shapefiles, and is often duplicated for different ArcGIS versions. GeoUnpack scans all of it, keeps the newest copy, and shows one row per layer or table, labelled with the geodatabase it comes from when there are several."
         ]
       },
       {
@@ -695,7 +695,7 @@
         "p": [],
         "list": [
           "You can see every vector layer, its feature count and coordinate system, and preview it on a map.",
-          "You can see standalone and related tables, including attachment tables (names ending in `__ATTACH`).",
+          "You can see standalone and related tables, including attachment tables (names ending in `__ATTACH`) ([Esri documentation](https://doc.esri.com/en/arcgis-pro/latest/help/data/geodatabases/overview/enable-attachments.html)).",
           "You cannot see the map layout, layer order, symbology or labels; those are in the map document, which only ArcGIS opens.",
           "Basemaps are not in the package at all. They are online services the map pointed to."
         ]
@@ -747,7 +747,7 @@
         ],
         "list": [
           "Field names are shortened to 10 characters, so `INSPECTION_DATE` becomes `INSPECTION`.",
-          "Date-and-time fields keep only the date, and text over 254 characters is cut.",
+          "Date-and-time fields keep only the date, and text over 254 characters is cut ([Esri documentation](https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/geoprocessing-considerations-for-shapefile-output.htm)).",
           "Z values are dropped, and each `.shp` and `.dbf` is capped at 2 GB.",
           "Each layer keeps its own coordinate system in its `.prj`. ArcGIS reprojects layers on the fly, so two layers that lined up in the map can still be in different systems after export; check the `.prj` files before combining them."
         ]
@@ -794,7 +794,7 @@
           "Standalone tables are listed and export as CSV.",
           "Domains and subtypes are not applied: you get the stored codes, not the descriptions.",
           "Topologies, network datasets, relationship classes and raster datasets are skipped.",
-          "Personal geodatabases (`.mdb`) and enterprise geodatabase connections (`.sde`) are different formats and are not supported."
+          "Personal geodatabases (`.mdb`) and enterprise geodatabase connections (`.sde`) are different formats and are not supported ([Esri documentation](https://desktop.arcgis.com/en/arcmap/latest/manage-data/geodatabases/types-of-geodatabases.htm))."
         ]
       },
       {
@@ -803,9 +803,9 @@
           "A file geodatabase has almost none of the limits of the 1990s Shapefile format, so some things change on the way:"
         ],
         "list": [
-          "Field names: up to 64 characters in a geodatabase, 10 in a Shapefile. `OWNER_ADDRESS` and `OWNER_ADDR_2` both shrink to similar names, with `_1` added to tell them apart.",
+          "Field names: up to 64 characters in a geodatabase, 10 in a Shapefile ([Esri documentation](https://pro.arcgis.com/en/pro-app/3.4/help/data/geodatabases/manage-file-gdb/file-geodatabase-size-and-name-limits.htm)). `OWNER_ADDRESS` and `OWNER_ADDR_2` both shrink to similar names, with `_1` added to tell them apart.",
           "Text longer than 254 characters is cut, and very large whole numbers can lose digits.",
-          "Date-and-time fields keep only the date.",
+          "Date-and-time fields keep only the date ([Esri documentation](https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/geoprocessing-considerations-for-shapefile-output.htm)).",
           "Z and M values are dropped; the geometry is written as 2D.",
           "Each `.shp` and `.dbf` file is capped at 2 GB.",
           "The coordinate system is not changed: it is written to the `.prj` file exactly as stored in the geodatabase. Text is stored as UTF-8, declared in the `.cpg` file."
@@ -856,7 +856,7 @@
         "p": [],
         "list": [
           "Attributes become ExtendedData. Every field is written into the placemark and shows in the Google Earth balloon, but KML stores the values as text, so numbers and dates are no longer typed.",
-          "A field called `Name` becomes the placemark label in Google Earth's Places panel.",
+          "A field called `Name` becomes the placemark label in Google Earth's Places panel ([GDAL documentation](https://gdal.org/en/stable/drivers/vector/kml.html)).",
           "ArcGIS symbology, labels and layer order are not carried over. Google Earth draws its default pins and outlines; you can restyle each folder there.",
           "Coded-value domains and subtypes come through as their stored codes (for example `2` instead of `Paved`), not the descriptions.",
           "Standalone tables have no geometry, so they are added to the download as CSV."
@@ -947,7 +947,7 @@
       {
         "h2": "What the GDB to CSV file contains",
         "p": [
-          "One row per feature and one column per attribute field, with the field names in the first row. For feature classes the first column, `WKT`, holds the geometry as text in the layer's original coordinate system: a point in State Plane feet looks like `POINT (2483520.4 241367.9)`, a parcel like `MULTIPOLYGON (((…)))`. Standalone tables have no geometry and export exactly as stored. Coded-value domains and subtypes appear as their stored codes, not their descriptions."
+          "One row per feature and one column per attribute field, with the field names in the first row. For feature classes the first column, `WKT`, holds the geometry as text in the layer's original coordinate system: a point in State Plane feet looks like `POINT (2483520.4 241367.9)`, a parcel like `MULTIPOLYGON (((…)))` ([GDAL documentation](https://gdal.org/en/stable/drivers/vector/csv.html)). Standalone tables have no geometry and export exactly as stored. Coded-value domains and subtypes appear as their stored codes, not their descriptions."
         ]
       },
       {
@@ -961,9 +961,9 @@
         "p": [],
         "list": [
           "The file is UTF-8. If accented letters look wrong after a double-click, use Data › From Text/CSV in Excel and pick 65001: Unicode (UTF-8).",
-          "Excel drops leading zeros and turns long IDs into scientific notation: parcel number `00123` becomes `123`. In the import dialog, set those columns to Text.",
+          "Excel drops leading zeros and turns long IDs into scientific notation: parcel number `00123` becomes `123` ([Microsoft support](https://support.microsoft.com/en-US/Excel/data-import-and-analysis-options-in-excel)). In the import dialog, set those columns to Text.",
           "Date fields are written as text. Check how Excel reads them, especially if your regional settings put the day first.",
-          "Excel shows at most 1,048,576 rows, and polygon WKT can exceed its 32,767-character cell limit. The file itself is complete; delete the `WKT` column if you only need attributes."
+          "Excel shows at most 1,048,576 rows, and polygon WKT can exceed its 32,767-character cell limit ([Microsoft support](https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3)). The file itself is complete; delete the `WKT` column if you only need attributes."
         ]
       }
     ],
@@ -1067,7 +1067,7 @@
     "faq": [
       [
         "What is the difference between KML and KMZ?",
-        "A KMZ is a zip file containing a KML named doc.kml. The content is identical; the KMZ is several times smaller, which matters for e-mail attachments and for Google My Maps' 5 MB import limit."
+        "A KMZ is a zip file containing a KML named doc.kml. The content is identical; the KMZ is several times smaller, which matters for e-mail attachments. It does not help with Google My Maps: its 5 MB import limit counts the unzipped file."
       ],
       [
         "Can I bring the KMZ back into a GIS?",
@@ -1086,7 +1086,7 @@
         "p": [],
         "list": [
           "Each feature class is reprojected from its stored coordinate system (State Plane, UTM and so on) to WGS84 latitude and longitude, which KML requires.",
-          "All attribute fields are written as ExtendedData and appear in the feature's balloon as text. A field called `Name` becomes the placemark label.",
+          "All attribute fields are written as ExtendedData and appear in the feature's balloon as text. A field called `Name` becomes the placemark label ([GDAL documentation](https://gdal.org/en/stable/drivers/vector/kml.html)).",
           "Coded-value domains and subtypes appear as their stored codes, not their descriptions.",
           "ArcGIS colours, symbols and labels are not carried over; Google Earth shows its default pins and outlines.",
           "Several feature classes are delivered as one .zip containing one .kmz per feature class. Standalone tables are added as CSV.",
@@ -1137,7 +1137,7 @@
         "h2": "How to open an .mpkx file",
         "p": [],
         "list": [
-          "ArcGIS Pro: double-click it or drag it into a project. Pro unpacks it into your Documents\\ArcGIS\\Packages folder.",
+          "ArcGIS Pro: double-click it or drag it into a project. Pro unpacks it into your Documents\\ArcGIS\\Packages folder ([Esri documentation](https://pro.arcgis.com/en/pro-app/3.4/get-started/share-and-download-options.htm)).",
           "ArcMap: cannot open `.mpkx` packages at all.",
           "QGIS: extract the `.mpkx` with 7-Zip (Windows) or Keka (Mac), open the `p20` or `p30` folder and drag each folder ending in `.gdb` onto the map.",
           "No GIS software: drop it into the MPKX viewer above to see the layers and export them to GeoPackage, Shapefile, KML or CSV."
@@ -1650,7 +1650,11 @@
         "p": [],
         "list": [
           "Google Earth Pro: File > Open and pick the .kml or .kmz. It appears under Temporary Places; right-click it and choose Save to My Places to keep it.",
-          { "text": "Google Earth on the web: choose New > Import file > Upload from device and pick the file.", "href": "https://developers.google.com/maps/documentation/earth/import-data", "label": "Google's import steps" },
+          {
+            "text": "Google Earth on the web: choose New > Import file > Upload from device and pick the file.",
+            "href": "https://developers.google.com/maps/documentation/earth/import-data",
+            "label": "Google's import steps"
+          },
           "Google My Maps: create a map, click Import under a layer and choose the file. My Maps takes 2,000 features per layer.",
           "QGIS: drag the file into the map. When the KML has several folders, QGIS asks which ones to add, and each comes in as its own layer.",
           "ArcGIS Pro: run the KML To Layer tool, which copies the data into a file geodatabase."
