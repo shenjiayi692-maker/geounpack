@@ -166,7 +166,7 @@
       {
         "h2": "Large layers in Google Earth",
         "p": [
-          "KML is verbose: expect the file to be several times larger than the same data as a Shapefile, and big polygon layers to pan slowly in Google Earth. Choose KMZ in the output list for the same KML zipped into a much smaller file. Google Earth Pro on a computer handles tens of thousands of features; Google My Maps takes about 2,000 features per layer and 5 MB per file."
+          "KML is verbose: expect the file to be several times larger than the same data as a Shapefile, and big polygon layers to pan slowly in Google Earth. Choose KMZ in the output list for the same KML zipped into a much smaller file. Google Earth Pro on a computer handles tens of thousands of features; Google My Maps takes 2,000 features per layer and 5 MB per file ([My Maps limits](https://support.google.com/mymaps/answer/3024925))."
         ]
       }
     ],
@@ -865,7 +865,7 @@
       {
         "h2": "Big layers: KML or KMZ?",
         "p": [
-          "KML is verbose XML, and Google Earth gets slow with large polygon layers such as parcels or soil maps with tens of thousands of detailed shapes. Choose KMZ in the output list to get the same data zipped, usually several times smaller, and export one feature class per file so the Places panel stays readable. Google My Maps is stricter still: about 2,000 features and 5 MB per file. If a layer is still too heavy, simplify it in a GIS before converting."
+          "KML is verbose XML, and Google Earth gets slow with large polygon layers such as parcels or soil maps with tens of thousands of detailed shapes. Choose KMZ in the output list to get the same data zipped, usually several times smaller, and export one feature class per file so the Places panel stays readable. Google My Maps is stricter still: 2,000 features per layer and 5 MB per file ([My Maps limits](https://support.google.com/mymaps/answer/3024925)). If a layer is still too heavy, simplify it in a GIS before converting."
         ]
       }
     ],
@@ -1096,7 +1096,7 @@
       {
         "h2": "Google Earth and My Maps limits",
         "p": [
-          "Compression makes the file smaller to send, but Google Earth still has to draw every vertex, so large polygon layers stay slow to pan. My Maps accepts at most about 2,000 features per layer and 5 MB per file. For bigger feature classes use Google Earth Pro on a computer, or split or simplify the data first."
+          "Compression makes the file smaller to send, but Google Earth still has to draw every vertex, so large polygon layers stay slow to pan. My Maps accepts at most 2,000 features per layer and 5 MB per file ([My Maps limits](https://support.google.com/mymaps/answer/3024925)). For bigger feature classes use Google Earth Pro on a computer, or split or simplify the data first."
         ]
       }
     ]
@@ -1342,7 +1342,7 @@
       ],
       [
         "Will Google My Maps accept the KML?",
-        "Yes. My Maps imports KML and KMZ files; it accepts up to about 2,000 features per layer, so split very large files into several layers."
+        "Yes. My Maps imports KML and KMZ files; it accepts up to 2,000 features per layer, so split very large files into several layers."
       ]
     ],
     "body": [
@@ -1532,7 +1532,7 @@
     "faq": [
       [
         "Does Google Earth open GPX directly?",
-        "Google Earth Pro on desktop can import GPX. Google Earth on the web and Google My Maps work with KML and KMZ, which is what this page makes."
+        "Google Earth Pro on desktop can import GPX. Google My Maps imports GPX as well as KML and KMZ. Google Earth on the web does not take GPX: it needs KML or KMZ, which is what this page makes."
       ],
       [
         "Are the track times kept?",
@@ -1650,8 +1650,8 @@
         "p": [],
         "list": [
           "Google Earth Pro: File > Open and pick the .kml or .kmz. It appears under Temporary Places; right-click it and choose Save to My Places to keep it.",
-          "Google Earth on the web: open Projects, create a new project and choose Import KML file from computer.",
-          "Google My Maps: create a map, click Import under a layer and choose the file. My Maps takes about 2,000 features per layer.",
+          { "text": "Google Earth on the web: choose New > Import file > Upload from device and pick the file.", "href": "https://developers.google.com/maps/documentation/earth/import-data", "label": "Google's import steps" },
+          "Google My Maps: create a map, click Import under a layer and choose the file. My Maps takes 2,000 features per layer.",
           "QGIS: drag the file into the map. When the KML has several folders, QGIS asks which ones to add, and each comes in as its own layer.",
           "ArcGIS Pro: run the KML To Layer tool, which copies the data into a file geodatabase."
         ]
@@ -1723,7 +1723,7 @@
       {
         "h2": "Other free shapefile viewers",
         "p": [
-          "QGIS (desktop, free and open source) opens shapefiles by dragging the .shp in and is the best choice for real editing. ArcGIS Pro needs a licence. Google Earth Pro can import a shapefile but only shows the shapes. This page needs no install and works on a Chromebook or a locked-down computer."
+          "QGIS (desktop, free and open source) opens shapefiles by dragging the .shp in and is the best choice for real editing. ArcGIS Pro needs a licence. Google Earth Pro can import a shapefile and use its fields for labels and descriptions ([Google Earth help](https://support.google.com/earth/answer/176685)). This page needs no install and works on a Chromebook or a locked-down computer."
         ]
       }
     ]
@@ -1755,7 +1755,7 @@
       ],
       [
         "Will Google My Maps accept it?",
-        "Yes. My Maps imports KMZ and KML files, up to about 2,000 features per layer."
+        "Yes. My Maps imports KMZ and KML files, up to 2,000 features per layer."
       ]
     ],
     "body": [
