@@ -974,71 +974,77 @@
     "title": "MyGeodata Converter Alternative That Doesn't Upload Your Files | GeoUnpack",
     "h1": "MyGeodata Converter Alternative That Keeps Your Files Local",
     "updated": "2026-12-06",
-    "description": "Looking for a MyGeodata Converter alternative for Esri files? GeoUnpack opens LPK, MPK and GDB files in your browser. No upload, no account.",
-    "lead": "Looking for a MyGeodata Converter alternative for Esri packages? MyGeodata Converter, like other cloud converters, converts your file on its servers after you upload it. GeoUnpack does the conversion inside your browser instead, which matters when the data belongs to a client or a government agency.",
+    "description": "GeoUnpack converts Esri LPK, MPK and GDB files up to 150 MB in your browser, no upload. MyGeodata Converter uploads files and takes rasters and files up to 5 GB.",
+    "lead": "GeoUnpack converts Esri packages, zipped file geodatabases, KML/KMZ, shapefiles and GPX inside your browser, up to 150 MB per file, and the file is not uploaded. MyGeodata Converter converts on its servers after you upload the file, and also handles raster and CAD data and uploads up to 5 GB ([its FAQ](https://mygeodata.cloud/faq), [its GDB converter page](https://mygeodata.cloud/converter/gdb-to-shp)). Which one fits depends on the file: the table below goes through the common situations.",
     "defaultFormat": "gpkg",
     "steps": [
-      "Drop your Esri file into the box.",
+      "Drop your file into the box (up to 150 MB).",
       "Preview and pick layers.",
-      "Click Convert & download. The data never leaves your machine."
+      "Click Convert & download. Your file is not uploaded."
     ],
     "compare": [
       [
-        "",
+        "Situation",
         "GeoUnpack",
-        "Cloud converters",
-        "QGIS (manual)"
+        "MyGeodata Converter",
+        "Desktop QGIS"
       ],
       [
-        "Upload required",
-        "No",
-        "Yes",
-        "No"
+        "The data must not leave your computer",
+        "Runs in your browser; the file is not uploaded (you can check in the browser's Network panel)",
+        "The file is uploaded to its servers, stored encrypted and deleted after 31 days ([FAQ](https://mygeodata.cloud/faq))",
+        "Runs on your computer after you install it"
       ],
       [
-        "Opens .lpk / .mpk packages",
-        "Yes",
-        "Varies",
-        "After extracting with 7-Zip"
+        "Esri package (.lpk, .lpkx, .mpk, .mpkx) or zipped .gdb under 150 MB",
+        "Opens all five directly; free, no account",
+        ".gdb is supported ([GDB page](https://mygeodata.cloud/converter/gdb-to-shp)); .lpk and .mpk are not mentioned on its site. Free use covers 5 MB and 3 conversions a month ([pricing](https://mygeodata.cloud/pricing), read 26 Dec 2026)",
+        "Opens a .gdb folder; a package has to be extracted with 7-Zip first"
       ],
       [
-        "Install required",
-        "No",
-        "No",
-        "Yes"
-      ],
-      [
-        "Account required",
-        "No",
-        "Usually for larger jobs",
-        "No"
+        "File over 150 MB",
+        "Not supported",
+        "Uploads up to 5 GB ([GDB page](https://mygeodata.cloud/converter/gdb-to-shp)); paid plans from $10 a month ([pricing](https://mygeodata.cloud/pricing), read 26 Dec 2026)",
+        "Limited by your computer"
       ],
       [
         "Raster data",
-        "Not yet",
-        "Varies",
-        "Yes"
+        "Not supported",
+        "Supported ([converter page](https://mygeodata.cloud/converter/))",
+        "Supported"
+      ],
+      [
+        "You need to choose the output coordinate system",
+        "Not available: KML, KMZ, GPX and GeoJSON come out in WGS 84; Shapefile and GeoPackage keep the source system",
+        "Selectable ([help page](https://help.mygeodata.cloud/knowledge-base/getting-started-with-mygeodata-converter/))",
+        "Selectable when you export a layer"
+      ],
+      [
+        "Many files at once",
+        "One file at a time",
+        "Several files or a ZIP in one upload; each dataset counts toward the monthly quota ([pricing](https://mygeodata.cloud/pricing))",
+        "Batch tools included"
       ]
     ],
     "faq": [
       [
-        "When should I use a cloud converter instead?",
-        "For very large files, raster data or formats GeoUnpack doesn't support yet. For sensitive data or quick Esri package conversions, local conversion is simpler and safer."
+        "When should I use MyGeodata Converter or QGIS instead of GeoUnpack?",
+        "When the file is over 150 MB, when it holds raster data, when you need to choose the output coordinate system, or when you have many files to convert at once. GeoUnpack fits files up to 150 MB that should not be uploaded, and Esri layer and map packages."
       ]
     ],
-    "subtitle": "An alternative to cloud GIS converters for Esri packages: nothing is uploaded.",
+    "subtitle": "GeoUnpack converts in your browser with no upload, up to 150 MB. MyGeodata Converter uploads the file and takes larger and raster data.",
     "from": "ANY",
     "body": [
       {
-        "h2": "Why local conversion matters",
+        "h2": "When the file cannot be uploaded",
         "p": [
-          "Many Esri packages people need to convert are not theirs to share: parcel data from a client, utility networks, unpublished survey results, data under a licence or a non-disclosure agreement. Uploading such a file to any third-party server can breach those terms, however trustworthy the service is. GeoUnpack avoids the question, because the file is read by code running in your own browser tab and is never sent anywhere. You can confirm this in your browser's developer tools: the Network tab shows no upload."
+          "Many Esri packages people need to convert are not theirs to share: parcel data from a client, utility networks, unpublished survey results, data under a licence or a non-disclosure agreement. Uploading such a file to any third-party server can breach those terms, whatever safeguards the service has. MyGeodata Converter states that uploads go over HTTPS, are stored encrypted and are deleted automatically after 31 days ([FAQ](https://mygeodata.cloud/faq)). GeoUnpack reads the file with code running in your own browser tab and does not upload it. You can confirm this in your browser's developer tools: the Network tab shows the converter engine being downloaded and no upload of your file."
         ]
       },
       {
         "h2": "Where GeoUnpack is narrower",
         "p": [
-          "GeoUnpack does one job: getting vector data out of `.lpk`, `.lpkx`, `.mpk`, `.mpkx` and zipped `.gdb` files. General cloud converters such as MyGeodata Converter cover far more formats, handle rasters, offer coordinate-system options and can process files larger than a browser's memory allows. If you need those, a cloud converter or desktop QGIS is the right tool."
+          "GeoUnpack reads `.lpk`, `.lpkx`, `.mpk`, `.mpkx`, zipped `.gdb`, KML/KMZ, shapefiles, GPX, GeoJSON and Excel or CSV tables with coordinates, and writes Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, Excel and GPX. Its limits: 150 MB per file, vector layers and tables only (no raster), one file at a time, no choice of output coordinate system, and the map preview draws the first 2,000 features of a layer (the export includes all of them). MyGeodata Converter also covers raster and CAD formats, lets you pick the output coordinate system and accepts uploads up to 5 GB ([converter page](https://mygeodata.cloud/converter/), [GDB page](https://mygeodata.cloud/converter/gdb-to-shp)). If you need any of those, MyGeodata Converter or desktop QGIS is the tool to use."
         ]
       }
     ]
@@ -1723,7 +1729,8 @@
     ]
   },
   {
-    "slug": "kml-to-kmz", "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
+    "slug": "kml-to-kmz",
+    "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
     "title": "KML to KMZ Converter: Compress KML for Google Earth, Free",
     "h1": "KML to KMZ Converter",
     "from": "KML",
@@ -1761,7 +1768,8 @@
     ]
   },
   {
-    "slug": "kml-to-excel", "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
+    "slug": "kml-to-excel",
+    "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
     "title": "KML to Excel Converter: KML/KMZ to XLSX with Lat/Long",
     "h1": "KML to Excel Converter",
     "from": "KML",
@@ -1799,7 +1807,8 @@
     ]
   },
   {
-    "slug": "excel-to-kml", "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
+    "slug": "excel-to-kml",
+    "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
     "title": "Excel to KML Converter: XLSX/CSV with Lat/Long to KML",
     "h1": "Excel to KML Converter",
     "from": "XLSX",
@@ -2147,7 +2156,8 @@
     ]
   },
   {
-    "slug": "id/kml-ke-kmz", "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
+    "slug": "id/kml-ke-kmz",
+    "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
     "lang": "id",
     "alt": "kml-to-kmz",
     "title": "Konversi KML ke KMZ Online Gratis untuk Google Earth",
@@ -2187,7 +2197,8 @@
     ]
   },
   {
-    "slug": "id/kml-ke-excel", "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
+    "slug": "id/kml-ke-excel",
+    "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
     "lang": "id",
     "alt": "kml-to-excel",
     "title": "Konversi KML ke Excel (XLSX) dengan Kolom Lat/Long",
@@ -2227,7 +2238,8 @@
     ]
   },
   {
-    "slug": "id/excel-ke-kml", "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
+    "slug": "id/excel-ke-kml",
+    "noindex": "2026-12-02 held back (batch rule, TODO item 9): live and linked, not indexed until the previous batch has impressions",
     "lang": "id",
     "alt": "excel-to-kml",
     "title": "Konversi Excel ke KML: XLSX/CSV Koordinat ke Google Earth",

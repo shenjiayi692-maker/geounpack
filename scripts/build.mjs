@@ -65,7 +65,8 @@ const CONTENT_UPDATED = '2026-11-13';
 // Search results cut titles at about 60 characters: drop the brand suffix when it would not fit anyway.
 const fitTitle = (t) => (t.length > 60 ? t.replace(/ \| GeoUnpack$/, '') : t);
 // plain text with `code` spans
-const rich = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+// `code` and [label](https://…) source links (2027-01 GEO batch: a source next to each third-party fact)
+const rich = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
 function listItem(item) {
   if (typeof item === 'string') return rich(item);
   return `${rich(item.text)} <a href="${esc(item.href)}">${esc(item.label)}</a>`;
@@ -245,7 +246,7 @@ for (const p of pages) {
   let compare = '';
   if (p.compare) {
     const [head, ...rows] = p.compare;
-    compare = `<section><h2>Comparison</h2><div class="table-wrap"><table class="compare"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+    compare = `<section><h2>Comparison</h2><div class="table-wrap"><table class="compare"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${rich(c)}</td>` : `<th>${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div></section>`;
   }
   const body = (p.body || []).map((s) => `<section><h2>${esc(s.h2)}</h2>${s.p.map((t) => `<p>${rich(t)}</p>`).join('')}${s.list ? `<ul>${s.list.map((t) => `<li>${listItem(t)}</li>`).join('')}</ul>` : ''}</section>`).join('\n  ');
   const jsonld = JSON.stringify([
