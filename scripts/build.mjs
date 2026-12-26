@@ -285,7 +285,7 @@ for (const p of pages) {
     .replace('{{dropMeta}}', esc((isId && DROP_META_ID[p.from]) || DROP_META[p.from] || (p.slug === '' ? DROP_HOME : DROP_DEFAULT)))
     .replace('{{badge}}', BADGE_HTML)
     .replace('{{fromLabel}}', esc((isId && FROM_LABEL_ID[p.from]) || FROM_LABEL[p.from] || 'LPK / MPK / GDB'))
-    .replace('{{lead}}', esc(p.lead))
+    .replace('{{lead}}', rich(p.lead))
     .replace('{{steps}}', steps)
     .replace('{{compare}}', compare)
     .replace('{{faq}}', faqHtml)
