@@ -1021,7 +1021,7 @@
       ],
       [
         "Many files at once",
-        "One file at a time",
+        "Up to 300 MB together, saved as one .zip",
         "Several files or a ZIP in one upload; each dataset counts toward the monthly quota ([pricing](https://mygeodata.cloud/pricing))",
         "Batch tools included"
       ]
@@ -1029,7 +1029,7 @@
     "faq": [
       [
         "When should I use MyGeodata Converter or QGIS instead of GeoUnpack?",
-        "When the file is over 150 MB, when it holds raster data, when you need to choose the output coordinate system, or when you have many files to convert at once. GeoUnpack fits files up to 150 MB that should not be uploaded, and Esri layer and map packages."
+        "When the file is over 150 MB, when it holds raster data, or when you need to choose the output coordinate system. GeoUnpack fits files up to 150 MB that should not be uploaded, and Esri layer and map packages."
       ]
     ],
     "subtitle": "GeoUnpack converts in your browser with no upload, up to 150 MB. MyGeodata Converter uploads the file and takes larger and raster data.",
@@ -1044,7 +1044,7 @@
       {
         "h2": "Where GeoUnpack is narrower",
         "p": [
-          "GeoUnpack reads `.lpk`, `.lpkx`, `.mpk`, `.mpkx`, zipped `.gdb`, KML/KMZ, shapefiles, GPX, GeoJSON and Excel or CSV tables with coordinates, and writes Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, Excel and GPX. Its limits: 150 MB per file, vector layers and tables only (no raster), one file at a time, no choice of output coordinate system, and the map preview draws the first 2,000 features of a layer (the export includes all of them). MyGeodata Converter also covers raster and CAD formats, lets you pick the output coordinate system and accepts uploads up to 5 GB ([converter page](https://mygeodata.cloud/converter/), [GDB page](https://mygeodata.cloud/converter/gdb-to-shp)). If you need any of those, MyGeodata Converter or desktop QGIS is the tool to use."
+          "GeoUnpack reads `.lpk`, `.lpkx`, `.mpk`, `.mpkx`, zipped `.gdb`, KML/KMZ, shapefiles, GPX, GeoJSON and Excel or CSV tables with coordinates, and writes Shapefile, GeoPackage, GeoJSON, KML, KMZ, CSV, Excel and GPX. Its limits: 150 MB per file, vector layers and tables only (no raster), up to 300 MB for several files together, no choice of output coordinate system, and the map preview draws the first 2,000 features of a layer (the export includes all of them). MyGeodata Converter also covers raster and CAD formats, lets you pick the output coordinate system and accepts uploads up to 5 GB ([converter page](https://mygeodata.cloud/converter/), [GDB page](https://mygeodata.cloud/converter/gdb-to-shp)). If you need any of those, MyGeodata Converter or desktop QGIS is the tool to use."
         ]
       }
     ]
