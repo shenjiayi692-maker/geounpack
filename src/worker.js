@@ -31,7 +31,7 @@ function getGdal(quiet) {
   if (gdal) return Promise.resolve(gdal);
   if (!quiet) progress('Loading the conversion engine (about 11 MB, cached after the first time)…');
   if (!gdalLoading) {
-    gdalLoading = initGdalJs({ path: GDAL_BASE, useWorker: false }).then((g) => { gdal = g; return g; });
+    gdalLoading = initGdalJs({ path: GDAL_BASE, useWorker: false, errorHandler: onGdalError }).then((g) => { gdal = g; return g; });
     gdalLoading.catch(() => { gdalLoading = null; });
   }
   return gdalLoading;
@@ -91,11 +91,52 @@ function copyTree(srcFS, src, dstFS, dst) {
   }
 }
 
+function rmTree(FS, dir) {
+  if (!FS.analyzePath(dir).exists) return;
+  for (const name of FS.readdir(dir)) {
+    if (name === '.' || name === '..') continue;
+    const p = `${dir}/${name}`;
+    if (FS.isDir(FS.stat(p).mode)) rmTree(FS, p); else FS.unlink(p);
+  }
+  FS.rmdir(dir);
+}
+
 async function resetSources(G) {
-  // close anything previously opened
+  // close anything previously opened and delete its copy in the engine's memory: converting many files
+  // one after another must not pile them all up
   for (const s of sources) { try { G.close(s.dataset); } catch (_) { /* ignore */ } }
   sources = [];
+  for (const dir of [`/input/f${fileCounter}`, `/input/t${fileCounter}`, `/loose/f${fileCounter}`]) {
+    try { rmTree(G.Module.FS, dir); } catch (_) { /* still in use: leave it */ }
+  }
   fileCounter += 1;
+}
+
+// GDAL's layer report crashes ("null function") on some geodatabases, seen with a city's .lpkx that carries
+// 180+ attribute domains (user report 2026-12-26). Reading and converting the layers works, so in that case
+// build the same list another way: names and counts from getInfo, and type, CRS and fields from a one-feature
+// copy of each layer.
+async function layerReport(G, ds) {
+  try { return (await G.ogrinfo(ds, ['-json', '-so'])).layers || []; } catch (e) {
+    if (!/null function|signature mismatch|RuntimeError|unreachable|out of bounds/i.test(String(e?.message || e))) throw e;
+  }
+  const info = await G.getInfo(ds);
+  const out = [];
+  for (const [i, L] of (info.layers || []).entries()) {
+    const probe = `probe_${fileCounter}_${sources.length}_${i}`;
+    let detail = {};
+    try {
+      const r = await G.ogr2ogr(ds, ['-f', 'FlatGeobuf', '-lco', 'SPATIAL_INDEX=NO', '-limit', '1', L.name], probe);
+      const p = r.real || r.local;
+      const copy = (await G.open(p)).datasets[0];
+      detail = ((await G.ogrinfo(copy, ['-json', '-so'])).layers || [])[0] || {};
+      G.close(copy);
+      try { G.Module.FS.unlink(p); } catch (_) { /* ignore */ }
+    } catch (_) { continue; /* this one layer is not readable: list the others */ }
+    out.push({ ...detail, name: L.name, featureCount: L.featureCount });
+  }
+  if (!out.length) throw new Error('RuntimeError');
+  return out;
 }
 
 // Opens one dataset already written to GDAL's file system and lists its layers.
@@ -105,10 +146,10 @@ function makeRegister(G, result) {
     const opened = await G.open(gdalPath);
     const ds = opened.datasets[0];
     if (!ds) throw new Error(`${label} could not be read. It may be damaged or incomplete.`);
-    const info = await G.ogrinfo(ds, ['-json', '-so']);
+    const report = await layerReport(G, ds);
     const id = `s${sources.length}`;
     sources.push({ id, path: gdalPath, label, dataset: ds, wgs84: /\.geojson$/i.test(gdalPath) });
-    for (const L of info.layers || []) {
+    for (const L of report) {
       const gf = (L.geometryFields || [])[0];
       const crsId = gf?.coordinateSystem?.projjson?.id;
       result.push({
@@ -330,6 +371,16 @@ const FORMATS = {
   gpx: { driver: 'GPX', ext: 'gpx', args: ['-t_srs', 'EPSG:4326', '-dsco', 'GPX_USE_EXTENSIONS=YES'] },
 };
 
+// True curves (arcs, common in parcel data) do not exist in GeoJSON and KML. This GDAL build turns 2D arcs into
+// line segments, but for arcs with a Z value it writes the feature with an EMPTY geometry and only logs an error.
+// The error handler counts those, and exportLayer then redoes the layer in 2D, where the conversion works.
+let lostShapes = 0;
+function onGdalError(msg) {
+  if (/geometry type unsupported as a GeoJSON geometry|Export of geometry to KML failed/i.test(String(msg))) { lostShapes++; return; }
+  console.error('gdal stderr: ' + msg);
+}
+const dropArg = (args, name) => args.filter((a, i, all) => a !== name && all[i - 1] !== name);
+
 function safeName(s) { return String(s).replace(/[^\w.-]+/g, '_'); }
 
 async function exportLayer({ source, layer, format, limit, hasGeometry, noCrs, where, outLayer, geometryType }) {
@@ -359,10 +410,30 @@ async function exportLayer({ source, layer, format, limit, hasGeometry, noCrs, w
   if (src.wgs84 && !['kml', 'geojson', 'gpx'].includes(format)) args.push('-a_srs', 'EPSG:4326');
   if (src.nameField && (format === 'kml' || format === 'kmz')) args.push('-dsco', `NameField=${src.nameField}`);
   if (outLayer) args.push('-nln', outLayer);
-  args.push('--config', 'OGR_ORGANIZE_POLYGONS', 'SKIP', layer);
+  // no OGR_ORGANIZE_POLYGONS=SKIP here: it turned every hole into a filled polygon (found 2026-12-27)
+  args.push(layer);
   const outName = safeName(outLayer || layer);
   progress(`Converting ${layer} to ${format.toUpperCase()}…`);
-  const out = await G.ogr2ogr(src.dataset, args, outName);
+  let out;
+  let flattened = false;
+  lostShapes = 0;
+  try {
+    out = await G.ogr2ogr(src.dataset, args, outName);
+    if (lostShapes && !args.includes('-dim')) {
+      try { G.Module.FS.unlink(out.real || out.local); } catch (_) { /* ignore */ }
+      const linear = [...dropArg(args.slice(0, -1), '-nlt'), '-dim', 'XY', '-nlt', 'CONVERT_TO_LINEAR', ...(format === 'geojson' ? ['-nlt', 'PROMOTE_TO_MULTI'] : [])];
+      lostShapes = 0;
+      out = await G.ogr2ogr(src.dataset, [...linear, layer], outName);
+      flattened = true;
+    }
+  } catch (e) {
+    if (format !== 'gpkg') throw e;
+    // GeoPackage refuses two columns with the same alias (a legal thing in a geodatabase). Reading the layer
+    // through SQL leaves the aliases out; names and values stay the same.
+    try { G.Module.FS.unlink(`/output/${outName}.gpkg`); } catch (_) { /* nothing half-written */ }
+    const plain = dropArg(args.slice(0, -1), '-nln');
+    out = await G.ogr2ogr(src.dataset, [...plain, '-nln', outLayer || layer, '-sql', `SELECT * FROM "${String(layer).replace(/"/g, '\\"')}"`], outName);
+  }
   const files = [];
   for (const f of out.all || [out]) {
     const bytes = G.Module.FS.readFile(f.real || f.local);
@@ -373,7 +444,7 @@ async function exportLayer({ source, layer, format, limit, hasGeometry, noCrs, w
     for (const f of out.all || [out]) G.Module.FS.unlink(f.real || f.local);
     if (out.all && out.all.length > 1) G.Module.FS.rmdir(out.real || out.local);
   } catch (_) { /* ignore */ }
-  return { files, ext: fmt.ext, layer: outName };
+  return { files, ext: fmt.ext, layer: outName, flattened, lost: lostShapes };
 }
 
 // Excel: write a CSV with the geometry as columns (longitude/latitude for points, WKT text otherwise),
@@ -387,7 +458,7 @@ async function exportXlsx({ G, src, layer, limit, hasGeometry, noCrs, geometryTy
     if (point) args.push('-explodecollections');
   }
   if (limit) args.push('-limit', String(limit));
-  args.push('--config', 'OGR_ORGANIZE_POLYGONS', 'SKIP', layer);
+  args.push(layer);
   const outName = safeName(outLayer || layer);
   progress(`Converting ${layer} to XLSX…`);
   const csv = await G.ogr2ogr(src.dataset, args, `${outName}_tmp`);
@@ -504,7 +575,7 @@ self.onmessage = async (e) => {
     // Only real allocation failures are "out of memory". A wasm "index out of bounds" or an abort while
     // reading usually means unusual or damaged data (e.g. a geodatabase GDAL cannot parse), not memory.
     const oom = /out of memory|Cannot enlarge memory|allocation failed|OOM|Array buffer allocation/i.test(msg);
-    const badData = !oom && /out of bounds|Aborted\(|unreachable|RuntimeError/i.test(msg);
+    const badData = !oom && /out of bounds|Aborted\(|unreachable|RuntimeError|null function|signature mismatch/i.test(msg);
     self.postMessage({
       id,
       type: 'error',

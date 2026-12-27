@@ -30,7 +30,7 @@ _最后更新 2026-11-03_
 - [ ] 纯属性表只提供 CSV 导出。2026-12-12 起，选了别的格式而表被存成 CSV 时，完成提示里会说明“Tables without geometry were saved as CSV.”
 - [ ] 带 Z 值的几何导出 Shapefile 前先去掉 Z（`-dim XY`），否则会失败。
 - [ ] **Shapefile 的限制要提醒用户**：字段名最多 10 个字符、大整数会被截断、单个文件最大 2GB；数据要求精确时推荐 GeoPackage 或 GeoJSON。
-- [ ] 复杂多边形打开 GDAL 的跳过重组选项（`OGR_ORGANIZE_POLYGONS=SKIP`），否则很慢。
+- [x] ~~复杂多边形打开 GDAL 的跳过重组选项（`OGR_ORGANIZE_POLYGONS=SKIP`）~~ **不要用**：它会把所有洞变成实心多边形（2026-12-27 发现并去掉；实测速度没有差别）。
 - [ ] GeoJSON 坐标精度保留小数点后 6 位，减小文件体积。
 - [ ] 日期时间字段在 Shapefile 里会降级成日期，需要提示。
 
@@ -132,3 +132,20 @@ _最后更新 2026-11-03_
 - [x] 2026-12-18 四周复盘（TODO 第 2、9 项）：线上不改。6 个 noindex 页继续不放（上一批 10 页有 8 页“已发现-尚未编入索引”）。B 组 4 页的新标题/描述和 4 个超长标题的缩短合成分支 `titles-2027-01`（只改 pages.json 的 title/description），1-09 解冻后记基线再合并；之后 2 周不改别的文案。
 - [x] 2026-12-16 印尼语真人母语校对（Jiayi 找人改的 Claude Doc，回传 txt）落实：① 现在上线：工具界面 12 句（完成提示、两条缺 .prj 提示的 WGS84→WGS 84、缺 .dbf 提示、XLSX 的 WKT 说明、找不到经纬度列、文件夹读不了、付费投票的问题/选项/感谢语、留邮箱框说明和发送失败提示），改在 `src/app.js` 的 ID_TEXT/ID_WORDS 和 `src/email-capture.js`；3 个未收录页（kml-ke-kmz、kml-ke-excel、excel-ke-kml）的正文 12 处，updated 改 12-16。② 冻结期内不动：已收录的 4 页（/id/、kmz-ke-shp、shp-ke-kml、shp-polygon-oss）共 35 处修改放在分支 `id-proofread-2026-12`，1-09 解冻后合并并把这 4 页 updated 改成合并当天。同日 Jiayi 要求把“找不到经纬度列”报错里的别名（lon/lat、lng、x/y、bujur/lintang）加回括号里。测试 smoke-id / smoke-email / smoke-tables / smoke-kml-shp（参数 `dist samples/kmlshp samples/_out`）和 45 页窄屏溢出检查都通过。
 - [x] 2026-12-26 纯事实更正（冻结期内经 Jiayi 批准的例外）：11 页正文/FAQ 里 7 处不准确的说法和 6 处 “about 2,000” 改正，出处见 TODO 当日记录；只改 `src/pages.json`，标题、H1、描述、第一段未动。构建 45 页，smoke-id / view / tables / email / browser、test-e 均 failures: 0。
+- [x] 2026-12-27 CDN：Cloudflare 压缩规则让 `cdn.geounpack.com/*.data` 走 zstd（之前 11.6 MB 不压缩，现在传输约 1.9 MB）；引擎首次下载约 20.5 MB → 约 10.8 MB。升级 GDAL 版本时照常上传三个文件即可，规则按后缀匹配。核对方法：浏览器同源 fetch 看 content-encoding 和 transferSize。
+- [x] 2026-12-27 用户来信（12-26，一个市政府的 .lpkx，提示 “null function”）查出并修复 4 个引擎问题，全部只改 `src/worker.js` 和提示文字，页面没动：
+  1. **洞被填实（影响最大，上线以来一直有）**：导出参数里的 `OGR_ORGANIZE_POLYGONS=SKIP` 会把每个洞变成实心多边形，所有从 .gdb / 包里来的面图层、所有格式都受影响。已去掉；实测速度没差别。
+  2. 带高程（Z）的弧线导出 GeoJSON / KML 时图形是空的，GDAL 只写日志不报错。现在由 errorHandler 计数，发现后用 `-dim XY -nlt CONVERT_TO_LINEAR` 重做该图层，并提示用户。
+  3. 数据库带很多属性字典（domain）时 `ogrinfo -json` 崩溃。改为 `layerReport()`：崩溃时用 `getInfo` + 每层导出 1 个要素的 FlatGeobuf 副本拼出图层清单。具体是哪种 domain 触发没有查明。
+  4. 两个字段别名相同时 GeoPackage 写入失败，改为失败后用 `-sql SELECT *` 重试。
+  另：打开下一个文件时删掉上一个文件在引擎内存里的副本。
+  验证：用户文件 8 个图层 × 7 种格式，要素数、空图形数和原始数据一致；SHP / GPKG / GeoJSON / KML / KMZ 的面积和长度误差小于万分之一（对照桌面版 GDAL 3.12 直接读取）。用户文件不进仓库。回归测试：`node scripts/make-holes-sample.mjs samples/holes` 生成自造样例，`node scripts/smoke-holes.cjs dist samples/holes_gdb.zip`；第 3、4 点没有可再分发的样例，自动测试没覆盖。
+- [x] 2026-12-27 批量转换（Jiayi 12-27 同意做；页面 HTML 没动，只有选了多个文件之后的界面）：一次选多个文件、或拖进一个文件夹，列出清单，选格式，一键转成一个 .zip。
+  - 逻辑在 `src/app.js` 的 `batchItems / showBatch / runBatch`：逐个打开、转换、写进 zip（`fflate.Zip` 流式写，只有压缩后的结果留在内存）。同名的 .shp/.shx/.dbf/.prj 算一个文件；全是 shapefile 零件时仍走原来的单文件界面。
+  - 命名：一个文件一个图层 → 用原文件名；SHP 或多图层 → 放进同名文件夹。单个文件上限 150 MB，一批合计 300 MB（`maxBatchMB`；280 MB KML 在云端 Chromium 实测 46 秒、没有内存问题，低配电脑没测）。
+  - 坏文件不影响其他文件，清单里写原因；“Stop and keep what is done” 可中途停止并下载已完成的。
+  - 之前一次选多个 KML 会报 “No .shp file was selected”（D1 里的 no_vector:shpset 就是这种），现在不会了。
+  - 统计：`open_ok batch:<类型>:<数量段>`、`export_ok batch:<格式>:<数量段>[:partial]`、`open_fail batch:<原因>:<扩展名>`、`too_big:batch:…`。一批只记一次，不再是一个文件一次。
+  - “你愿意为哪个付费”那行去掉了批量，只留坐标系；邮箱框和隐私页去掉“批量转换上线时通知”（12-27 查过没有人留过邮箱，不用通知谁）。
+  - 印尼语文案是 Claude 写的，**待母语校对**（和 id-proofread-2026-12 一起给）。
+  - 测试：`node scripts/smoke-batch.cjs dist samples`。
