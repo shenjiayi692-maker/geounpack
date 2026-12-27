@@ -65,6 +65,11 @@
 - 日期：2026-12-01 更新
 
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
+- **12-27（A 线转来的外链清单）**：
+  - 清单核对：QGIS Canada 自我介绍（11-29）和演示帖（12-08）都已发过，仓库为准。演示帖 12-10 有人回复（david_legris 感兴趣），一直没回；下次会议 2027-01-21 美东 13:00，议程页还空着。回帖草稿已写，等 Jiayi 同意。
+  - 大学指南：核实并写好 5 封（Western、Trent、Penn State、Rutgers、Ottawa），在 `docs/promotion/geounpack/libguides-batch-2027-01.md`。**1-11 那周发**（Jiayi：开学后再发）。每周例行任务请把这 5 封当作 1-11 那周的 5 封，不要另找新的，也不要重复起草。
+  - 12-28 那周：`outreach-batch-2026-12-22.md` 剩下的第 7、9、10（科罗拉多州立、俄勒冈、凯斯西储）也是大学，建议同样等开学再发；第 8（Clackamas 县政府）不受影响。
+  - **第一个确认上线的列表外链**：Awesome-WebAssembly-Applications PR #173 已于 12-22 合并。
 - **12-21 外链周（定时）**：
   - 回信：近 8 天没有外联对象回信（只有 SellWithBoost、DodoLaunch、PeerPush、BacklinkLog 等推销付费收录的冷邮件，不理）。退订请求 0。
   - 本周 5 封新外联（12-21 已发；**5 封的链接都已在网页版 Gmail 改回直链，连接器读回确认没有 google.com/url**）：Montana MBMG（/mpk-viewer/）、UC Irvine（/gdb-to-shapefile/）、UW 图书馆（首页）、MIT（首页）、Duke（/gdb-to-shapefile/，顶替 Corvallis——Corvallis 页面已跳转到 ArcGIS Hub 门户，Arc Explorer 那句没了，按预备文件不发）。
@@ -166,6 +171,9 @@
 - 日期：2026-12-02 更新
 
 ### 10. 打开失败的新分类：看 12-05 修复后的效果
+- **12-27 新：用户来信报错（待查，优先）**。12-26 有人在 `/open-lpk-in-qgis/` 打开一个 .lpkx（约 4 MB）失败，提示只有 “null function”，附件已随信发到 hello@geounpack.com（文件名 ApacheJunctionLayerPackage.lpkx）。D1 同一天同页记到 3 次 `open_fail other:lpkx:7z:1-10mb`，对得上。“null function” 是 WebAssembly 引擎崩溃的原文，不是文件不支持的正常提示。下一步：Jiayi 同意后下载附件，在云端复现并修（引擎/报错文字不属于页面冻结范围），修好再给用户回信。
+- **12-27 批量转换的真实需求信号**：`/kml-to-shapefile/` 当天只记到 1 次访问（来源 chatgpt.com），却有 66 次成功打开、62 次单个导出 Shapefile，很可能是同一个人把六十多个 KML 一个一个转完。之前 pro_click 的 batch 只有 1 次。1-09 复查时把“批量转换”和收费一起重新评估。看用量趋势时要把这一天单独标出。
+
 - 背景：12-02 /lpk-to-shapefile/ 有 4 次小于 1 MB 的 .lpkx 报“没找到矢量数据”，当时的统计看不出包里有什么。12-05 起这类失败会记成 `ref_only`（只有图层样式、数据在别处）、`raster`、`tiles`，或仍是 `no_vector`（真的不认识的结构）。
 - 下一步：12-19 复盘时看分类。如果 `no_vector` 仍有 .lpkx，说明有我们不认识的 ArcGIS Pro 打包结构，需要找样本；如果多是 `ref_only`，考虑在 lpk/lpkx 页面写一段“为什么包里没有数据、怎么让对方带数据打包”。
 - 12-08 进展：12-07 /lpk-to-shapefile/ 出现 1 次 `raster:lpkx`，新分类已起作用（是栅格包，不是 bug）。12-07 /gdb-to-shapefile/ 有 2 次 `unpack:zip:zip:10-50mb`；旧统计把“zip 解不开”和“zip 里的 .gdb GDAL 读不了”都记成 unpack，12-08 起后者单独记 `gdb_unreadable`，再出现就能分清。
