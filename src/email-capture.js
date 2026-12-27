@@ -3,7 +3,7 @@
   // same function, so it can use w, isId, NOTRACK, panel...) and calls showEmailCapture() after an export
   // that worked. With the flag off app.js is built exactly as before. Server side: functions/api/subscribe.js.
   Object.assign(ID_WORDS, {
-    'Get an email when batch conversion or new formats launch (optional)': 'Beri tahu saya lewat email saat fitur konversi banyak file sekaligus atau format baru tersedia (opsional)',
+    'Get an email when new formats or features launch (optional)': 'Beri tahu saya lewat email saat format atau fitur baru tersedia (opsional)',
     'Notify me': 'Beri tahu saya',
     Privacy: 'Privasi',
     'No thanks': 'Tidak, terima kasih',
@@ -23,7 +23,7 @@
     const label = document.createElement('label');
     label.className = 'ec-label';
     label.htmlFor = 'ec-email';
-    label.textContent = w('Get an email when batch conversion or new formats launch (optional)');
+    label.textContent = w('Get an email when new formats or features launch (optional)');
     const row = document.createElement('div');
     row.className = 'ec-row';
     const input = document.createElement('input');

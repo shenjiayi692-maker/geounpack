@@ -140,3 +140,12 @@ _最后更新 2026-11-03_
   4. 两个字段别名相同时 GeoPackage 写入失败，改为失败后用 `-sql SELECT *` 重试。
   另：打开下一个文件时删掉上一个文件在引擎内存里的副本。
   验证：用户文件 8 个图层 × 7 种格式，要素数、空图形数和原始数据一致；SHP / GPKG / GeoJSON / KML / KMZ 的面积和长度误差小于万分之一（对照桌面版 GDAL 3.12 直接读取）。用户文件不进仓库。回归测试：`node scripts/make-holes-sample.mjs samples/holes` 生成自造样例，`node scripts/smoke-holes.cjs dist samples/holes_gdb.zip`；第 3、4 点没有可再分发的样例，自动测试没覆盖。
+- [x] 2026-12-27 批量转换（Jiayi 12-27 同意做；页面 HTML 没动，只有选了多个文件之后的界面）：一次选多个文件、或拖进一个文件夹，列出清单，选格式，一键转成一个 .zip。
+  - 逻辑在 `src/app.js` 的 `batchItems / showBatch / runBatch`：逐个打开、转换、写进 zip（`fflate.Zip` 流式写，只有压缩后的结果留在内存）。同名的 .shp/.shx/.dbf/.prj 算一个文件；全是 shapefile 零件时仍走原来的单文件界面。
+  - 命名：一个文件一个图层 → 用原文件名；SHP 或多图层 → 放进同名文件夹。单个文件上限 150 MB，一批合计 300 MB（`maxBatchMB`；280 MB KML 在云端 Chromium 实测 46 秒、没有内存问题，低配电脑没测）。
+  - 坏文件不影响其他文件，清单里写原因；“Stop and keep what is done” 可中途停止并下载已完成的。
+  - 之前一次选多个 KML 会报 “No .shp file was selected”（D1 里的 no_vector:shpset 就是这种），现在不会了。
+  - 统计：`open_ok batch:<类型>:<数量段>`、`export_ok batch:<格式>:<数量段>[:partial]`、`open_fail batch:<原因>:<扩展名>`、`too_big:batch:…`。一批只记一次，不再是一个文件一次。
+  - “你愿意为哪个付费”那行去掉了批量，只留坐标系；邮箱框和隐私页去掉“批量转换上线时通知”（12-27 查过没有人留过邮箱，不用通知谁）。
+  - 印尼语文案是 Claude 写的，**待母语校对**（和 id-proofread-2026-12 一起给）。
+  - 测试：`node scripts/smoke-batch.cjs dist samples`。

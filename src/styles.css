@@ -165,3 +165,15 @@ body { font-size: 15.5px; }
 .layers thead .c-check input { margin: 0; vertical-align: middle; }
 .status.extra.warn { color: var(--fg); }
 .pro-line { margin: 12px 2px 0; }
+
+/* ---- several files converted in one go (2026-12-27) ---- */
+.batch { margin-top: 14px; }
+.batch-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.batch-list li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 10px; font-size: .9rem; border-bottom: 1px solid var(--line); }
+.batch-list li:last-child { border-bottom: 0; }
+.batch-name { overflow-wrap: anywhere; }
+#batch-convert { font-family: inherit; }
+.batch-state { flex: 0 1 60%; text-align: right; overflow-wrap: anywhere; }
+.batch-list .done .batch-state { color: var(--ok); }
+.batch-list .part .batch-state { color: var(--fg); }
+.batch-list .failed .batch-state { color: var(--warn); }
