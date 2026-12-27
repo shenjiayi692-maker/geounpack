@@ -72,7 +72,7 @@ function listItem(item) {
 }
 const OG_IMAGE = `${SITE}/og.png`;
 const url = (slug) => `${SITE}/${slug ? slug + '/' : ''}`;
-const nav = `<a href="/lpk-to-shapefile/">LPK</a><a href="/mpk-to-shapefile/">MPK</a><a href="/gdb-to-shapefile/">GDB</a><a href="/kml-to-shapefile/">KML</a><a href="/#formats">Formats</a>`;
+const nav = `<a href="/lpk-to-shapefile/">LPK</a><a href="/mpk-to-shapefile/">MPK</a><a href="/gdb-to-shapefile/">GDB</a><a href="/kml-to-shapefile/">KML</a><a href="/shapefile-to-kml/">SHP</a><a href="/#converters">All<span class="nav-wide"> converters</span></a>`;
 const FROM_LABEL = { ANY: 'Esri file', LPK: 'LPK', LPKX: 'LPKX', MPK: 'MPK', MPKX: 'MPKX', GDB: 'GDB (.zip)', KML: 'KML / KMZ', KMZ: 'KMZ', SHP: 'Shapefile', GPX: 'GPX', XLSX: 'Excel / CSV' };
 // what the drop box says it accepts (every page accepts every format; this just matches the page)
 const DROP_META = { KML: '.kml .kmz', KMZ: '.kmz .kml', GPX: '.gpx', XLSX: '.xlsx .csv', SHP: '.shp + .shx + .dbf + .prj, or a .zip of them' };
@@ -185,8 +185,16 @@ function relatedGroups(current) {
     if (slug === current || links.some(([s]) => s === slug)) continue;
     links.push([slug, label || linkLabel(pages.find((o) => o.slug === slug))]);
   }
-  return `<div class="linkgrid">${links.map(([slug, label]) => `<a href="/${slug ? slug + '/' : ''}">${esc(label)}</a>`).join('')}</div>`;
+  const grid = (ls) => `<div class="linkgrid">${ls.map(([slug, label]) => `<a href="/${slug ? slug + '/' : ''}">${esc(label)}</a>`).join('')}</div>`;
+  // second direction (2027-01 UI batch): other source formats that convert to the same target
+  const target = (current.match(/-to-([a-z]+)$/) || [])[1];
+  const toSame = target ? GROUPS.flatMap(([, its]) => its).filter((o) => o.slug !== current && o.slug.endsWith(`-to-${target}`) && !links.some(([s]) => s === o.slug)) : [];
+  if (!toSame.length) return grid(links);
+  return `<h3 class="linkgroup">${esc(RELATED_SHORT[own] || own)}</h3>${grid(links)}
+<h3 class="linkgroup">Other formats to ${esc(TARGET_NAME[target] || target.toUpperCase())}</h3>${grid(toSame.map((o) => [o.slug, linkLabel(o)]))}`;
 }
+const TARGET_NAME = { shapefile: 'Shapefile', geojson: 'GeoJSON' };
+const RELATED_SHORT = { 'Esri layer and map packages (LPK, MPK)': 'More LPK and MPK tools', 'File geodatabase (GDB)': 'More GDB conversions', 'KML and KMZ': 'More KML and KMZ conversions', Shapefile: 'More Shapefile tools', GPX: 'More GPX and KML conversions' };
 
 // "Supported formats": the full table only on the home page; other pages show the rows for their own
 // input and output (哥飞 SEO tip 10). Each page writes its own limits in its text.
@@ -244,6 +252,13 @@ const DIRECTORY = `  <section class="directory" id="converters">
   </section>`;
 const FOOT_CATS = `<div class="footer-cats">${CARDS.map(([t]) => `<a href="/#${cardId(t)}">${esc(CARD_SHORT[t] || t)}</a>`).join('')}</div>`;
 
+// Breadcrumbs on English inner pages: Home > category card on the home page > this page
+function crumbsOf(p) {
+  if (!p.slug || p.lang === 'id') return null;
+  const card = CARD_MERGE[groupOfPage(p)] || groupOfPage(p);
+  const has = CARDS.some(([t]) => t === card);
+  return [['Home', '/'], ...(has ? [[CARD_SHORT[card] || card, `/#${cardId(card)}`]] : []), [linkLabel(p), null]];
+}
 // links in prose pages to held-back (noindex) pages become plain text
 const unlinkNoindex = (html) => html.replace(/<a href="\/([^"]*?)\/?"[^>]*>([\s\S]*?)<\/a>/g, (m, slug, text) => (NOINDEX_SLUGS.has(slug) ? text : m));
 
@@ -267,6 +282,7 @@ for (const p of pages) {
     compare = `<section><h2>Comparison</h2><div class="table-wrap"><table class="compare"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div></section>`;
   }
   const body = (p.body || []).map((s) => `<section><h2>${esc(s.h2)}</h2>${s.p.map((t) => `<p>${rich(t)}</p>`).join('')}${s.list ? `<ul>${s.list.map((t) => `<li>${listItem(t)}</li>`).join('')}</ul>` : ''}</section>`).join('\n  ');
+  const crumbs = crumbsOf(p);
   const jsonld = JSON.stringify([
     {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'GeoUnpack',
@@ -279,6 +295,10 @@ for (const p of pages) {
       { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE}/#org`, name: 'GeoUnpack', url: `${SITE}/`, logo: `${SITE}/logo-512.png`, email: 'hello@geounpack.com', sameAs: ['https://github.com/shenjiayi692-maker'] },
       { '@context': 'https://schema.org', '@type': 'WebSite', name: 'GeoUnpack', url: `${SITE}/`, publisher: { '@id': `${SITE}/#org` } },
     ]),
+    ...(crumbs ? [{
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map(([l, h], i) => ({ '@type': 'ListItem', position: i + 1, name: l, item: h ? `${SITE}${h}` : url(p.slug) })),
+    }] : []),
     {
       '@context': 'https://schema.org', '@type': 'FAQPage',
       mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
@@ -308,6 +328,8 @@ for (const p of pages) {
     .replace('{{compare}}', compare)
     .replace('{{faq}}', faqHtml)
     .replace('{{related}}', related)
+    .replace('{{crumbs}}', crumbs ? `<nav class="crumbs" aria-label="Breadcrumb">${crumbs.map(([l, h]) => (h ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`)).join('<span aria-hidden="true"> › </span>')}</nav>` : '')
+    .replace('{{trustExtra}}', isId ? '' : '\n      <li data-t="GDAL 3.8.4 engine"></li>\n      <li data-t="Reads 12 file types, writes 8"></li>')
     .replace('{{directory}}', p.slug === '' ? DIRECTORY : '')
     .replace('{{footcats}}', isId ? '' : FOOT_CATS)
     .replace('{{formats}}', formatsSection(p, isId))
