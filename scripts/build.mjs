@@ -225,6 +225,25 @@ function formatsSection(p, isId) {
     </div>${output}
   </section>`;
 }
+// Home page directory (2027-01 UI batch): every indexable English page as category cards right under the
+// intro, so inner pages are one click from the home page. Other pages get one footer row of links to
+// these cards instead of the full list (keeps sitewide boilerplate small, 哥飞 SEO tips 10-11).
+const CARD_MERGE = { GPX: 'GPX, Excel and CSV', 'Excel and CSV': 'GPX, Excel and CSV', More: 'Comparisons' };
+const CARD_SHORT = { 'Esri layer and map packages (LPK, MPK)': 'Esri packages', 'File geodatabase (GDB)': 'GDB', 'KML and KMZ': 'KML & KMZ', 'GPX, Excel and CSV': 'GPX & CSV', 'Fix an error message': 'Error messages' };
+const cardId = (t) => 'c-' + t.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const CARDS = [];
+for (const [title, items] of GROUPS) {
+  const t = CARD_MERGE[title] || title;
+  let c = CARDS.find((x) => x[0] === t);
+  if (!c) CARDS.push((c = [t, []]));
+  c[1].push(...items);
+}
+const DIRECTORY = `  <section class="directory" id="converters">
+    <h2>All converters</h2>
+    <div class="cards">${CARDS.map(([t, items]) => `<div class="card" id="${cardId(t)}"><h3>${esc(t)}</h3><ul>${items.map((o) => `<li><a href="/${o.slug}/">${esc(linkLabel(o))}</a></li>`).join('')}</ul></div>`).join('')}</div>
+  </section>`;
+const FOOT_CATS = `<div class="footer-cats">${CARDS.map(([t]) => `<a href="/#${cardId(t)}">${esc(CARD_SHORT[t] || t)}</a>`).join('')}</div>`;
+
 // links in prose pages to held-back (noindex) pages become plain text
 const unlinkNoindex = (html) => html.replace(/<a href="\/([^"]*?)\/?"[^>]*>([\s\S]*?)<\/a>/g, (m, slug, text) => (NOINDEX_SLUGS.has(slug) ? text : m));
 
@@ -289,10 +308,13 @@ for (const p of pages) {
     .replace('{{compare}}', compare)
     .replace('{{faq}}', faqHtml)
     .replace('{{related}}', related)
+    .replace('{{directory}}', p.slug === '' ? DIRECTORY : '')
+    .replace('{{footcats}}', isId ? '' : FOOT_CATS)
     .replace('{{formats}}', formatsSection(p, isId))
     .replace('{{defaultFormat}}', esc(p.defaultFormat))
     .replace('<meta name="viewport"', NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"' : p.noindex ? '<meta name="robots" content="noindex, follow">\n<meta name="viewport"' : '<meta name="viewport"')
     .replace('{{config}}', JSON.stringify({ defaultFormat: p.defaultFormat, localGdal: LOCAL_GDAL, ...(isId ? { lang: 'id' } : {}), sample: SAMPLE[p.from] || SAMPLE.ANY }));
+  if (p.slug === '') html = html.replace(/\n  <section>\n    <h2>Other converters<\/h2>[\s\S]*?<\/section>/, '');
   if (hreflang) html = html.replace(/(<link rel="canonical" href="[^"]*">)/, `$1\n${hreflang}`);
   if (isId) {
     for (const [from, to] of ID_UI) {
