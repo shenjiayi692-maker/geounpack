@@ -30,7 +30,7 @@ _最后更新 2026-11-03_
 - [ ] 纯属性表只提供 CSV 导出。
 - [ ] 带 Z 值的几何导出 Shapefile 前先去掉 Z（`-dim XY`），否则会失败。
 - [ ] **Shapefile 的限制要提醒用户**：字段名最多 10 个字符、大整数会被截断、单个文件最大 2GB；数据要求精确时推荐 GeoPackage 或 GeoJSON。
-- [ ] 复杂多边形打开 GDAL 的跳过重组选项（`OGR_ORGANIZE_POLYGONS=SKIP`），否则很慢。
+- [ ] 复杂多边形打开 GDAL 的跳过重组选项（`OGR_ORGANIZE_POLYGONS=SKIP`），否则很慢。【2026-12-27 更正：不要用，会把洞填实】
 - [ ] GeoJSON 坐标精度保留小数点后 6 位，减小文件体积。
 - [ ] 日期时间字段在 Shapefile 里会降级成日期，需要提示。
 

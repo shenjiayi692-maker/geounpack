@@ -5,6 +5,7 @@
     {
       defaultFormat: 'shp',
       maxFileMB: 150,
+      maxBatchMB: 300, // all files of one batch together: the finished .zip is built in memory
       bigFileMB: 40, // above this, warn that opening/converting can take 1–2 minutes
       paywall: false, // turned on once payments are connected
       freeFeatureLimit: 1000,
@@ -17,6 +18,17 @@
   // "?notrack" in the address switches the counter off, so our own tests on the live site are not counted.
   const NOTRACK = /[?&]notrack\b/.test(location.search);
   const track = (e, d) => { if (NOTRACK) return; try { navigator.sendBeacon('/api/e', JSON.stringify({ e, d: d || '', p: location.pathname })); } catch (_) { /* ignore */ } };
+  // Where this visit came from, as one short word: "utm:<name>", the referring site's host name, "internal" or "direct".
+  // Only the host name is sent, never the full address of the page the visitor came from.
+  const viewSource = () => {
+    const u = /[?&]utm_source=([^&#]+)/.exec(location.search);
+    if (u) return 'utm:' + decodeURIComponent(u[1]);
+    let h = '';
+    try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (_) { /* ignore */ }
+    if (!h) return 'direct';
+    return h === location.hostname.replace(/^www\./, '') ? 'internal' : h;
+  };
+  track('view', viewSource());
   const errKind = (m) => (/memory/i.test(m) ? 'memory' : /Part of this file could not be read/i.test(m) ? 'bad_data' : /could not be read\. It may be damaged or incomplete/i.test(m) ? 'gdb_unreadable' : /tile package/i.test(m) ? 'tiles' : /contains raster data/i.test(m) ? 'raster' : /only the layer settings/i.test(m) ? 'ref_only' : /no shapes in it/i.test(m) ? 'shp_empty' : /valid (KML|GPX)/i.test(m) ? 'bad_kml' : /\.xls files/i.test(m) ? 'old_xls' : /unpacked|damaged/i.test(m) ? 'unpack' : /No geodatabase|raster|No points, lines|not a valid GeoJSON|No KML file|No \.shp|No waypoints|No longitude/i.test(m) ? 'no_vector' : /companion files/i.test(m) ? 'shp_parts' : /engine/i.test(m) ? 'engine' : 'other');
   // For diagnosing failed opens without knowing the file: its extension and what its first bytes say it really is.
   const extOf = (name) => { const m = /\.([a-z0-9]{1,7})$/i.exec(name); return m ? m[1].toLowerCase() : 'none'; };
@@ -87,6 +99,7 @@
   let reqId = 0;
   const pending = new Map();
   let layers = [];
+  let batch = null; // several files converted in one go: { items, running, stop }
   let map = null;
   let previewLayer = null;
 
@@ -95,7 +108,7 @@
     worker = new Worker('/worker.js' + (CFG.localGdal ? '&gdal=local' : ''));
     worker.onmessage = (e) => {
       const m = e.data;
-      if (m.type === 'progress') return setStatus(m.msg, 'busy');
+      if (m.type === 'progress') { if (!(batch && batch.running) || /^Loading the conversion engine/.test(m.msg)) setStatus(m.msg, 'busy'); return; }
       const p = pending.get(m.id);
       if (!p) return;
       pending.delete(m.id);
@@ -110,7 +123,10 @@
         : 'The converter stopped unexpectedly, most likely because the browser ran out of memory. Please open the file again and export one layer at a time.';
       try { worker.terminate(); } catch (_) { /* ignore */ }
       worker = null;
-      track(/downloaded/.test(msg) ? 'engine_fail' : 'crash', errKind(e.message || ''));
+      // 'other' crashes (2 on 2026-12-13) say nothing; keep the first word of the browser's message, e.g. "rangeerror".
+      const kind = errKind(e.message || '');
+      const hint = (e.message || 'nomsg').replace(/^Uncaught\s+/i, '').split(/[\s:]/)[0].slice(0, 20);
+      track(/downloaded/.test(msg) ? 'engine_fail' : 'crash', kind === 'other' ? `other:${hint}` : kind);
       const waiting = [...pending.values()];
       pending.clear();
       if (waiting.length) waiting.forEach((p) => p.reject(new Error(msg)));
@@ -157,6 +173,9 @@
     [/ No coordinate system was found \(missing \.prj file\): KML, KMZ and GeoJSON output will assume the coordinates are already longitude\/latitude\./, ' File .prj tidak ditemukan. Untuk ekspor ke KML, KMZ, dan GeoJSON, GeoUnpack menganggap koordinat sumber sudah berupa bujur dan lintang dalam WGS 84.'],
     [/^Showing (.+) on the map \(first 2,000 features shown\)\. Click a feature to see its attributes\./, 'Menampilkan $1 di peta (hanya 2.000 objek pertama). Klik objek untuk melihat atributnya.'],
     [/^Showing (.+) on the map\. Click a feature to see its attributes\./, 'Menampilkan $1 di peta. Klik objek untuk melihat atributnya.'],
+    [/^Length: /, 'Panjang: '],
+    [/ · Elevation: (.+?) to (.+?) · Total climb: (.+?) · Total descent: /, ' · Ketinggian: $1 sampai $2 · Total tanjakan: $3 · Total turunan: '],
+    [/ \(first 2,000 features only\)/, ' (hanya 2.000 objek pertama)'],
     [/^This file is (\d+) MB\. The current limit is (\d+) MB so your browser does not run out of memory\./, 'Ukuran file ini $1 MB. Batasnya saat ini $2 MB agar memori browser Anda tidak habis.'],
     [/ This is a large file \((\d+) MB\): opening and converting can take 1–2 minutes\. Keep this tab open; it is still working\./, ' Ukuran file ini cukup besar ($1 MB). Proses membuka dan mengonversi file bisa memerlukan waktu 1–2 menit. Biarkan tab ini tetap terbuka selama proses berlangsung.'],
     [/^Select at least one layer to export\./, 'Pilih setidaknya satu layer untuk diekspor.'],
@@ -179,7 +198,7 @@
   ID_TEXT.push(
     [/ Points get longitude and latitude columns; lines and polygons get their shape as WKT text in a geometry_wkt column\./, ' Untuk titik, tabel memuat kolom longitude (bujur) dan latitude (lintang). Untuk garis dan poligon, geometri disimpan sebagai teks WKT dalam kolom geometry_wkt.'],
     [/^Old Excel \.xls files cannot be read here\.[\s\S]*?(?= Jika Anda|$)/, 'File Excel lama (.xls) tidak bisa dibaca di sini. Di Excel, pilih File > Save As > Excel Workbook (.xlsx) atau CSV, lalu buka file tersebut.'],
-    [/^No longitude\/latitude columns were found\.[\s\S]*?(?= Jika Anda|$)/, 'Kolom bujur/lintang tidak ditemukan. Gunakan longitude untuk nama kolom bujur dan latitude untuk nama kolom lintang. Isi koordinat dalam derajat desimal dengan titik sebagai pemisah, misalnya 106.8272. Untuk garis atau poligon, simpan geometri dalam kolom WKT.'],
+    [/^No longitude\/latitude columns were found\.[\s\S]*?(?= Jika Anda|$)/, 'Kolom bujur/lintang tidak ditemukan. Gunakan longitude untuk nama kolom bujur dan latitude untuk nama kolom lintang (nama lon/lat, lng, x/y, atau bujur/lintang juga dikenali). Isi koordinat dalam derajat desimal dengan titik sebagai pemisah, misalnya 106.8272. Untuk garis atau poligon, simpan geometri dalam kolom WKT.'],
     [/^Reading the table…/, 'Membaca tabel…'],
     [/^This table is empty\./, 'Tabel ini kosong.'],
     [/^This is not a valid GeoJSON file[\s\S]*$/, 'Ini bukan file GeoJSON yang valid: isinya tidak bisa dibaca sebagai JSON. File mungkin rusak atau tidak lengkap.'],
@@ -189,18 +208,37 @@
     [/^No coordinate system was found \(missing \.prj file\)[\s\S]*$/, 'Sistem koordinat tidak ditemukan (file .prj tidak ada). Untuk ekspor ke KML, KMZ, dan GeoJSON, GeoUnpack menganggap koordinatnya sudah berupa bujur/lintang. Jika posisi objek bergeser, tambahkan file .prj.'],
   );
   ID_TEXT.push(
+    [/^(\d+) files selected \((.+?)\)\. Check the output format above, then convert them all\./, '$1 file dipilih ($2). Periksa format hasil di atas, lalu konversi semuanya.'],
+    [/^Converting file (\d+) of (\d+): /, 'Mengonversi file $1 dari $2: '],
+    [/^Done, (\d+) layers/, 'Selesai, $1 layer'],
+    [/: polygons skipped$/, ': poligon dilewati'],
+    [/: (\d+) empty shapes$/, ': $1 geometri kosong'],
+    [/^This file has no features in it\./, 'File ini tidak berisi objek.'],
+    [/^None of these files could be converted\. The reason is next to each file\./, 'Tidak ada file yang berhasil dikonversi. Alasannya tertera di samping setiap file.'],
+    [/^Stopped\. Nothing was converted\./, 'Dihentikan. Tidak ada yang dikonversi.'],
+    [/^Done: all (\d+) files converted\. Check your downloads folder\./, 'Selesai. Semua $1 file berhasil dikonversi. Periksa folder unduhan Anda.'],
+    [/^Done: (\d+) of (\d+) files converted\. Check your downloads folder\./, 'Selesai. Berhasil mengonversi $1 dari $2 file. Periksa folder unduhan Anda.'],
+    [/ If you can share a file that failed, we will look into it:/, ' Jika Anda bisa membagikan file yang gagal, kami akan memeriksanya:'],
+    [/ You stopped before the end\./, ' Proses dihentikan sebelum semua file selesai.'],
+    [/^Together these files are (\d+) MB\. The limit for one batch is (\d+) MB so your browser does not run out of memory\. Convert them in smaller groups\./, 'Total ukuran file ini $1 MB. Batas untuk sekali konversi adalah $2 MB agar memori browser Anda tidak habis. Konversi dalam kelompok yang lebih kecil.'],
     [/^Loading the sample file…/, 'Memuat file contoh…'],
     [/^Could not load the sample file\. Check your connection and try again\./, 'File contoh tidak bisa dimuat. Periksa koneksi Anda, lalu coba lagi.'],
     [/^Reading the folder…/, 'Membaca folder…'],
     [/^This folder is empty\./, 'Folder ini kosong.'],
     [/^This folder could not be read\. Zip the folder and drop the \.zip instead\./, 'Folder ini tidak bisa dibaca. Kemas folder tersebut dalam file .zip, lalu seret file .zip ke kotak di atas.'],
     [/^Done: (\d+) of (\d+) layers converted\. Check your downloads folder\./, 'Selesai. Berhasil mengonversi $1 dari $2 layer. Periksa folder unduhan Anda.'],
+    [/ This format has no arcs, so arcs were converted to line segments and heights \(Z\) were left out; GeoPackage keeps both\./, ' Format ini tidak mendukung garis lengkung, jadi lengkungan diubah menjadi segmen garis dan nilai ketinggian (Z) tidak disertakan. GeoPackage mempertahankan keduanya.'],
+    [/^Some shapes could not be written in this format and are empty: (.+)\. Try GeoPackage for these layers\./, 'Beberapa objek tidak bisa ditulis dalam format ini sehingga geometrinya kosong: $1. Coba GeoPackage untuk layer tersebut.'],
     [/ Tables without geometry were saved as CSV\./, ' Tabel tanpa geometri disimpan sebagai CSV.'],
     [/^Skipped, because GPX cannot hold polygons: (.+)\. Choose KML or GeoJSON for polygon layers\./, 'Dilewati karena GPX tidak mendukung poligon: $1. Pilih KML atau GeoJSON untuk layer poligon.'],
     [/^Nothing was converted: GPX can only hold points \(waypoints\) and lines \(tracks\), not polygons\. Choose KML or GeoJSON for polygon layers\./, 'Tidak ada yang dikonversi: GPX hanya mendukung titik (waypoint) dan garis (track), bukan poligon. Pilih KML atau GeoJSON untuk layer poligon.'],
   );
   const ID_WORDS = { 'Try a sample file': 'Coba file contoh', 'No file at hand?': 'Belum punya file?', 'Select all layers': 'Pilih semua layer',
-    'Not built yet. Which would you pay for?': 'Belum tersedia. Untuk fitur apa Anda bersedia membayar?', 'Batch convert many files': 'Konversi banyak file sekaligus',
+    'Not built yet, would you pay for it?': 'Fitur ini belum tersedia. Apakah Anda bersedia membayar untuknya?',
+    'More files like this? Choose or drop them all at once and they are converted together.': 'Punya banyak file seperti ini? Pilih atau seret semuanya sekaligus untuk dikonversi bersama.',
+    'Convert all & download': 'Konversi semua & unduh', 'Stop and keep what is done': 'Hentikan dan simpan yang sudah selesai',
+    'One .zip with all results. The files are converted on this device.': 'Semua hasil dalam satu file .zip. Konversi berlangsung di perangkat Anda.',
+    'Converting…': 'Mengonversi…', Done: 'Selesai', 'Not converted': 'Tidak dikonversi',
     'Files over 150 MB': 'File di atas 150 MB', 'Choose the output coordinate system': 'Memilih sistem koordinat untuk file hasil konversi',
     'Thanks, counted. Only an anonymous click is recorded.': 'Terima kasih. Pilihan Anda telah dicatat secara anonim.',
     'Would you pay to convert larger files?': 'Apakah Anda bersedia membayar untuk mengonversi file yang lebih besar?', 'Yes, count my vote': 'Ya, saya berminat',
@@ -314,12 +352,78 @@
     if (proLine) proLine.remove();
     proLine = document.createElement('p');
     proLine.className = 'pro-line small muted';
-    proLine.append(w('Not built yet. Which would you pay for?'), ' ', voteButton('batch', 'Batch convert many files'), ' · ', voteButton('crs', 'Choose the output coordinate system'));
+    proLine.append(w('More files like this? Choose or drop them all at once and they are converted together.'), ' ',
+      w('Not built yet, would you pay for it?'), ' ', voteButton('crs', 'Choose the output coordinate system'));
     panel.appendChild(proLine); // last in the result panel, under the map
   }
 
   function multiSource() { return new Set(layers.map((l) => l.source)).size > 1; }
-  function firstGeomIndex() { return layers.findIndex((l) => l.geometryType && l.featureCount > 0); }
+  function firstGeomIndex() {
+    // GPX: show the track (or route) first, so its length and elevation summary appears straight away
+    const line = layers.findIndex((l) => /^(tracks|routes)$/i.test(l.name) && /line/i.test(l.geometryType || '') && l.featureCount > 0);
+    return line >= 0 ? line : layers.findIndex((l) => l.geometryType && l.featureCount > 0);
+  }
+
+  // Length and elevation summary for line layers (GPS tracks, routes, KML paths), computed from the preview GeoJSON.
+  // Distance: great-circle (haversine) on a 6,371 km sphere, summed per segment. Elevation: from the Z coordinate
+  // (GPX <ele>), shown only when present. Climb/descent ignore wiggles under 3 m, like most GPS apps.
+  function lineStats(gj) {
+    const R = 6371008.8, rad = Math.PI / 180;
+    let len = 0, parts = 0, zMin = Infinity, zMax = -Infinity, up = 0, down = 0, zCount = 0, bad = false;
+    const lines = [];
+    for (const f of gj.features || []) {
+      const g = f.geometry; if (!g) continue;
+      if (g.type === 'LineString') lines.push(g.coordinates);
+      else if (g.type === 'MultiLineString') lines.push(...g.coordinates);
+    }
+    for (const pts of lines) {
+      if (!pts || pts.length < 2) continue;
+      parts++;
+      let ref = null;
+      for (let i = 0; i < pts.length; i++) {
+        const [x, y, z] = pts[i];
+        if (Math.abs(x) > 180 || Math.abs(y) > 90) { bad = true; break; }
+        if (i) {
+          const [x0, y0] = pts[i - 1];
+          const dLat = (y - y0) * rad, dLon = (x - x0) * rad;
+          const h = Math.sin(dLat / 2) ** 2 + Math.cos(y0 * rad) * Math.cos(y * rad) * Math.sin(dLon / 2) ** 2;
+          len += 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+        }
+        if (typeof z === 'number' && isFinite(z)) {
+          zCount++; zMin = Math.min(zMin, z); zMax = Math.max(zMax, z);
+          if (ref === null) ref = z;
+          else if (z - ref >= 3) { up += z - ref; ref = z; }
+          else if (ref - z >= 3) { down += ref - z; ref = z; }
+        }
+      }
+      if (bad) break;
+    }
+    if (bad || !parts || !(len > 0)) return null;
+    return { len, parts, ele: zCount >= 2 && zMax > zMin ? { min: zMin, max: zMax, up, down } : null };
+  }
+
+  function statsText(st) {
+    const km = st.len / 1000, mi = st.len / 1609.344;
+    const num = (v, d) => v.toLocaleString(isId ? 'id-ID' : 'en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+    const dist = km < 1 ? `${num(st.len, 0)} m (${num(st.len * 3.28084, 0)} ft)` : `${num(km, km < 100 ? 2 : 1)} km (${num(mi, mi < 100 ? 2 : 1)} mi)`;
+    let t = `Length: ${dist}`;
+    if (st.ele) {
+      const m = (v) => `${num(Math.round(v), 0)} m`;
+      t += ` · Elevation: ${m(st.ele.min)} to ${m(st.ele.max)} · Total climb: ${m(st.ele.up)} · Total descent: ${m(st.ele.down)}`;
+    }
+    return t + '.';
+  }
+
+  function showStats(l, gj) {
+    document.getElementById('line-stats')?.remove();
+    if (!/line/i.test(l.geometryType || '')) return;
+    const st = lineStats(gj);
+    if (!st) return;
+    const p = document.createElement('p');
+    p.id = 'line-stats'; p.className = 'status extra';
+    p.textContent = tr(statsText(st) + (l.featureCount > 2000 ? ' (first 2,000 features only)' : ''));
+    status.after(p);
+  }
 
   function selected() {
     return [...layersEl.querySelectorAll('input[type=checkbox]:checked')].map((c) => layers[+c.dataset.idx]);
@@ -335,6 +439,7 @@
     }
     mapEl.hidden = false;
     map.invalidateSize();
+    document.getElementById('line-stats')?.remove();
     setStatus(`Loading preview of ${l.name}…`, 'busy');
     try {
       const gj = await call('preview', { source: l.source, layer: l.name, maxFeatures: 2000, noCrs: !l.crs });
@@ -350,6 +455,7 @@
       }).addTo(map);
       const b = previewLayer.getBounds();
       if (b.isValid()) map.fitBounds(b, { padding: [20, 20] });
+      showStats(l, gj);
       const note = l.featureCount > 2000 ? ' (first 2,000 features shown)' : '';
       setStatus(`Showing ${l.name} on the map${note}. Click a feature to see its attributes.`, 'ok');
     } catch (err) {
@@ -370,7 +476,7 @@
   }
 
   function download(name, bytes, mime) {
-    const blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
+    const blob = new Blob(Array.isArray(bytes) ? bytes : [bytes], { type: mime || 'application/octet-stream' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name;
@@ -409,8 +515,31 @@
       push(k, { type: 'Feature', properties: cleanProps(f.properties), geometry: { type: multi[k], coordinates: coords } });
     }
   }
+  // KML from many tools is not strictly valid XML (undeclared gx:/xsi: prefixes, a bare "&" in a name,
+  // control characters, text before the first tag). Google Earth opens such files, so repair and retry
+  // once before saying the file is not KML (4 such failures on 2026-12-12/13).
+  const KNOWN_NS = { gx: 'http://www.google.com/kml/ext/2.2', xsi: 'http://www.w3.org/2001/XMLSchema-instance', atom: 'http://www.w3.org/2005/Atom', xal: 'urn:oasis:names:tc:ciq:xsdschema:xAL:2.0', kml: 'http://www.opengis.net/kml/2.2' };
+  function repairKml(text) {
+    let t = text.replace(/^[\s\S]*?(?=<(\?xml|kml|[A-Za-z_]))/, '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+    t = t.replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g, '&amp;');
+    const used = new Set();
+    for (const m of t.matchAll(/<\/?([A-Za-z_][\w.-]*):[A-Za-z_]/g)) used.add(m[1]);
+    for (const m of t.matchAll(/\s([A-Za-z_][\w.-]*):[A-Za-z_][\w.-]*\s*=/g)) if (m[1] !== 'xmlns' && m[1] !== 'xml') used.add(m[1]);
+    const missing = [...used].filter((p) => !new RegExp(`xmlns:${p}\\s*=`).test(t));
+    if (missing.length) {
+      const decl = missing.map((p) => ` xmlns:${p}="${KNOWN_NS[p] || 'urn:x-' + p}"`).join('');
+      t = t.replace(/<(?!\?|!)([A-Za-z_][\w.:-]*)/, (m0) => m0 + decl); // first element = root
+    }
+    return t;
+  }
+  function parseKml(text) {
+    const bad = (d) => d.getElementsByTagName('parsererror').length > 0;
+    let doc = new DOMParser().parseFromString(text, 'text/xml');
+    if (bad(doc)) { const fixed = new DOMParser().parseFromString(repairKml(text), 'text/xml'); if (!bad(fixed)) doc = fixed; }
+    return doc;
+  }
   function kmlToLayers(text, stem) {
-    const doc = new DOMParser().parseFromString(text, 'text/xml');
+    const doc = parseKml(text);
     if (doc.getElementsByTagName('parsererror').length || !doc.getElementsByTagName('kml').length && !doc.getElementsByTagName('Placemark').length) {
       throw new Error("This doesn't look like a valid KML file. It may be damaged, or it may be a different format with a .kml name.");
     }
@@ -539,10 +668,225 @@
     status.after(p);
   }
 
+  // Reads one source (a single file, or the parts of loose shapefiles) and returns its layers.
+  async function openLayers(files) {
+    const file = files[0];
+    const ext = files.length > 1 ? 'shpset' : extOf(file.name);
+    const say = (msg) => { if (!batch) setStatus(msg, 'busy'); };
+    if (ext === 'geojson' || ext === 'json') {
+      say(`Reading ${file.name}…`);
+      originalKml = null;
+      return call('openGeojson', { layers: geojsonToLayers(await file.text(), file.name.replace(/\.[^.]+$/, '') || 'layer') });
+    }
+    if (ext === 'kml' || ext === 'kmz' || ext === 'gpx') {
+      say(`Reading ${file.name}…`);
+      return call('openGeojson', { layers: await readKml(file) });
+    }
+    if (ext === 'xls') throw new Error('Old Excel .xls files cannot be read here. In Excel, choose File > Save As > Excel Workbook (.xlsx) or CSV, then open that file.');
+    if (/^(csv|xlsx|txt)$/.test(ext)) return call('openTable', { file });
+    if (files.length > 1 || SHP_PART.test(file.name)) return call('openFiles', { files });
+    return call('open', { file });
+  }
+
+  // ---- Several files at once: each file is opened, converted and added to one .zip, one after another ----
+  const SHP_PART = /\.(shp|shx|dbf|prj|cpg|sbn|sbx|qpj|qix|shp\.xml)$/i;
+  const CONVERTIBLE = /\.(lpkx?|mpkx?|zip|7z|kml|kmz|gpx|geojson|json|csv|xlsx|shp)$/i;
+  // The parts of one shapefile (roads.shp, roads.dbf…) count as one item; every other file is its own item.
+  function batchItems(files) {
+    const items = [];
+    const sets = new Map();
+    for (const f of files) {
+      if (f.name.startsWith('._') || f.name === '.DS_Store') continue;
+      if (!SHP_PART.test(f.name)) { items.push({ name: f.name, stem: f.name.replace(/\.[^.]+$/, '') || 'file', files: [f] }); continue; }
+      const stem = f.name.replace(SHP_PART, '');
+      if (!sets.has(stem.toLowerCase())) { const it = { name: `${stem}.shp`, stem, files: [] }; sets.set(stem.toLowerCase(), it); items.push(it); }
+      sets.get(stem.toLowerCase()).files.push(f);
+    }
+    return items.filter((it) => it.files.some((f) => !SHP_PART.test(f.name) || /\.shp$/i.test(f.name)));
+  }
+  const countBucket = (n) => (n <= 10 ? '2-10' : n <= 50 ? '11-50' : n <= 200 ? '51-200' : 'gt200');
+  const mbOf = (files) => files.reduce((s, f) => s + f.size, 0) / 1e6;
+
+  function closeBatch() {
+    if (batch) { batch.stop = true; batch.closed = true; batch.el.remove(); batch = null; formatEl.disabled = false; }
+  }
+  function showBatch(items) {
+    closeBatch();
+    panel.hidden = true;
+    mapEl.hidden = true;
+    layers = [];
+    bigFileHint = '';
+    document.querySelectorAll('.status.extra').forEach((e) => e.remove());
+    const mb = mbOf(items.flatMap((it) => it.files));
+    const kinds = [...new Set(items.map((it) => extOf(it.name)))];
+    const el = document.createElement('div');
+    el.className = 'batch';
+    const list = document.createElement('ul');
+    list.className = 'batch-list';
+    for (const it of items) {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.className = 'batch-name';
+      name.textContent = it.name;
+      it.state = document.createElement('span');
+      it.state.className = 'batch-state muted';
+      li.append(name, it.state);
+      list.append(li);
+      it.row = li;
+    }
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'batch-convert';
+    btn.className = 'btn-primary';
+    btn.textContent = w('Convert all & download');
+    const note = document.createElement('span');
+    note.className = 'actions-note';
+    note.textContent = w('One .zip with all results. The files are converted on this device.');
+    actions.append(btn, note);
+    el.append(list, actions);
+    panel.before(el);
+    batch = { items, el, btn, running: false, stop: false, closed: false };
+    const b = batch;
+    btn.addEventListener('click', () => {
+      if (b.running) { b.stop = true; btn.disabled = true; return; }
+      runBatch(b);
+    });
+    tool.classList.add('has-result');
+    openMsg = `${items.length} files selected (${mb < 1 ? Math.max(1, Math.round(mb * 1000)) + ' KB' : mb.toFixed(1) + ' MB'}). Check the output format above, then convert them all.`;
+    statusFrom = 'open';
+    setStatus(openMsg, 'ok');
+    track('open_ok', `batch:${kinds.length > 1 ? 'mixed' : kinds[0]}:${countBucket(items.length)}`);
+  }
+
+  async function runBatch(b) {
+    const format = formatEl.value;
+    const n = b.items.length;
+    b.running = true;
+    b.stop = false;
+    b.btn.textContent = w('Stop and keep what is done');
+    formatEl.disabled = true;
+    clearExportNotes();
+    document.querySelectorAll('.status.extra').forEach((e) => e.remove());
+    statusFrom = 'export';
+    for (const it of b.items) { it.state.textContent = ''; it.row.className = ''; }
+    // the .zip is written piece by piece, so only compressed results stay in memory
+    const chunks = [];
+    let zipErr = null;
+    const zip = new fflate.Zip((err, data) => { if (err) zipErr = err; else chunks.push(data); });
+    const add = (name, bytes) => {
+      const entry = /\.(kmz|xlsx)$/i.test(name) ? new fflate.ZipPassThrough(name) : new fflate.ZipDeflate(name, { level: 6 });
+      zip.add(entry);
+      entry.push(new Uint8Array(bytes), true);
+      if (zipErr) throw zipErr;
+    };
+    const listEl = b.el.querySelector('.batch-list'); // scroll the list itself, never the page
+    const showRow = (row) => { listEl.scrollTop = row.offsetTop - listEl.offsetTop - listEl.clientHeight / 2; };
+    const taken = new Set();
+    const unique = (name, set) => { let u = name; for (let k = 2; set.has(u.toLowerCase()); k++) u = `${name}_${k}`; set.add(u.toLowerCase()); return u; };
+    const tidy = (s) => (format === 'shp' ? shpName(s) : niceName(s));
+    let ok = 0;
+    let done = 0;
+    let flattened = false;
+    let noPrj = false;
+    const broken = [];
+    for (const it of b.items) {
+      if (b.stop) break;
+      setStatus(`Converting file ${done + 1} of ${n}: ${it.name}`, 'busy');
+      it.state.textContent = w('Converting…');
+      showRow(it.row);
+      let kept = 0;
+      const notes = [];
+      let bad = '';
+      try {
+        const mb = mbOf(it.files);
+        if (mb > CFG.maxFileMB) throw new Error(`This file is ${mb.toFixed(0)} MB. The current limit is ${CFG.maxFileMB} MB so your browser does not run out of memory.`);
+        const found = await openLayers(it.files);
+        if (b.closed) return;
+        const use = found.filter((l) => l.featureCount !== 0);
+        if (!use.length) throw new Error('This file has no features in it.');
+        const base = unique(tidy(it.stem), taken);
+        const inside = new Set();
+        for (const l of use) {
+          const fmt = !l.geometryType ? 'csv' : format === 'kmz' ? 'kml' : format;
+          let r;
+          try { r = await convertLayer(l, fmt, format); } catch (err) {
+            if (b.closed) return;
+            if (/GPX can only hold points/.test(err.message)) { notes.push(`${l.name}: polygons skipped`); track('export_skip', `gpx:${geomKey(l.geometryType)}`); } else { notes.push(`${l.name}: ${err.message}`); bad = bad || err.message; track('export_fail', `${exportErrKind(err.message)}:${format}:${geomKey(l.geometryType)}`); }
+            continue;
+          }
+          if (b.closed) return;
+          kept++;
+          if (r.flattened) flattened = true;
+          if (r.lost) notes.push(`${l.name}: ${r.lost} empty shapes`);
+          if (l.geometryType && !l.crs) noPrj = true;
+          // one layer takes the name of its file; a shapefile (several parts) or several layers go into a folder
+          const nice = use.length === 1 ? base : unique(tidy(l.displayName || l.name), inside);
+          const folder = use.length > 1 || r.files.length > 1 ? `${base}/` : '';
+          for (const f of r.files) add(folder + outFileName(f.name, r.layer, nice), f.bytes);
+        }
+      } catch (err) {
+        if (b.closed) return;
+        if (zipErr) { bad = zipErr.message; break; }
+        bad = err.message;
+        notes.push(err.message);
+        track('open_fail', `batch:${errKind(err.message)}:${extOf(it.name)}`);
+      }
+      done++;
+      if (kept) ok++;
+      if (bad) broken.push({ it, msg: bad });
+      it.row.className = kept ? (notes.length ? 'part' : 'done') : 'failed';
+      it.state.textContent = [kept ? (kept === 1 ? w('Done') : tr(`Done, ${kept} layers`)) : w('Not converted'), ...notes.map(tr)].join('. ').replace(/\.\. /g, '. ');
+    }
+    b.running = false;
+    b.btn.disabled = false;
+    b.btn.textContent = w('Convert all & download');
+    formatEl.disabled = false;
+    tool.classList.add('has-result'); // a crashed engine takes the class away
+    if (broken.length) showRow(broken[0].it.row);
+    if (!ok) {
+      setStatus(done ? 'None of these files could be converted. The reason is next to each file.' : 'Stopped. Nothing was converted.', done ? 'error' : '');
+      if (broken.length) addReportLink('file', broken[0].msg);
+      return;
+    }
+    zip.end();
+    download(`geounpack_${format}_${ok}_files.zip`, chunks, 'application/zip');
+    let msg = ok === n ? `Done: all ${n} files converted. Check your downloads folder.` : `Done: ${ok} of ${n} files converted. Check your downloads folder.`;
+    if (done < n) msg += ' You stopped before the end.';
+    if (noPrj && ['kml', 'kmz', 'geojson'].includes(format)) msg += ' This data had no coordinate system (.prj), so the coordinates were kept as they are; if it lands in the wrong place, the original was not in longitude/latitude.';
+    if (format === 'shp') msg += ' Note: Shapefile field names are limited to 10 characters and very large numbers can be truncated; use GeoPackage or GeoJSON if exact values matter.';
+    if (flattened) msg += ' This format has no arcs, so arcs were converted to line segments and heights (Z) were left out; GeoPackage keeps both.';
+    track('export_ok', `batch:${format}:${countBucket(ok)}${ok < n ? ':partial' : ''}`);
+    const report = broken.find((x) => !/^(memory|ref_only|raster|tiles)$/.test(errKind(x.msg)));
+    if (report) msg += ' If you can share a file that failed, we will look into it:';
+    setStatus(msg, 'ok');
+    if (report) addReportLink('file', report.msg);
+  }
+
   async function handleFiles(list, sample = false, via = '') {
-    const files = [...(list || [])];
+    let files = [...(list || [])];
     if (!files.length) return;
     sampleRequest?.abort();
+    closeBatch();
+    if (files.length > 1 && files.some((f) => !SHP_PART.test(f.name))) {
+      const items = batchItems(files);
+      if (items.length > 1) {
+        const total = mbOf(files);
+        if (total > CFG.maxBatchMB) {
+          panel.hidden = true;
+          tool.classList.remove('has-result');
+          document.querySelectorAll('.status.extra').forEach((e) => e.remove());
+          track('open_fail', `too_big:batch:${bigBucket(total)}`);
+          setStatus(`Together these files are ${total.toFixed(0)} MB. The limit for one batch is ${CFG.maxBatchMB} MB so your browser does not run out of memory. Convert them in smaller groups.`, 'error');
+          return;
+        }
+        showBatch(items);
+        warm();
+        return;
+      }
+      if (items.length === 1) files = items[0].files; // e.g. one .kml picked together with a stray .prj
+    }
     const file = files[0];
     const mb = files.reduce((t, f) => t + f.size, 0) / 1e6;
     const ext = files.length > 1 ? 'shpset' : extOf(file.name);
@@ -562,22 +906,7 @@
       : '';
     setStatus(`Opening ${label}…`, 'busy');
     try {
-      if (ext === 'geojson' || ext === 'json') {
-        setStatus(`Reading ${file.name}…`, 'busy');
-        originalKml = null;
-        layers = await call('openGeojson', { layers: geojsonToLayers(await file.text(), file.name.replace(/\.[^.]+$/, '') || 'layer') });
-      } else if (ext === 'kml' || ext === 'kmz' || ext === 'gpx') {
-        setStatus(`Reading ${file.name}…`, 'busy');
-        layers = await call('openGeojson', { layers: await readKml(file) });
-      } else if (ext === 'xls') {
-        throw new Error('Old Excel .xls files cannot be read here. In Excel, choose File > Save As > Excel Workbook (.xlsx) or CSV, then open that file.');
-      } else if (/^(csv|xlsx|txt)$/.test(ext) && files.length === 1) {
-        layers = await call('openTable', { file });
-      } else if (files.length > 1 || /^(shp|shx|dbf|prj|cpg)$/.test(ext)) {
-        layers = await call('openFiles', { files });
-      } else {
-        layers = await call('open', { file });
-      }
+      layers = await openLayers(files);
       viewingSample = sample;
       const okExt = /^(lpkx?|mpkx?|zip|7z|kml|kmz|gpx|geojson|json|shpset|shp|csv|xlsx)$/.test(ext) ? ext : 'other';
       track('open_ok', sample ? 'sample' : `${via || okExt}:${sizeBucket(mb)}${layers.some((l) => l.rebuilt) ? ':rebuilt-' + [...new Set(layers.flatMap((l) => l.rebuilt || []))].sort().join('-') : ''}`);
@@ -627,6 +956,17 @@
     }
   }
 
+  const shpName = (s) => niceName(s).replace(/[\s()[\]{}&,;'"]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'layer';
+  async function convertLayer(l, fmt, format, limit) {
+    const r = await call('export', { source: l.source, layer: l.name, format: fmt, limit, hasGeometry: !!l.geometryType, noCrs: !!l.geometryType && !l.crs, geometryType: l.geometryType, hasGeometryCols: true });
+    if (fmt === 'kml' && format === 'kmz') {
+      // KMZ is a zip holding one KML named doc.kml; Google Earth and My Maps open it directly
+      r.files = [{ name: `${r.layer}.kmz`, bytes: fflate.zipSync({ 'doc.kml': new Uint8Array(r.files[0].bytes) }, { level: 6 }) }];
+      r.ext = 'kmz';
+    }
+    return r;
+  }
+
   async function doExport() {
     const sel = selected();
     if (!sel.length) return setStatus('Select at least one layer to export.', 'error');
@@ -643,13 +983,15 @@
       const usedFolders = new Set();
       const failed = []; // one bad layer must not cost the user all the others
       let okCount = 0;
+      let flattened = false; // arcs with heights had to be written as 2D line segments
+      const lost = []; // layers with shapes the format could not take even so
       let single = null;
       for (const l of sel) {
         const fmt = !l.geometryType ? 'csv' : format === 'kmz' ? 'kml' : format;
         const limit = !isUnlocked && l.featureCount > CFG.freeFeatureLimit ? CFG.freeFeatureLimit : undefined;
         let r;
         try {
-          r = await call('export', { source: l.source, layer: l.name, format: fmt, limit, hasGeometry: !!l.geometryType, noCrs: !!l.geometryType && !l.crs, geometryType: l.geometryType, hasGeometryCols: true });
+          r = await convertLayer(l, fmt, format, limit);
         } catch (err) {
           // a format's own limit (GPX has no polygons) is not a fault: counted apart, and no "send us the file"
           const limit_ = /GPX can only hold points/.test(err.message);
@@ -658,14 +1000,11 @@
           else track('export_fail', `${exportErrKind(err.message)}:${format}:${geomKey(l.geometryType)}`);
           continue;
         }
-        if (fmt === 'kml' && format === 'kmz') {
-          // KMZ is a zip holding one KML named doc.kml; Google Earth and My Maps open it directly
-          r.files = [{ name: `${r.layer}.kmz`, bytes: fflate.zipSync({ 'doc.kml': new Uint8Array(r.files[0].bytes) }, { level: 6 }) }];
-          r.ext = 'kmz';
-        }
         okCount++;
+        if (r.flattened) flattened = true;
+        if (r.lost) lost.push(`${l.name} (${r.lost})`);
         // Shapefile names with spaces or brackets break some upload forms (ArcGIS Online, Indonesia's OSS): use underscores
-        const nice = format === 'shp' ? niceName(l.name).replace(/[\s()[\]{}&,;'"]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'layer' : niceName(l.name);
+        const nice = format === 'shp' ? shpName(l.name) : niceName(l.name);
         if (r.files.length === 1 && sel.length === 1) {
           single = { r, nice };
         } else if (sel.length === 1) {
@@ -722,11 +1061,13 @@
       if (format === 'kmz') msg += ' Open the .kmz in Google Earth, or import it into Google My Maps (My Maps accepts up to about 2,000 features per layer).';
       if (format === 'shp') msg += ' Note: Shapefile field names are limited to 10 characters and very large numbers can be truncated; use GeoPackage or GeoJSON if exact values matter.';
       if (format !== 'csv' && sel.some((l) => !l.geometryType && !failed.some((x) => x.l === l))) msg += ' Tables without geometry were saved as CSV.';
+      if (flattened) msg += ' This format has no arcs, so arcs were converted to line segments and heights (Z) were left out; GeoPackage keeps both.';
       if (!isUnlocked && sel.some((l) => l.featureCount > CFG.freeFeatureLimit)) msg += ` The free version exported the first ${CFG.freeFeatureLimit.toLocaleString()} features.`;
       track('export_ok', `${viewingSample ? 'sample:' : ''}${format}:${sel.length > 1 ? 'multi' : 'single'}${broken.length ? ':partial' : skipped.length ? ':skipped' : ''}`);
       // what worked stays green; what was skipped or failed gets its own line
       setStatus(msg, 'ok');
       if (skipNote) exportNote(skipNote, 'warn');
+      if (lost.length) exportNote(`Some shapes could not be written in this format and are empty: ${lost.join(', ')}. Try GeoPackage for these layers.`, 'error');
       if (broken.length) addReportLink('layer', reportDetail, exportNote(failNote, 'error'));
     } catch (err) {
       track('export_fail', `${exportErrKind(err.message)}:${format}:app`);
@@ -796,6 +1137,12 @@
       if (mb > CFG.maxFileMB) {
         track('open_fail', `too_big:folder:${bigBucket(mb)}`);
         tooBig(mb);
+        return;
+      }
+      // a folder of separate files (e.g. 60 KMLs) is a batch; a .gdb or shapefiles stay one source
+      const single = found.map(([, f]) => f).filter((f) => CONVERTIBLE.test(f.name) && !f.name.startsWith('._'));
+      if (single.length > 1 && !found.some(([path]) => /\.gdb\//i.test(path)) && single.some((f) => !/\.shp$/i.test(f.name))) {
+        await handleFiles(found.map(([, f]) => f).filter((f) => CONVERTIBLE.test(f.name) || SHP_PART.test(f.name)));
         return;
       }
       const tree = {};

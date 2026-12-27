@@ -19,10 +19,25 @@
 - 日期：2026-12-01 更新
 
 ### 2. 有展示、点击很少的页面：12-19 前后做 4 周对比
+
+> **1-09 复查入口（2026-12-27 加，Jiayi 已定：全部等 1 月 9 日，不提前上线）**：等合并的分支共 5 个，不只 12-18 那批。除了本项和第 8 项，还要读文末“GEO 自查”和“UI / 架构对标”两节。
+>
+> | 分支 | 内容 | 12-27 试合并到 mvp-v0.1 |
+> |---|---|---|
+> | `titles-2027-01` | 8 页标题/描述 | **有冲突**（`src/pages.json`，因为 12-26 事实更正改过同样的页），合并前手工解决，线上的更正句子要保留 |
+> | `ui-2027-01` | 首页分类卡片、面包屑、相关链接两方向、导航、页脚分类行、两条事实 | 无冲突 |
+> | `geo-2027-01` | 第一句、出处链接、对比页改写、below→above | 无冲突；和 titles 分支互相冲突，后合的那个要再解决一次 |
+> | `id-proofread-2026-12` | 印尼语 4 页 35 处 | 无冲突 |
+> | `copy-unify-esri-sample` | 文案统一 | **有冲突**（`src/pages.json`、`docs/DEV_NOTES.zh.md`） |
+>
+> 规则：不同一天上，每批之间隔约 2 周，先记基线再合并，合并前重跑全部测试。先后顺序那天看 GSC 数据后由 Jiayi 定。要问 Jiayi：页脚用 7 个分类链接（草稿现状）还是全站链接。
+
 - 证据：Search Console 3 个月数据（截至 11-21）：mpkx 有 25 次展示、0 次点击；gdb to kml 约 5 次、gdb to csv 2 次、gdb to shp 2 次展示，都没有点击。
 - 状态：这些词都已经有对应页面（mpkx-viewer、gdb-to-kml、gdb-to-csv、gdb-to-shapefile）。mpkx-viewer 是 11-21 才建的，大部分展示发生在建页之前，现在下结论太早。
 - 下一步：12-19 前后按 DEV_NOTES 11-21 那条做 4 周对比，展示多、点击少的页面再改标题和描述。
-- 日期：2026-11-24 记录
+- **12-18 四周复盘结论（GSC，数据到 12-16）**：全站 11-25 以后没有回升——11-16～24 每天 37–123 次展示、排名 6–10；12-09～15 每天 0–7 次，查询词排名都掉到 50～79（lpk file 50、lpkx file 54、mpkx file type 57）。这是全站被压，不是某几页点击率低。B 组在 11-26～12-16 的数据：open-lpk-in-qgis 20 展示 1 点击（5%）、首页 28 展示 4 点击（14%）、gdb-to-kml 0、mpkx-viewer 1、open-lpk-without-arcgis 1——“展示多、点击少”的前提已经不存在，现在改标题测不出效果，还会和冻结期冲突。
+- 处理：**现在不改线上**。按 11-16～25 高峰期的查询词把 B 组标题和描述改好，和交接第 7 件的 4 个标题缩短合成同一批，放在分支 `titles-2027-01`（已推送、未合并）：mpkx-viewer（对准查询 mpkx / mpkx file type）、lpkx-viewer（lpkx file，52 展示 1 点击）、gdb-to-kml（gdb to kml converter，并把 120 字的描述补到 166 字）、open-lpk-in-qgis（对准 how to open lpk file，90 展示 2 点击）。首页（点击率 10.8%）和 open-lpk-without-arcgis（排第 10，点击率低属正常）不改。构建、smoke-id、smoke-tables、溢出检查都过，所有页标题 ≤60 字符。1-09 解冻时先记 8 页基线，再一次合并上线（方案见 docs/drafts/titles-2027-01.md）。
+- 日期：2026-11-24 记录；2026-12-18 复盘
 
 ### 4. 大学图书馆外联：12-6 跟进
 - 状态：11-22 已给 GWU、UNT、Manitoba、UBC、McMaster 发出 5 封（`docs/promotion/geounpack/libguides-outreach.md` 第 1–5 行，表格已记日期）。
@@ -50,8 +65,34 @@
 - 日期：2026-12-01 更新
 
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
+- **12-27（A 线转来的外链清单）**：
+  - 清单核对：QGIS Canada 自我介绍（11-29）和演示帖（12-08）都已发过，仓库为准。演示帖 12-10 有人回复（david_legris 感兴趣），一直没回；下次会议 2027-01-21 美东 13:00，议程页还空着。Jiayi 12-27 同意讲 5 分钟演示；回帖已准备，由她点发送。
+  - 大学指南：**Jiayi 12-27 已同意这 5 封**，1-12 由 GeoUnpack 对话用网页版 Gmail 发（已设提醒）。核实并写好 5 封（Western、Trent、Penn State、Rutgers、Ottawa），在 `docs/promotion/geounpack/libguides-batch-2027-01.md`。**1-11 那周发**（Jiayi：开学后再发）。每周例行任务请把这 5 封当作 1-11 那周的 5 封，不要另找新的，也不要重复起草。
+  - 12-28 那周：`outreach-batch-2026-12-22.md` 剩下的第 7、9、10（科罗拉多州立、俄勒冈、凯斯西储）也是大学，建议同样等开学再发；第 8（Clackamas 县政府）不受影响。
+  - **第一个确认上线的列表外链**：Awesome-WebAssembly-Applications PR #173 已于 12-22 合并。
+- **12-21 外链周（定时）**：
+  - 回信：近 8 天没有外联对象回信（只有 SellWithBoost、DodoLaunch、PeerPush、BacklinkLog 等推销付费收录的冷邮件，不理）。退订请求 0。
+  - 本周 5 封新外联（12-21 已发；**5 封的链接都已在网页版 Gmail 改回直链，连接器读回确认没有 google.com/url**）：Montana MBMG（/mpk-viewer/）、UC Irvine（/gdb-to-shapefile/）、UW 图书馆（首页）、MIT（首页）、Duke（/gdb-to-shapefile/，顶替 Corvallis——Corvallis 页面已跳转到 ArcGIS Hub 门户，Arc Explorer 那句没了，按预备文件不发）。
+  - 跟进 5 封（12-21 已发，同一邮件串，不带新链接，每家只这一次）：12-07 的 Yale、Waterloo、Dartmouth、KU、UChicago（14 天无回信）。12-16 的 UT Austin、UTK、GISGeography 才 5 天，下周（12-28）再跟。Georgia DNR 不再跟。
+  - 论坛/清单本周 2 项写在 `docs/promotion/geounpack/weekly-2026-12-21.md`：B2 Awesome-WebAssembly PR、A2 Global Mapper 回答（无链接）。两项 12-21 续都已用 Chrome 核实：Awesome-WebAssembly 里还没有 GeoUnpack，条目已按最新写法改；Global Mapper 帖只有 2 条回复、没人提 7-Zip。GIS SE 打不开，N3/N4 不排；501823 分数没查成。
+  - 来源（D1 view，12-19 上线后 3 天，去掉自测）：direct 54、bing.com 2、Google 0、外链域名 0。
+  - 12-21 Jiayi 让 Claude 代做：Awesome-WebAssembly PR 已开（#173，她的账号 fork 后提交）；Global Mapper 论坛她没账号，Jiayi 决定跳过（不再排）。
+  - **12-21 Jiayi 说“都发”**：10 封（5 新 + 5 跟进）已在网页版 Gmail 逐封打开、确认无 google.com/url 后点发送，读回已发邮件确认链接是直链。下次（12-28）看回信，并给 12-16 的 UT Austin、UTK、GISGeography 跟进。
+  - 累计（含 12-21 这 10 封）：发出外联邮件 31 封（19 家，含 12 封跟进/回复），收到真人回复 2 家（UNT 转交、Manitoba 说期末忙），外联确认上线的外链域名 0 个。
 - 12-15 外链周（定时）：上周 5 封（Yale、Waterloo、Dartmouth、KU、UChicago）都没有回信、没有退信（Gmail 里的两封退信是 CadHop 的）。Chrome 连不上，改用 Gmail 直接存草稿：UT Austin、UTK（只提 layer package）、GISGeography 3 封新外联 + Georgia DNR 跟进（同一邮件串，只跟这一次），都在草稿箱等 Jiayi 发。GIS SE #28939（无链接）回答整理在 docs/promotion/geounpack/gis-se-28939-ready.md，Jiayi 自己粘贴发；501823 的分数这次没法查（浏览器不在线），下次补看。
-- 12-16 已完成：4 封邮件已从 Gmail 发出（UT Austin、UTK、GISGeography 新外联 + Georgia DNR 跟进，同一邮件串）。草稿里的链接被 Gmail 包成了 google.com/url 跳转，所以按原文重发了干净链接的版本，旧草稿已删。GIS SE #28939 回答 Jiayi 已发（无链接，正常显示）。501823 仍是 −1，按原规则先不动。新竞品：12-09 有人在 #12974 下贴了 Swage（tryswage.com，需上传文件，支持 lpk/lpkx/mpk/mpkx 转 shp），已记入 competitors.md。下一步：12-22 外链周看这 4 封有没有回信；Georgia DNR 不再跟进。
+- 12-19 已上线访客来源统计（view 事件，见 DEV_NOTES 12-19）。下周一外链周和 1-09 复查时看 D1 里 view 的来源分布：哪些外链真带来了人、Google/Bing/直接访问各占多少。
+- 12-24 核对：GIS SE 的 N3（#210972，答案 502867，0 分）和 N4（#32082，答案 502868，带 /kmz-to-shapefile/，−1 分，无评论）都已在 12-22 前后发出，两条是同一天发的（原计划隔两天）。下次外链周看分数：N4 或 501823 跌到 −3、或有人评论说推广，就删链接那段。接下来两周不再发带链接的 GIS SE 回答。
+- **12-23 第七、八轮筛查的三条线索（核对 + 评估，全部排到 1-09 解冻以后）**：
+  1. 法语/德语“打开 GPX 文件”页（ouvrir fichier gpx / gpx datei öffnen，Ahrefs 各 1,000+/月、Easy）：站上**没有**任何 GPX 查看页（只有 /gpx-to-kml/、/kml-to-gpx/），也没有法语、德语栏目（只有 /id/）。工具现在打开 GPX 只显示地图和属性，**不算里程和海拔**——线索里“打开就看到路线、里程和海拔”要先补这个功能（打开文件后才出现的界面，冻结期可以先做）。**12-24 已补上**（见 DEV_NOTES 12-24）：打开 GPX 直接显示轨迹长度、海拔范围、累计爬升和下降。顺序：先补里程/海拔 → 解冻后排在 3 个暂缓页、标题批次之后 → 先上法语页（Jiayi 校对），德语页找到母语校对再上；上线前先看谷歌法国/德国的真实首页和搜索意图（电脑上看 vs 导进手机手表）。
+  2. EUDR 地块文件检查（KML/SHP/GPX/CSV → GeoJSON + 逐项检查）：站上能把这些格式转成 GeoJSON，但**没有任何检查**。已核实：大中型企业 12-30 起适用、小微 2027-06-30（欧盟 2026-05 简化方案确认不再推迟）；六位小数、WGS84 出自法规和欧盟说明；官方 TRACES 的 GeoJSON 说明页 2026-08-17 更新过，做之前逐条对照；25 MB 是整份尽调声明的上限，不只是文件。竞品：付费合规平台（如 TraceX 的“13 项 GeoJSON 检查”）+ 一个只收 GeoJSON 的免费编辑器。做法：解冻后一页，放在现有 GeoJSON 导出之后加检查清单，先看有没有人用。
+  3. 鱼探仪航点/声呐记录：**不做**。GDAL 读不了 Lowrance .sl2/.sl3 声呐记录，也读不了 Garmin/Humminbird/Lowrance 的航点格式（要另接 GPSBabel 之类），不是“顺手就能支持”。
+  记进 tool-launchpad 的 ideas/CANDIDATES.md。1-09 复查时按“上一批收录过半再放下一批、每周最多 1 页”排队。
+- 12-21 访客来源统计加了爬虫过滤（见 DEV_NOTES 12-21）。12-19～21 记到 59 次 view：direct 57、bing.com 2、Google 0，但 12-19 那批 direct 多半是 Googlebot 渲染，不能当真人；看来源从 12-22 起算，爬虫单独记为 detail=bot。
+- 12-21 GIS SE 补查：501823 仍是 −1、没有评论，不删链接；N3 #210972（不带链接）和 N4 #32082（带 /kmz-to-shapefile/）都还开着、合适，可直接粘贴的文字在 `docs/promotion/geounpack/weekly-2026-12-21.md` 第 3、4 项，建议 Jiayi 12-23 发 N3、12-25 发 N4。
+- **12-19 补查结果**：① 请求编入索引三页都已提交（/id/shp-polygon-oss/ 12-18；/kmz-to-kml/、/shapefile-viewer/ 12-19）。三页此前 Google 都没抓取过；站点地图正常（39 页，Google 12-14 读过）。② Ahrefs：DR 仍是 0；它显示 404 条外链、368 个来源网站，但抽看前 20 条，除 GIS SE 一条外全是垃圾外链站（一串数字的 .xyz/.shop 域名，页面是卖外链服务的广告，自动把各种域名写进去）——不是我们做的，新域名常见。Google 这边：Search Console“链接”报告只认 6 条外链、2 个来源（saashub.com 4、stackexchange.com 2）；“人工处置措施”和“安全问题”都是“未发现问题”。结论：不用处理、不做 disavow（Google 对这类链接通常直接忽略；只有收到人工处置才需要），1-09 和 2-13 复查时再看一眼人工处置页。DR=0 所以 Fazier 徽章继续不放。③ D1 每周打开/导出（open_ok/export_ok）：11-21 周 35/38，11-28 周 18/17，12-05 周 36/36，12-12 周 40/33（其中示例 5 次；以 mpk 为主 19 次，zip 5，kml 3）。**Google 展示掉到个位数，但工具使用量没掉**，说明使用者主要不是从 Google 来的（GeoUnpack 没记来源，无法确认是 Bing、GIS SE 回答还是直接访问）。pro_click 12-12 起：crs 1、batch 1；export_skip 2（gpx 遇到面）；留邮箱 0 人（subscribers 表还没建，说明没人提交过）。crs 只有 1 次点击，交接第 4 件（输出坐标系）先不做。④ YouTube：英文 KML→SHP 23 次观看，印尼语 14 次。
+- **12-18 方针（Jiayi 同意，按哥飞手册第 0、6.2、7、9 节）**：① 1-09 前页面不改不加、不谈收费，只做外链；② 外链由新建的定时任务“GeoUnpack 每周外链例行”（每周一 9:21 北京时间）准备，Jiayi 每周最多花半小时点发送；预备对象和草稿在 `docs/promotion/geounpack/outreach-batch-2026-12-22.md`、`forum-and-listings-2026-12-22.md`（12-18 由并行 agent 找，用前要逐条复核）；③ 止损线：定时任务“上线三个月复盘”（2027-02-13）——展示仍没回升就归为“低成本维护”，停投入、站保留；④ Jiayi 自己的时间转去筛下一个词（在筛词对话做，不在本对话）；⑤ Search Console 请求编入索引：/id/shp-polygon-oss/ 12-18 已请求（之前从未被抓取过）；/kmz-to-kml/、/shapefile-viewer/ 因 Chrome 断线没做，放进 12-19 的补查任务。
+- 12-17 Reddit 跟进（定时提醒）：Jiayi 查过 12-03 回的几个 Reddit 帖子，没有人回复或追问，不用再跟。帖子链接没记录。
+- 12-16 已完成：4 封邮件已从 Gmail 发出（UT Austin、UTK、GISGeography 新外联 + Georgia DNR 跟进，同一邮件串）。（更正 12-20：当时以为用连接器的 send_message 重发就能保留干净链接，其实连接器同样会把链接改成 google.com/url?q=… 跳转网址，这 4 封发出去的链接都是跳转网址，旧草稿已删。以后发信一律在网页版 Gmail 里点，见每周外链例行的【改回直链】。）GIS SE #28939 回答 Jiayi 已发（无链接，正常显示）。501823 仍是 −1，按原规则先不动。新竞品：12-09 有人在 #12974 下贴了 Swage（tryswage.com，需上传文件，支持 lpk/lpkx/mpk/mpkx 转 shp），已记入 competitors.md。下一步：12-22 外链周看这 4 封有没有回信；Georgia DNR 不再跟进。
 - 背景：`docs/promotion/geounpack/other-channels.md`（11-21 核实）准备好了文案：① QGIS Canada 用户组自我介绍（1A）→ 1–2 周后问能否做 5 分钟演示（1B）；② Mapstodon 注册、养一周再发工具介绍；③ Show HN（只发一次，要有 1–2 小时守着回复）；④ HANDOFF B4 的 AlternativeTo 收录。Geography Realm、Geoawesome 可选。
 - 状态（11-28 核查）：④ AlternativeTo 已提交（11-13 注册，11-15 进普通审核队列，11-22 最后一封提醒：队列几千个、可能很久不审，可付一次性费用插队，1–2 个工作日审，审前可全额退款）。① QGIS Canada、② Mapstodon、③ Show HN 都没找到记录（OSGeo Discourse、Mapstodon、HN 搜不到 geounpack，Gmail 里也没有这几个网站的注册邮件），按没做处理。
 - 11-28 Jiayi 决定：AlternativeTo 不付费插队，留在普通队列。其余按 ①→③ 每周一项，Claude 每次先核实文案和规则还适用，发帖由 Jiayi 点发送。
@@ -125,9 +166,15 @@
 - 建议顺序（都等 Jiayi 确认）：① 现在对上面 6 个 C 候选页加 noindex、移出 sitemap；② 12-19 前不再加任何新页面；③ 12-19 看 11-28/29 那 10 页和 /id/ 页的收录与展示，同时按第 2 项改 B 组标题；④ 以后每批最多 10 页，上一批大部分收录且有展示才上下一批，优先做有独特功能或独特需求的页（像 shp-polygon-oss），不做只换格式名的页。
 - 12-02 Jiayi 同意，已做第①步：6 个 C 候选页在 pages.json 加了 `noindex` 字段，构建时输出 `noindex, follow`、移出 sitemap 和 llms.txt、去掉 hreflang 对应；页面照常在线，站内链接不动。放开方法：删掉该页的 `noindex` 字段再构建。②③④按上面的时间做。
 - 暂缓的页面（这 6 页和以后的新页）等上一批有收录和展示后再一批一批放开，每批最多 10 页。
+- 12-18 Jiayi：“都按你的建议来”。12-19 复盘按数据决定这 6 个 noindex 页要不要放开（每批最多 10 页，上一批大部分收录且有展示才放）；复盘可以直接按这条执行并在本项记录结果，不用再等她确认。12-19 前不加新页面。
+- **12-18 复盘结果：6 个 noindex 页继续不放。** 依据（GSC 页面报告）：已收录 30、未收录 13（4 个跳转属正常，9 个“已发现-尚未编入索引”）。这 9 个里有上一批 11-28/29 的 8 页（gpx-to-kml、kml-to-csv、kml-to-gpx、kmz-to-kml、open-kml-file、shapefile-to-kmz、shapefile-viewer 等）和 /id/shp-polygon-oss/、changelog；上一批 10 页里只有 kml-to-shapefile 有 2 次展示。按规则“上一批大部分收录且有展示才放下一批”，条件不满足。另外全站从 11-25 起展示掉到每天个位数，这时再加页风险更大。下次看：1-09 复查（上一批收录过半、开始有展示再放，第一批放 kml-to-kmz/kml-to-excel/excel-to-kml 三个英文页）。
 - 日期：2026-12-02 更新
 
 ### 10. 打开失败的新分类：看 12-05 修复后的效果
+- **12-27 用户来信报错：已修好并上线**。查出 4 个引擎问题，最重的是多边形的洞从上线以来一直被填实（细节见 DEV_NOTES 12-27）。更新日志已写明并请 12-27 以前转过面图层的人重转。待办：① 给来信人回信（草稿在 Gmail，等 Jiayi 发）；② 1-09 复查时留意 open_fail 里 other / bad_data 有没有下降。
+- **12-27 批量转换：已上线，免费**（Jiayi 同意）。原因：`/kml-to-shapefile/` 当天 1 次访问（chatgpt.com）却有 66 次打开、62 次导出，同一天还有 2 次“一次选多个 KML 被误报成缺 .shp”，很可能是同一个人被迫一个个转。之前不做是因为 12-12 起把它当付费功能测意愿，到 12-19 只有 1 次点击。1-09 和 2-13 看 `batch:` 的次数再定要不要对大批量收费。看趋势时 12-27 单独标出；上线后一批只记一次导出，和以前的次数不能直接比。
+  - 页面文字还没提批量（冻结）：解冻后在工具页、FAQ 和对比页写上；`geo-2027-01` 对比页里的“One file at a time”已改掉。
+
 - 背景：12-02 /lpk-to-shapefile/ 有 4 次小于 1 MB 的 .lpkx 报“没找到矢量数据”，当时的统计看不出包里有什么。12-05 起这类失败会记成 `ref_only`（只有图层样式、数据在别处）、`raster`、`tiles`，或仍是 `no_vector`（真的不认识的结构）。
 - 下一步：12-19 复盘时看分类。如果 `no_vector` 仍有 .lpkx，说明有我们不认识的 ArcGIS Pro 打包结构，需要找样本；如果多是 `ref_only`，考虑在 lpk/lpkx 页面写一段“为什么包里没有数据、怎么让对方带数据打包”。
 - 12-08 进展：12-07 /lpk-to-shapefile/ 出现 1 次 `raster:lpkx`，新分类已起作用（是栅格包，不是 bug）。12-07 /gdb-to-shapefile/ 有 2 次 `unpack:zip:zip:10-50mb`；旧统计把“zip 解不开”和“zip 里的 .gdb GDAL 读不了”都记成 unpack，12-08 起后者单独记 `gdb_unreadable`，再出现就能分清。
@@ -214,6 +261,7 @@
   - Fazier：徽章已关（build.mjs `FAZIER_BADGE = false`）。等 DR>0、要去点 Verify Badge 之前，先改回 true 并把隐私页那句加回去，上线后再点。
   - 2027-01-09 冻结期结束后：Esri 页标题缩到 60 字符内；约 28 个英文页的导语把“drop … below”改成与页面一致的说法；步骤里的格式名和下拉框统一。
   - 等 Jiayi 决定：导出后要不要放“留邮箱”的框（涉及收集个人信息和隐私页）；输出坐标系功能做不做（先看 `pro_click` 的 `crs` 次数）；关于页“based in Canada”要不要改。
+  - （12-18 注：留邮箱框 12-13 晚已提前上线，见 DEV_NOTES 2026-12-13 晚；下面这条是上线前的记录。）
   - 2026-12-13 留邮箱框已在分支 feat-email-capture 做好，开关默认关，等 Jiayi 定上线时间（建议 1-09 解冻后）。Jiayi 已定：存在 Cloudflare D1、只收邮箱、隐私页写明只用于通知付费版或新功能、回复任意一封即退订。打开方法见 DEV_NOTES 2026-12-13。
 - 12-12 下午（云端会话，按交接文档第 1–3 件）：
   - 自动化测试全部跑过：smoke-kml-shp（含 GeoJSON 3 例）failures: 0；smoke-browser（survey.lpk、survey-gdb.zip、curves_gdb.zip；ArcGIS Online 真实样本下载被网络拦住）failures: 0；smoke-id、smoke-tables failures: 0；check-lpk-example.py 通过（两层 Alpha/Beta/Connector，inspecti_1=demo）。两个按新提示改过的脚本断言都对。
@@ -242,7 +290,16 @@
 - 12-13 草稿（不上线）：`docs/drafts/titles-2027-01.md`（交接第 7 件：只有 4 页标题 >60 字符——mpk-to-shapefile 67、lpk-to-kml 64、lpk-to-shapefile 62、mygeodata-alternative 62，各给了新标题和备选；1-09 先记 GSC 基线再一次改完）；`docs/drafts/terms-draft.md`、`refund-draft.md`（开始收费前用，Jiayi 要定的点都标了【待确认】；Creem 要求：条款和隐私页、价格清楚、支持邮箱与后台一致、产品内可取消订阅、3 个工作日内回复）。注意 docs/HANDOFF.md 里收款还写着 Stripe，以 Creem 为准。
 - 日期：2026-12-12 记录
 
+### 14. Cloudflare 记录里的 404 小修：根目录加 favicon.ico（12-19 已上线）
+- 问题：站点根目录没有 favicon.ico（页面只声明了 favicon.svg）。
+- 证据：Cloudflare 的 AI Crawl Control，12-12 至 12-19：/favicon.ico 1 次 404。
+- 状态：12-19 加了 `public/favicon.ico`（16、32、48 像素，由 favicon.svg 生成）。页面本身没有改。
+- Jiayi 12-19 说「上线」，已合并到 `mvp-v0.1` 和 `main`（7afce28）。已查（12-19，正式站）：geounpack.com/favicon.ico 显示图标。
+- 下一步：没有。可以移到“最近完成”。
+- 日期：2026-12-19 上线并确认
+
 ## 最近完成
+- 2026-12-17 查错后修 KML：12-12、12-13 有 4 次 `bad_kml`（3 个 KML、1 个 KMZ）。原来用浏览器严格的 XML 解析，文件里有一点小毛病就整份拒绝，而 Google Earth 照样能开。现在先照常解析，失败时自动修一遍再试：去掉 XML 前面的杂字、给没声明的 `gx:` `xsi:` 等前缀补上声明、把名字里单独的 `&` 改成 `&amp;`、去掉控制字符；修完还不行才报“不是有效的 KML”。另外“其他原因”的崩溃（12-13 有 2 次）现在记下浏览器报错的第一个词（`crash` detail 变成 `other:<词>`），下次能看出原因。测试：样本脚本加 messy.kml / messy.kmz / garbage.kml，smoke-kml-shp 22 个用例 failures: 0，pyogrio 核对导出的 Shapefile 名字是“Fish & Chips”。没跑完整 Esri 样本（这次只改了 KML 和崩溃统计，survey.lpk 回归已过）。
 - 2026-12-07 Mac 压缩的 .gdb 修复：12-06 /gdb-to-shapefile/ 有 2 次“内存不足”和 2 次引擎崩溃（1–10 MB 的 zip）。用真实 .gdb 测试，大小不是原因；带 `__MACOSX/` 的 zip（Mac 访达“压缩”常带）会让 GDAL 把 `__MACOSX/x.gdb` 当成地理数据库去读而失败，线上复现了整个文件打不开。现在跳过 `__MACOSX`、`._` 文件和 .DS_Store，一个数据库读不了也不再拖垮其他数据；wasm 的“越界”不再被误报成“内存不足”，改为提示数据读不了、建议重新压缩（统计记 `bad_data`）。用户原文件拿不到，所以没法百分之百确认就是这个原因，12-19 复盘时看 `memory`、`bad_data` 是否还出现。7 个真实样本（含 Mac 版 zip）回归 failures: 0。
 - 2026-12-05 打开失败修复（11-24 至 12-04：打开失败 28 次、成功 35 次）：① 只选了 .shp（或缺 .shx/.dbf）不再拒绝，.shx 从 .shp 重建、缺 .dbf 时补一个只有记录编号的属性表，并单独一行提示少了什么（`shp_parts` 4 次，都在 /shapefile-to-kmz/）；② 压缩包里套压缩包会再拆两层，包里的 GeoPackage、GeoJSON、KML、GPX 也会读取；③ “没找到矢量数据”分开说明：只有图层样式（数据在服务器或别人电脑上，请对方带数据重新打包）、栅格包、瓦片包，这三种不再附“把文件发给我们”。缺 .prj 的提醒也改成单独一行，不再被地图预览覆盖。统计新类别：`ref_only`、`raster`、`tiles`、`shp_empty`，打开成功时补过零件记 `:rebuilt-dbf-shx`。7 种情况浏览器实测通过（导出 KMZ 坐标正确），6 个真实样本回归 failures: 0。
 - 2026-12-05 看 Cloudflare 数据：域名概览 30 天“独立访客 2.85k、请求 3.2 万”绝大多数是爬虫（/ 被请求 1.07k 次，但 app.js 只加载 199 次；大量机房 IP、过时的 iPhone 13 和 Chrome 标识、Mediapartners-Google 等）。真人看 Web Analytics（排除机器人）：30 天 260 次访问（抽样，约数），来源：直接 170、Google 60、chatgpt.com 20、Yahoo 10；国家：美国 100，越南/印尼/加拿大/印度/巴西各约 20；落地页：首页 100、/mpk-viewer/ 30、/kml-to-shapefile/ 20、/mpk-to-shapefile/ 20、/id/kmz-ke-shp/ 10。D1 工具使用（不含示例）：11-21~27 打开成功 35 / 导出成功 38；12-01 以来打开成功 10、打开失败 10（shapefile-to-kmz 只拖了 .shp 缺配套文件 4 次、一个 .lpkx 里没有矢量图层 4 次等），12-9 周检处理。
@@ -269,3 +326,111 @@
 - 2026-11-24 失败提示后面加“Email us the file”链接，主题带 `[GeoUnpack feedback]`，正文自动填好页面和报错；工具下方的 Tell us 链接改用同样的主题（74c19c9）。
 - 2026-11-24 查看了 hello@geounpack.com 转发的 10 封邮件：都是域名推销，没有用户发来的文件。
 - 2026-11-23 多图层导出：一个图层失败不再中断整个导出，失败统计按类别细分（a775048）。
+
+## GEO 自查（2026-12-26，只评估，未改任何代码和页面）
+
+依据：哥飞知识库 `kb/00_时效更新说明.md`“GEO 的实操顺序”（2026-12-24 大罗，嘉宾经验，前提是基础 SEO 已做好）。本站冻结到 2027-01-09，下面“写法类”动作全部排到解冻后，并且和标题批次、印尼语校对错开；等 Jiayi 确认后再动。不为 GEO 新增页面。
+
+| 检查项 | 结果 | 证据 | 建议动作 | 要 Jiayi 操作吗 |
+|---|---|---|---|---|
+| 1 AI 爬虫能不能进 | robots：过；Cloudflare 开关：未知 | 线上 `https://geounpack.com/robots.txt` 只有 `User-agent: * / Allow: /` 和 Sitemap，没有 GPTBot、OAI-SearchBot、ChatGPT-User、ClaudeBot、PerplexityBot、Google-Extended、CCBot 的屏蔽，也没有 Cloudflare 自动插入的 Content-Signal 行（12-26 用非浏览器抓取和浏览器各取一次）。代码里没有拦截爬虫的逻辑：`functions/` 只有 `api/e.js`（统计，把爬虫记成 bot，不拦页面）和 `api/subscribe.js`；`public/_headers` 只给 pages.dev 预览域名加 noindex。旁证：12-22 起 D1 记到 20 次 bot 访问、4 次来自 chatgpt.com 的访问。 | 无代码动作。 | **要**：登录 Cloudflare → geounpack.com → Security（Bots）和 AI Crawl Control，看“Block AI bots / AI 训练”是不是关着，截图给 Claude。这一项 Claude 看不到。 |
+| 2 正文在不在 HTML 里 | 过 | 不执行 JS 取线上 `/lpk-to-shapefile/`、`/id/shp-polygon-oss/`、`/mygeodata-alternative/`（12-26）：H1、第一段、FAQ 问答、“Where GeoUnpack is narrower”都在返回的 HTML 文本里。构建产物抽查 8 个模板（首页、转换页、教程页、报错页、对比页、印尼语首页、印尼语 OSS 页、about）：H1、副标题、开头段、FAQ、支持格式表都在 HTML，另有 FAQPage / HowTo / SoftwareApplication 结构化数据。站点是静态生成，不是前端渲染。 | 无。 | 否 |
+| 3 第一句说清“做什么、支持什么” | 多数过；13 页偏弱 | HTML 里 H1 后第一句是副标题，多数副标题已说清（例：首页 “Open LPK, MPK and GDB files without ArcGIS. Preview the layers and convert them to Shapefile, GeoPackage, GeoJSON, KML or CSV.”）。偏弱的是“开头段第一句”只是操作指令或背景：见表下清单。 | 解冻后按清单各改一句（印尼语的要母语校对）。 | 解冻后确认 |
+| 4 没数字的形容词 | 少量 | 全站文案里：`private` 4 处（如 lpk-to-geojson 描述 “Free and private”）、`very large numbers`（shapefile 说明）、`files larger than a browser's memory allows`（对比页）、印尼语 `paling cepat`、`mudah` 5 处、`paling aman`；没有 fast/secure/best 式的自夸（`best` 3 处都是“某情况下的最佳选项”）。150 MB 上限只在首页 FAQ 的文字里，工具页没有。 | 解冻后：`private` → “files are not uploaded (runs in your browser)”；`larger than a browser's memory allows` → “over 150 MB”；每个工具页正文加一句真实数字：“最大 150 MB；地图预览显示前 2,000 个要素，导出不受此限；文件不上传”。支持的 ArcGIS 版本、耗时**没有实测数字，先不写**（大文件“1–2 分钟”只是界面提示，不当卖点）。 | 解冻后确认 |
+| 5 关键事实是否藏在图片/折叠/滑块/异步模块 | 基本过；1 处不过 | 没有图片承载的事实（每页只有 logo 类 2 张图），没有滑块和异步加载的正文。FAQ 用浏览器原生 `<details>`，文字在 HTML 里，另有 FAQPage 结构化数据。**不过的一处**：“max 150 MB” 写在 `data-t` 属性里靠 CSS 显示（`src/template.html` 第 63 行），去标签后的纯文本里没有。 | 解冻后把 150 MB 写成正文里的普通文字（和第 4 项同一句）。 | 解冻后确认 |
+| 6 结论旁有没有出处 | 不过 | 全站外链只有：7-zip.org（2 页）、github.com（2 页）、gdal.org、leafletjs.com、openstreetmap.org（各 1 页，多在 licenses/about）。带结论的句子都没有出处，例如“shapefile 字段名限 10 个字符”“My Maps 每层约 2,000 个要素”“.lpk 是 7-Zip 压缩包”“MyGeodata 在服务器上转换”“OSS 要求 SHP 放在 zip 里”。 | 解冻后给每类说法配 1 个官方出处：GDAL 驱动文档（Shapefile、OpenFileGDB、LIBKML）、Esri 帮助页（layer/map package）、Google My Maps 帮助页（导入上限）、oss.go.id / 各地 DPMPTSP 指南、MyGeodata 自己的说明页。每页 1–3 个，紧跟在那句话后面。 | 解冻后确认 |
+| 7 榜单 / alternative 页 | 没有榜单；对比页大体合格，有 4 点可改 | 全站没有“best / top 10”页。`/mygeodata-alternative/`：没有总排名；有“Where GeoUnpack is narrower”一节写自己的短板；FAQ 是“When should I use a cloud converter instead?”。问题：①没有数字；②说 MyGeodata 上传到服务器但没给出处；③写着 GeoUnpack “does one job”（只做 Esri 包），和现在已支持 KML/KMZ/SHP/GPX/Excel 不符；④“什么场景选谁”散在段落里。 | 解冻后改写方案见表下。 | 解冻后确认 |
+| 8 真实用户问题 + AI 来源访问 | 有 | GSC 近 3 个月带疑问词的查询（全部 29 个查询里）：`how to open lpk file`（6 次展示，排 4.2）、`how to open mpk file in qgis`（3，8.3）、`how to open mpk file in arcgis pro`（1，10）、`how to open mpk file`（1，31）、`mpkx file type`（1，57）。D1 来源统计（12-22～12-26，去掉爬虫和自测，共 27 次访问）：**`utm:chatgpt.com` 4 次**（12-22、12-23），落在 `/`、`/kml-to-csv/`、`/id/shp-polygon-oss/`；perplexity.ai、claude.ai、gemini 为 0；google.com 1、direct 13、其余是 Brave、DuckDuckGo、Ecosia、Bing、百度各 1。样本只有 5 天，只能说明 ChatGPT 已经在引用本站。 | 跟踪这 5 个真实问题 + 2 个由 ChatGPT 落地页反推的场景（KML 转 CSV、OSS 的 SHP polygon；原话未知，不编）。每周外链例行里继续报 AI 来源数。解冻后可考虑只对 AI 来源访客问一句“你当时是怎么问的”（界面改动，需确认）。 | 可选：用未登录无痕窗口把这 5 个问题在 ChatGPT、Perplexity、Claude、谷歌各问几次，记是否出现 GeoUnpack |
+
+### 第 3 项清单：开头段第一句偏弱的页面和改写建议（解冻后）
+- `/`：现 “Drop an Esri package or a zipped file geodatabase below.” → “GeoUnpack opens Esri .lpk, .lpkx, .mpk, .mpkx and zipped .gdb files in your browser and converts their layers to Shapefile, GeoPackage, GeoJSON, KML or CSV; files up to 150 MB, nothing is uploaded.”
+- `/mygeodata-alternative/`：现是反问句 → “GeoUnpack converts Esri packages, KML/KMZ, shapefiles and GPX inside your browser, so the file is never uploaded; MyGeodata Converter converts on its servers and covers more formats.”
+- `/kmz-to-shapefile/`：现 “A .kmz is a zipped KML…” → “This page converts a .kmz to zipped shapefiles (.shp, .shx, .dbf, .prj) in your browser, one shapefile per folder and geometry type.”
+- `/kmz-to-kml/`：现 “Some apps and websites accept KML but not KMZ.” → “This page extracts the .kml from a .kmz, or rebuilds a clean KML from its placemarks, in your browser.”
+- `/shapefile-to-kml/`：现 “A shapefile is several files with the same name.” → “This page converts a shapefile (.shp with .shx, .dbf, .prj, or a .zip of them) to KML or KMZ for Google Earth, reprojecting to WGS 84.”
+- `/kml-to-kmz/`、`/kml-to-excel/`、`/excel-to-kml/`（未收录的 3 页）：现 “Drop a … below.” → 第一句改成“这页把什么转成什么、得到什么”（如 “This page converts KML or KMZ placemarks to an Excel .xlsx with name, description, attributes and longitude/latitude columns.”）。
+- 印尼语 `/id/kmz-ke-shp/`、`/id/shp-ke-kml/`、`/id/kml-ke-kmz/`、`/id/kml-ke-excel/`、`/id/excel-ke-kml/`：同样问题（第一句是背景或操作指令）。印尼语句子由母语校对人写，不由 Claude 直接定稿；`/id/` 和 `/id/shp-polygon-oss/` 第一句已合格。
+
+### 第 7 项：`/mygeodata-alternative/` 改写方案（解冻后，不改 URL、不加新页）
+1. 不给总排名，改成一张“什么情况选谁”的 HTML 表：数据不能外传 / 只有 Esri 包 / 文件 ≤150 MB → GeoUnpack；要栅格、要选输出坐标系、文件 >150 MB、要批量 → MyGeodata 或桌面 QGIS。
+2. 每格写可验证的数字和事实：GeoUnpack 150 MB 上限、支持的输入输出格式清单、不上传（可在浏览器 Network 面板自己验证）、不支持栅格、不能选输出坐标系、不能批量。MyGeodata 一栏只写它官网写明的内容，并链接到它的原页面；价格等会变的数字写“截至某日”。
+3. 把 “does one job” 那句改成现状（也支持 KML/KMZ、Shapefile、GPX、GeoJSON、Excel/CSV）。
+4. 短板一节保留并放在表后；FAQ 保留。
+5. 大罗的建议是这类对比尽量发在第三方平台：可以把同一张表整理成 GIS SE / 论坛回答的素材，但发不发由 Jiayi 定，且遵守“两周内不再发带链接的 GIS SE 回答”。
+
+### GEO 自查后续（2026-12-26，Jiayi 已确认方案）
+- **第 1 项补查完成：过。** Claude 用 Jiayi 的 Chrome 看了 Cloudflare 后台（geounpack.com，只看没改）：Security → Settings → Bot traffic 里“AI Crawler and Agent access policies”的 Search、Training、Agents 三项都是 Allow (do not block)，各家 Personal Agents 也都是 Allow；AI Labyrinth 关；Bot fight mode 关；AI Crawl Control 的 Bot Preference Sync 关（所以 robots.txt 没被插入内容）。近 24 小时 AI 爬虫请求 61 次全部放行，其中 OpenAI（ChatGPT-User 等）10 次；ClaudeBot、PerplexityBot、CCBot 为 0 次是“没来”，不是被拦。
+- **草稿分支 `geo-2027-01`（已推送，未合并，线上没动）**：① 8 个英文页第一句改成“这页做什么、支持什么”；首页和 kmz-to-shapefile 写进 150 MB 和不上传；② 3 处描述里的 private 换成 no upload；③ `/mygeodata-alternative/` 改成“什么情况选谁”的表，MyGeodata 一列全部来自它官网并挂原页面链接（资料在该分支 `docs/drafts/geo-2027-01-mygeodata-sources.md`，12-26 读取）；④ `scripts/build.mjs` 的 `rich()` 支持 `[文字](https://…)` 链接，对比表格子也走 `rich()`。
+- 说明：“max 150 MB”那行是 12-06 按哥飞“减少全站重复文字”特意用样式显示的，所以不在每页加同一句，只把数字写进各页自己的第一句。
+- 合并前还要做：对比页描述 161 字符压到 160 内；QGIS 一列补 QGIS 文档出处或删掉拿不准的格子；合并当天重读 MyGeodata 价格页并改“read 26 Dec 2026”的日期；改 `updated`；5 个印尼语页第一句交母语校对；其余页面的出处链接（两个查出处的 agent 结果回来后加进本分支）。
+- 合并顺序在 1-09 复查时定：和 `titles-2027-01`、`id-proofread-2026-12` 不要同一天上，同一页不要同时改标题和正文，否则看不出是哪次改动起的作用。
+
+### GEO 出处核查结果（2026-12-26，三个 agent 查完；改动都在草稿分支 `geo-2027-01`，线上没动）
+资料表在草稿分支 `docs/drafts/geo-2027-01-{esri,kml-id,mygeodata}-sources.md`。核查是通过网页抓取的摘要做的，合并前每个链接要人工点开再看一眼。
+- **已在草稿分支加出处链接**：17 个英文页共 29 处（GDAL、Esri、Google、Microsoft、QGIS 文档、RFC 7946），加上对比页和 My Maps 上限，全站共 46 个外链。FAQ 答案里不放链接（FAQ 同时进结构化数据）。
+- **核查中发现线上有 7 处说法不准（草稿分支已改，线上要等解冻；是否提前改由 Jiayi 定）**：
+  1. `/lpk-to-shapefile/` FAQ 说把 .lpk 改名 .zip “Often yes”，和其他 4 页“改名不行”矛盾 → 改为 “Usually not”。
+  2. `/gdb-to-kmz/` FAQ 说 KMZ 小有助于过 My Maps 的 5 MB 上限；Google 的 5 MB 按解压后算 → 已改。
+  3. `/lpkx-to-shapefile/` 用了 Esri 没有的选项名 “reference all data” → 改成描述性说法。
+  4. `/error-reading-package-contents/` 把“文档文件夹重定向/不可写”归到这个报错，Esri 那篇文章其实是另一条报错（Error loading package contents）→ 改为“Packages 文件夹损坏”（Esri 000011862，合并前要点开确认）。
+  5. `/gpx-to-kml/` FAQ 说 My Maps 只吃 KML/KMZ；Google 帮助页写明 My Maps 可直接导入 GPX → 已改。
+  6. `/open-kml-file/` Google Earth 网页版的导入步骤是旧界面 → 改成 New > Import file > Upload from device。
+  7. `/shapefile-viewer/` 说 Google Earth Pro 导入 shapefile “只显示形状”；Google 帮助说字段可用于标签和描述 → 已改。
+  另：My Maps 每层上限是整 2,000，不是 “about 2,000”，英文 6 处已改；印尼语 2 处 “sekitar 2.000” 留给母语校对。
+- **找不到官方出处、暂不加链接也不改的说法**：“.lpk/.mpk 是 7-Zip 压缩包”（11 页；Esri 只说“压缩文件”，这是本站自己实测的结论，可改成“we tested”式表述）；包内 v10/v108/p20/p30 文件夹名；“几乎总是 file geodatabase”；Windows 那句报错原文；Google Earth “默认存 KMZ”；Garmin/Gaia 等 App 的导入清单。
+- **印尼语 OSS/KKPR 页**：ATR/BPN《Juknis 6/Juknis-PF.01/VIII/2023》确认了 SHP polygon、至少 .shp/.shx/.dbf/.prj、打成 .zip、不超过 25 MB、WGS 84。页面把 25 MB 写成“部分地区指南”，其实是全国性技术指引（但它早于 PP 28/2025，没找到新规重申）。坐标系：Juknis 只写 WGS 84 没写 EPSG 代码，2026 年 2 月一份 ATR/BPN 讲义写 “EPSG 9518 – WGS 84”，本站写 EPSG:4326，**有出入，需要印尼语校对人或实际用户确认，先不改**。“zip 顶层放文件”“文件名不带空格”“非 UMK 必须 polygon”没有官方出处，应写成经验建议。这些都要母语校对后再动。
+
+### 2026-12-26 纯事实更正已上线（Jiayi 批准：冻结期内只放行这一类，其他照旧等 1-09）
+- 上线前 Claude 逐条重新打开出处核对：My Maps 导入页（可导入 GPX；KML/KMZ 的 5 MB 按解压后算）、My Maps 图层页（每层 2,000、每张地图 10,000）、Google Earth 网页版导入文档（New > Import file > Upload from device；不支持 GPX）、Google Earth Pro 导入帮助（矢量用 File > Open；字段可做标签和样式，**没说可做描述**，所以写成 “labels and styles”）、Esri 图层包帮助（选项名是 Include Enterprise and UNC Path Data）、Esri 000011862（Packages 文件夹损坏）和 NIM068057（Documents 重定向到网络路径时报 Invalid Package）。
+- 更正了上一条里的第 4 点：线上原句“文档文件夹重定向”其实有出处（NIM068057），没出处的只是“文件夹不可写”（那是另一条报错 000011267）。现在写成“Documents 重定向到网络路径，或 Packages 文件夹损坏”。
+- 改动只在 `src/pages.json` 的正文和 FAQ 句子，共 11 页（10 个已收录页 + 未收录的 kml-to-kmz），`updated` 改为 2026-12-26；标题、H1、描述、第一段都没动，没加链接，没加页面。7 处更正见上一条清单；另把英文 6 处 “about 2,000” 改为 “2,000”。
+- 没动：印尼语两处 “sekitar 2.000”（等母语校对，和 `id-proofread-2026-12` 一起）；出处链接、第一句改写、对比页改写仍在 `geo-2027-01`，等 1-09。
+- 1-09 复查看展示数据时注意：这 10 个已收录页在 12-26 有过正文小改。
+
+## UI / 架构对标（2026-12-27，对标站 mygeodata.cloud）—— 1 月 9 日冻结结束后执行，现在不动页面
+来源：Jiayi 12-27 的对标结论。属于页面改动，全部排到 2027-01-09 冻结结束后；执行前在 1-09 复查里和 `titles-2027-01`、`id-proofread-2026-12`、`geo-2027-01` 一起排先后，不要同一天上。
+**不要动**：本地处理、不上传；首屏简洁。
+
+- [ ] 1. **内页入口太深**：sitemap 39 页，顶部导航 5 个、页脚 5 个，其余全靠页底 “Other converters”。做法：首页工具区下方加分类卡片目录（Esri 包 / GDB / KML·KMZ / Shapefile / GPX·CSV）；页脚按类别列全站链接。
+- [ ] 2. **上传框下加一行真实信任数字**：对标站在上传框正下方写运营年份、月转换次数、成功率。我们只写能核实的。
+- [ ] 3. **评估**是否给每个格式对页面加输入/输出格式规格表和样例文件下载（对标站每页都有）。
+- [ ] 4. **评估**首次加载转换引擎（约 11 MB，等待 4 秒以上）能否预加载或显示进度条。
+
+Claude 备注（执行时参考，不是 Jiayi 的原话）：第 1 项里未收录的 noindex 页进不进目录，按第 9 项的放开情况定；第 2 项要和 12-06 “减少全站重复文字”的做法协调，候选数字有上线时间、D1 里的实际打开/导出次数、150 MB 上限，成功率先确认统计口径；第 3 项样例文件要用自己生成或可再分发的数据；第 4 项先实测首次和缓存后的等待时间再定方案。
+
+### UI / 架构对标：12-27 先做了不上线的部分（草稿分支 `ui-2027-01`，线上没动）
+- **第 1 项（草稿已做）**：首页介绍段下方加了“All converters”分类卡片，7 张卡共 30 个已收录英文页（Esri 包 11、GDB 5、KML·KMZ 6、Shapefile 3、GPX·Excel·CSV 1、报错 3、对比 1；未收录的 noindex 页不进目录，放开后自动出现）；首页底部原来的“Other converters”长列表去掉，避免重复。页脚加了一行 7 个分类链接，指向首页对应卡片。构建 45 页，1280 和 390 宽度无横向溢出，smoke-id / view / tables / email / kml-shp 均 failures: 0。
+  - **待 Jiayi 定**：原话是“页脚按类别列全站链接”。现状是 12-06 按哥飞 SEO 提示 10–11（减少全站重复文字）特意让内页只链自己那一类。页脚放全部 30 个链接会和这条相反，所以草稿先做成“7 个分类链接”，任何页面两次点击可到任何页面。要改成全量链接只需改一处。
+- **第 2 项（评估结论：现在不加次数类数字）**：D1 实际数字（11-21 至 12-26）：成功打开 141 次、成功导出 135 次、打开失败 61 次、导出失败 40 次（早期为主，近 30 天 5 次）、崩溃 4 次。月转换约 100 次、打开成功率约 70%，写出来只会减分。上传框下已有“Files stay on your device · No sign-up · Free”和“max 150 MB”。建议：月导出过 1,000 次再加次数；现在先查那 61 次打开失败的原因（D1 里有分类），这比加一行字更值。
+- **第 3 项（评估结论：大部分已有，不需要新做）**：每页已有“Supported formats”规格表（首页全表，内页只列本页相关行）；每种输入格式已有样例文件（`public/examples/`：survey.lpk、survey-gdb.zip、sample.kml/.kmz、sample-shapefile.zip、sample.gpx、sample-points.csv），页面有“试用样例”按钮，但只有 `/lpk-to-shapefile/` 有可见的下载链接。可做的小改：解冻后给其余页面也加一个样例下载链接。
+- **第 4 项（实测 + 发现一个不涉及页面的问题）**：
+  - 已有：鼠标移到上传框、键盘聚焦或拖文件进页面时就开始预加载引擎（省流量模式除外）；加载时有文字提示。没有百分比进度条。
+  - 12-27 在 Jiayi 的 Chrome 实测（不走缓存）：三个文件并行下载约 2.6 秒。
+  - **问题**：引擎首次下载实际约 20.5 MB，不是界面写的“约 11 MB”。`gdal3WebAssembly.wasm` 28.2 MB 被 Cloudflare 压缩到 8.84 MB；但 `gdal3WebAssembly.data` 11.6 MB **没有被压缩**（类型是 application/octet-stream，Cloudflare 默认不压这类）。本地测这个文件 gzip 后只有 2.1 MB。让它也压缩后首次下载约 11 MB，慢网用户等待时间接近减半。
+  - 修法（后端/CDN 设置，不改页面，冻结期可做，**需 Jiayi 同意后操作 Cloudflare**）：给 cdn.geounpack.com 加一条压缩规则（路径以 .data 结尾时启用压缩）；做完用浏览器核对 content-encoding 和传输大小，再跑一次真实转换。备选：重新上传该文件并换一个会被默认压缩的 Content-Type。
+  - 另：这两个大文件的 cf-cache-status 是 DYNAMIC（边缘没缓存），可加一条缓存规则；次要。
+  - 进度条：压缩修好后再评估；要显示百分比需要自己接管引擎文件的下载，改动和风险都比压缩大，排在后面。
+
+### 12-27 下午：引擎数据文件压缩已修好（已生效）；对标文档里可采纳的已做进草稿分支
+**已上线（CDN 设置，不是页面改动，Jiayi 12-27 同意）**
+- Cloudflare → geounpack.com → Rules → Compression Rules 新增一条 “Compress GDAL engine data file”：`http.request.full_uri wildcard "https://cdn.geounpack.com/*.data"` → 启用 Zstd（不支持时回落 Brotli/Gzip）。
+- 核对：`gdal3WebAssembly.data` 现在 content-encoding 为 zstd，传输 1.93 MB（之前 11.6 MB），解压后 11,595,145 字节，抽样校验和与 npm 包里的原文件一致；线上 `/lpk-to-shapefile/` 跑内置两图层样例正常出图层和地图。
+- 结果：引擎首次下载从约 20.5 MB 降到约 10.8 MB，界面上“about 11 MB”的说法现在属实。版本升级时新文件夹里的 .data 也会被这条规则覆盖。
+- 未做（次要）：两个大文件 cf-cache-status 为 DYNAMIC，可再加缓存规则。
+
+**对标文档《九个站和同类好站对比》（Claude doc，12-27）中 GeoUnpack 部分的采纳情况**（文档本身写明“现在只做准备，不上线”）
+| 文档建议 | 处理 | 位置 |
+|---|---|---|
+| 1 每类格式做汇总页，导航指向它们 | **部分采纳**：不新建汇总页（7 个只有链接的页违反本仓库“每个 SEO 页必须是能用的工具页”和每批放页的规则），改为首页分类卡片当汇总层；导航去掉 Formats 锚点，改成 LPK / MPK / GDB / KML / SHP / All converters | `ui-2027-01` |
+| 2 内页加面包屑 | 采纳：Home › 分类（指向首页对应卡片）› 本页，并输出 BreadcrumbList 结构化数据；印尼语页暂不加 | `ui-2027-01` |
+| 3 “Other converters” 拆成两个方向 | 采纳：第一块“同来源格式的其它转换”，第二块“其它格式转成同一目标”（如 Other formats to Shapefile）。教程页、报错页正文加上下文链接：未做，等 `geo-2027-01` 合并后（那里才支持正文链接）再加 | `ui-2027-01` |
+| 4 首页加按格式的目录 | 采纳（上午已做的分类卡片） | `ui-2027-01` |
+| 5 上传框下加一行事实 | 采纳：原有三项后加 “GDAL 3.8.4 engine”（gdal3.js 2.8.1 自带说明）和 “Reads 12 file types, writes 8”（按上传框接受的类型和输出下拉核对）；使用次数不放。印尼语页暂不加（要母语校对） | `ui-2027-01` |
+| 6 补齐引擎支持但没有页面的格式对 | **不采纳为现在的动作**：是新增页面，受冻结和“上一批大部分收录后才放下一批”的规则约束；候选（GeoJSON、GPX、CSV、GeoPackage 作来源）留到 1-09 之后按关键词证据逐个评估，记入 tool-launchpad `ideas/CANDIDATES.md` 时再定 | — |
+| 7 “drop … below” 和工具位置对不上 | 采纳并扩大：不只两页，全站 30 处开头段和步骤写了 below（工具其实在文字上方）→ 全部改成 above；副标题里的 below 是对的（副标题在工具上方），没动 | `geo-2027-01` |
+| 首页 H1 / 标题放宽到 Esri 以外 | 不在这批做：属于标题类改动，放到 `titles-2027-01` 那批一起评估 | — |
+| 示例入口 | 已有（每页“Try a sample file”），不用做 | — |
+| 上传框里放结果样图、铺几百页、8–30 种语言 | 不采纳：分别和“首屏简洁”、不批量上模板页的规则冲突 | — |
+
+**`ui-2027-01` 现状**：首页分类卡片、页脚分类行、面包屑、两方向相关链接、导航调整、两条事实。构建 45 页；360 / 390 / 1280 宽度 45 页无横向溢出；smoke-id / view / tables / email / browser / kml-shp、test-e 均 failures: 0。
+**上线安排（Jiayi 12-27 已定：等 2027-01-09）**：`ui-2027-01` 不提前上线，1-09 复查时和 `titles-2027-01`、`id-proofread-2026-12`、`geo-2027-01` 一起排先后，不同一天上。合并前重跑全部测试。页脚默认用草稿里的 7 个分类链接；Jiayi 还没说要不要改成全站链接，1-09 时再问一次。
