@@ -212,6 +212,8 @@
     [/^This folder is empty\./, 'Folder ini kosong.'],
     [/^This folder could not be read\. Zip the folder and drop the \.zip instead\./, 'Folder ini tidak bisa dibaca. Kemas folder tersebut dalam file .zip, lalu seret file .zip ke kotak di atas.'],
     [/^Done: (\d+) of (\d+) layers converted\. Check your downloads folder\./, 'Selesai. Berhasil mengonversi $1 dari $2 layer. Periksa folder unduhan Anda.'],
+    [/ This format has no arcs, so arcs were converted to line segments and heights \(Z\) were left out; GeoPackage keeps both\./, ' Format ini tidak mendukung garis lengkung, jadi lengkungan diubah menjadi segmen garis dan nilai ketinggian (Z) tidak disertakan. GeoPackage mempertahankan keduanya.'],
+    [/^Some shapes could not be written in this format and are empty: (.+)\. Try GeoPackage for these layers\./, 'Beberapa objek tidak bisa ditulis dalam format ini sehingga geometrinya kosong: $1. Coba GeoPackage untuk layer tersebut.'],
     [/ Tables without geometry were saved as CSV\./, ' Tabel tanpa geometri disimpan sebagai CSV.'],
     [/^Skipped, because GPX cannot hold polygons: (.+)\. Choose KML or GeoJSON for polygon layers\./, 'Dilewati karena GPX tidak mendukung poligon: $1. Pilih KML atau GeoJSON untuk layer poligon.'],
     [/^Nothing was converted: GPX can only hold points \(waypoints\) and lines \(tracks\), not polygons\. Choose KML or GeoJSON for polygon layers\./, 'Tidak ada yang dikonversi: GPX hanya mendukung titik (waypoint) dan garis (track), bukan poligon. Pilih KML atau GeoJSON untuk layer poligon.'],
@@ -750,6 +752,8 @@
       const usedFolders = new Set();
       const failed = []; // one bad layer must not cost the user all the others
       let okCount = 0;
+      let flattened = false; // arcs with heights had to be written as 2D line segments
+      const lost = []; // layers with shapes the format could not take even so
       let single = null;
       for (const l of sel) {
         const fmt = !l.geometryType ? 'csv' : format === 'kmz' ? 'kml' : format;
@@ -771,6 +775,8 @@
           r.ext = 'kmz';
         }
         okCount++;
+        if (r.flattened) flattened = true;
+        if (r.lost) lost.push(`${l.name} (${r.lost})`);
         // Shapefile names with spaces or brackets break some upload forms (ArcGIS Online, Indonesia's OSS): use underscores
         const nice = format === 'shp' ? niceName(l.name).replace(/[\s()[\]{}&,;'"]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'layer' : niceName(l.name);
         if (r.files.length === 1 && sel.length === 1) {
@@ -829,11 +835,13 @@
       if (format === 'kmz') msg += ' Open the .kmz in Google Earth, or import it into Google My Maps (My Maps accepts up to about 2,000 features per layer).';
       if (format === 'shp') msg += ' Note: Shapefile field names are limited to 10 characters and very large numbers can be truncated; use GeoPackage or GeoJSON if exact values matter.';
       if (format !== 'csv' && sel.some((l) => !l.geometryType && !failed.some((x) => x.l === l))) msg += ' Tables without geometry were saved as CSV.';
+      if (flattened) msg += ' This format has no arcs, so arcs were converted to line segments and heights (Z) were left out; GeoPackage keeps both.';
       if (!isUnlocked && sel.some((l) => l.featureCount > CFG.freeFeatureLimit)) msg += ` The free version exported the first ${CFG.freeFeatureLimit.toLocaleString()} features.`;
       track('export_ok', `${viewingSample ? 'sample:' : ''}${format}:${sel.length > 1 ? 'multi' : 'single'}${broken.length ? ':partial' : skipped.length ? ':skipped' : ''}`);
       // what worked stays green; what was skipped or failed gets its own line
       setStatus(msg, 'ok');
       if (skipNote) exportNote(skipNote, 'warn');
+      if (lost.length) exportNote(`Some shapes could not be written in this format and are empty: ${lost.join(', ')}. Try GeoPackage for these layers.`, 'error');
       if (broken.length) addReportLink('layer', reportDetail, exportNote(failNote, 'error'));
     } catch (err) {
       track('export_fail', `${exportErrKind(err.message)}:${format}:app`);
