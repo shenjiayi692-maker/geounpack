@@ -33,8 +33,8 @@
 | QGIS 官方插件库：LPK/MPK Loader | 开源插件 | 登录后上传，人工审核 | 免费 | 待查 | /open-lpk-in-qgis/（介绍和 README 里） | — | — | 插件已做好，等 Jiayi 登录上传 |
 | TerraLab 博客 “ArcGIS to QGIS” | 教程 | 表单 | 免费 | 待查 | /open-lpk-in-qgis/ | 2026-12-28 已提交 | — | 等回复 |
 | QGIS in Mineral Exploration 手册 | 手册 | GitHub issue | 免费 | 待查 | /open-lpk-in-qgis/ | 2026-12-28 | — | issue #28 已开，等维护者 |
-| Geography Realm（mpkx、lpk 两篇） | 教程 | 邮件 | 免费 | — | /open-lpk-in-qgis/ | — | — | Gmail 草稿，等 Jiayi 同意 |
-| Datawrapper Academy 上传地图页 | 帮助文档 | 邮件 | 免费 | — | /gdb-to-geojson/ | — | — | Gmail 草稿，等 Jiayi 同意 |
+| Geography Realm（mpkx、lpk 两篇） | 教程 | 邮件 | 免费 | — | /open-lpk-in-qgis/ | 2026-12-28 已发 | — | 等回复，不跟进 |
+| Datawrapper Academy 上传地图页 | 帮助文档 | 邮件 | 免费 | — | /gdb-to-geojson/ | 2026-12-28 已发 | — | 等回复，不跟进 |
 | Sedgwick County | 政府页 | 表单 | 免费 | — | / | 之后 | — | 草稿在 resource-outreach-2026-12.md |
 
 ## 待开发的渠道类型（照 MyGeodata 的外链来源，12-08）

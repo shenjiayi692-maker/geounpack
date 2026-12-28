@@ -67,8 +67,9 @@
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
 - **12-28 《九个站还能做的外链》GeoUnpack 一节**（明细：`docs/promotion/geounpack/backlinks-doc-2026-12-28.md`）：
   - 已发：TerraLab 表单、QGIS in Mineral Exploration 手册 issue #28（都是 Jiayi 12-28 自己点的）。
-  - 等 Jiayi：① 登录 plugins.qgis.org，上传 QGIS 插件 LPK/MPK Loader（已做好，Linux/Windows 测试通过）；② 两封 Gmail 草稿（Geography Realm、Datawrapper）同意后发。
-  - 1-08（已设提醒）：GIS SE #198474 起草；看 FileInfo 收没收 SKP Older，收了就交 .lpk/.mpk/.mpkx；看插件审核、issue #28 和 TerraLab 回信；用真实 Esri 包和 macOS 再测插件，通过后去掉“实验版”。
+  - 12-28 Claude 用网页版 Gmail 发出两封（Jiayi 同意）：Geography Realm 14:58、Datawrapper 15:01（曼谷时间），直链，“已发送”里已核对。各只发一次。
+  - QGIS 插件 LPK/MPK Loader 0.1.0：Windows、Linux、macOS 上用 6 个真实 Esri 包测过，全部通过，已去掉“实验版”。**等 Jiayi**：登录 plugins.qgis.org 上传 zip。
+  - 1-08（已设提醒）：发 GIS SE #198474（稿子已写好：`gis-se-198474-ready.md`）；看 FileInfo 收没收 SKP Older，收了就交 .lpk/.mpk/.mpkx；看插件审核和四处回信。
   - 不做：路透社指南（只面向自家员工）、Flourish（没入口）、EcoRestore（没联系方式）。
   - 1-09 解冻后：考虑在 /open-lpk-in-qgis/ 加一句 QGIS 插件（插件过审以后）。
 - **12-28 外链周（定时）**：
