@@ -65,6 +65,12 @@
 - 日期：2026-12-01 更新
 
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
+- **12-28 《九个站还能做的外链》GeoUnpack 一节**（明细：`docs/promotion/geounpack/backlinks-doc-2026-12-28.md`）：
+  - 已发：TerraLab 表单、QGIS in Mineral Exploration 手册 issue #28（都是 Jiayi 12-28 自己点的）。
+  - 等 Jiayi：① 登录 plugins.qgis.org，上传 QGIS 插件 LPK/MPK Loader（已做好，Linux/Windows 测试通过）；② 两封 Gmail 草稿（Geography Realm、Datawrapper）同意后发。
+  - 1-08（已设提醒）：GIS SE #198474 起草；看 FileInfo 收没收 SKP Older，收了就交 .lpk/.mpk/.mpkx；看插件审核、issue #28 和 TerraLab 回信；用真实 Esri 包和 macOS 再测插件，通过后去掉“实验版”。
+  - 不做：路透社指南（只面向自家员工）、Flourish（没入口）、EcoRestore（没联系方式）。
+  - 1-09 解冻后：考虑在 /open-lpk-in-qgis/ 加一句 QGIS 插件（插件过审以后）。
 - **12-28 外链周（定时）**：
   - 回信：近 8 天外联对象 0 封回信、0 封退信。hello@ 收到 1 位真实用户反馈（jfinork，12-26，.lpk 在 /open-lpk-in-qgis/ 报 “null function”），Jiayi 12-27 已回复说文件能打开；退订请求 0；其余是 SellWithBoost、BacklinkLog（$20/年）、Jay AI Automation（付费视频）等推销，不理。
   - 本周新外联只有 1 封：**Clackamas County**（/shapefile-to-kml/，草稿，12-28 用 Chrome 核实页面原话和邮箱都在）。`outreach-batch-2026-12-22.md` 剩下的第 7 CSU、9 Oregon、10 Case Western 是大学，按 12-27 的建议等开学（1-12 那周之后）再发；而且这次云端网页抓取没获批、Chrome 对这几个域名没有读取权限，**没能复核页面，所以没建草稿**。下次运行先复核再起草。
