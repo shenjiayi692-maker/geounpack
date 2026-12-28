@@ -13,8 +13,8 @@
 | 大学指南 1 月第一批：Western、Trent、Penn State、Rutgers、Ottawa | 资源页 | 邮件 | 免费 | — | 见 libguides-batch-2027-01.md | 计划 2027-01-11 那周 | — | 草稿已写，等 Jiayi 逐条同意 |
 | PyPI esri-package-unpack | Python 包 | 自己发布 | 免费 | 待查 | / | 2026-12-08 | 待查 | 已发布 |
 | GitHub esri-package-unpack | 开源 CLI | 自己建 | 免费 | 待查 | / | 2026-12-06 | 待查 | 已公开；PyPI 0.1.0 已发布（12-08） |
-| GDAL 官网 Software using GDAL | 官方文档列表 | PR | 免费 | — | / | 计划 12-28 那周 | — | 文字在 weekly-2026-12-28.md，等 Jiayi 提 |
-| awesome-no-login-web-apps | 列表 | PR | 免费 | — | / | 计划 12-28 那周 | — | 文字在 weekly-2026-12-28.md，等 Jiayi 提 |
+| GDAL 官网 Software using GDAL | 官方文档列表 | PR | 免费 | — | / | 2026-12-28 | — | PR #15819 已开，等维护者 |
+| awesome-no-login-web-apps | 列表 | PR | 免费 | — | / | 2026-12-28 | — | PR #1587 已开（仓库有近 1000 个待审 PR，审核很慢） |
 | Clackamas County GIS Data Portal | 政府数据页 | 邮件 | 免费 | — | /shapefile-to-kml/ | 2026-12-28 已发 | — | 等回复 |
 | awesome-gis #333 | 列表 | PR | 免费 | — | / | 2026-11-25 | — | 等维护者 |
 | awesome-gis（CLI，Python 区） | 列表 | PR | 免费 | — | GitHub 仓库 | 2026-12-08 | — | PR 已开，等维护者 |

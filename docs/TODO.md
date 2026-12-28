@@ -73,7 +73,7 @@
   - 论坛/清单本周 2 项写在 `docs/promotion/geounpack/weekly-2026-12-28.md`：B1 GDAL 官网 “Software using GDAL” PR、B3 awesome-no-login-web-apps PR（都已用 Chrome 看过文件，都没有 GeoUnpack）。
   - GIS SE：501823 仍 −1、无评论；502868 −1。不删链接。
   - 来源（D1 view，12-22～12-28，去掉自测）：爬虫 bot 23；真人约 36 次：direct 17、**chatgpt.com 7**、google.com 2、Bing（cn.bing.com）1、gemini 1、DuckDuckGo/Brave/Ecosia/百度各 1、internal 2、scriblihelp.com 1、kittylaunch.org 1；外联邮件对象的域名 0。同期 open_ok 78、export_ok 71。
-  - **12-28 Jiayi 让 Claude 代发**：4 封（Clackamas、UT Austin、UTK、GISGeography 跟进）已在网页版 Gmail 逐封看过直链后点发送（12:28–12:29 北京时间），连接器在“已发送”里确认 4 封都在。两个 PR（GDAL、no-login）她也同意代提，但这次 Chrome 对 github.com 没有操作权限，没提成，文字仍在 weekly-2026-12-28.md。
+  - **12-28 Jiayi 让 Claude 代发**：4 封（Clackamas、UT Austin、UTK、GISGeography 跟进）已在网页版 Gmail 逐封看过直链后点发送（12:28–12:29 北京时间），连接器在“已发送”里确认 4 封都在。两个 PR 也已代提（Jiayi 同意，用她的 GitHub 账号 fork 后提交，都只加 1 行、可自动合并）：**GDAL #15819**（https://github.com/OSGeo/gdal/pull/15819 ，加在 Proprietary license / Other 一节 GeoFusion 后；按 GDAL 的 PR 模板写明了 AI 协助）、**awesome-no-login-web-apps #1587**（https://github.com/aviaryan/awesome-no-login-web-apps/pull/1587 ，File Converters 末尾；模板三个勾已勾）。都不用催，下次外链周看一眼有没有合并或评论。
   - 累计（含 12-28 这 4 封）：发出外联邮件 35 封（20 家，含 15 封跟进/回复），真人回复 2 家，外联确认上线的外链域名 0 个（列表外链 1 个：Awesome-WebAssembly）。
 - **12-27（A 线转来的外链清单）**：
   - 清单核对：QGIS Canada 自我介绍（11-29）和演示帖（12-08）都已发过，仓库为准。演示帖 12-10 有人回复（david_legris 感兴趣），一直没回；下次会议 2027-01-21 美东 13:00，议程页还空着。Jiayi 12-27 同意讲 5 分钟演示，回帖已发出（第 3 楼）。下一步：看 jmckenna 怎么回；1-21 之前准备演示提纲。
