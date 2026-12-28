@@ -65,6 +65,15 @@
 - 日期：2026-12-01 更新
 
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
+- **12-28 外链周（定时）**：
+  - 回信：近 8 天外联对象 0 封回信、0 封退信。hello@ 收到 1 位真实用户反馈（jfinork，12-26，.lpk 在 /open-lpk-in-qgis/ 报 “null function”），Jiayi 12-27 已回复说文件能打开；退订请求 0；其余是 SellWithBoost、BacklinkLog（$20/年）、Jay AI Automation（付费视频）等推销，不理。
+  - 本周新外联只有 1 封：**Clackamas County**（/shapefile-to-kml/，草稿，12-28 用 Chrome 核实页面原话和邮箱都在）。`outreach-batch-2026-12-22.md` 剩下的第 7 CSU、9 Oregon、10 Case Western 是大学，按 12-27 的建议等开学（1-12 那周之后）再发；而且这次云端网页抓取没获批、Chrome 对这几个域名没有读取权限，**没能复核页面，所以没建草稿**。下次运行先复核再起草。
+  - 跟进 3 封（草稿，同一邮件串，每家只这一次）：12-16 的 UT Austin、UTK、GISGeography。正文里顺带给了一次直链。12-21 那批 5 封（MBMG、UCI、UW、MIT、Duke）才 7 天、又赶上假期，1-04 满 14 天再跟。Georgia DNR 不再跟。
+  - 直链：4 封草稿都已在网页版 Gmail 用键盘改回 https://geounpack.com/…，连接器读回确认新写的正文里没有 google.com/url。3 封跟进下面自动引用的 12-16 原信里仍是旧的跳转网址（那是已发出的原文），不影响新链接。
+  - 论坛/清单本周 2 项写在 `docs/promotion/geounpack/weekly-2026-12-28.md`：B1 GDAL 官网 “Software using GDAL” PR、B3 awesome-no-login-web-apps PR（都已用 Chrome 看过文件，都没有 GeoUnpack）。
+  - GIS SE：501823 仍 −1、无评论；502868 −1。不删链接。
+  - 来源（D1 view，12-22～12-28，去掉自测）：爬虫 bot 23；真人约 36 次：direct 17、**chatgpt.com 7**、google.com 2、Bing（cn.bing.com）1、gemini 1、DuckDuckGo/Brave/Ecosia/百度各 1、internal 2、scriblihelp.com 1、kittylaunch.org 1；外联邮件对象的域名 0。同期 open_ok 78、export_ok 71。
+  - 累计（含本周 4 封草稿，未发不计）：发出外联邮件 31 封（19 家），真人回复 2 家，外联确认上线的外链域名 0 个（列表外链 1 个：Awesome-WebAssembly）。
 - **12-27（A 线转来的外链清单）**：
   - 清单核对：QGIS Canada 自我介绍（11-29）和演示帖（12-08）都已发过，仓库为准。演示帖 12-10 有人回复（david_legris 感兴趣），一直没回；下次会议 2027-01-21 美东 13:00，议程页还空着。Jiayi 12-27 同意讲 5 分钟演示，回帖已发出（第 3 楼）。下一步：看 jmckenna 怎么回；1-21 之前准备演示提纲。
   - 大学指南：**Jiayi 12-27 已同意这 5 封**，1-12 由 GeoUnpack 对话用网页版 Gmail 发（已设提醒）。核实并写好 5 封（Western、Trent、Penn State、Rutgers、Ottawa），在 `docs/promotion/geounpack/libguides-batch-2027-01.md`。**1-11 那周发**（Jiayi：开学后再发）。每周例行任务请把这 5 封当作 1-11 那周的 5 封，不要另找新的，也不要重复起草。

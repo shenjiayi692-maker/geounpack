@@ -280,7 +280,7 @@ Jiayi
 | 4 | Univ. of Washington | 12-21 已发（网页版 Gmail，直链） | | |
 | 5 | MIT | 12-21 已发（网页版 Gmail，直链） | | |
 | 6 | Duke | 12-21 已发（顶替 Corvallis，网页版 Gmail，直链） | | |
-| 7 | Colorado State | | | |
-| 8 | Clackamas County | | | |
-| 9 | Univ. of Oregon | | | |
-| 10 | Case Western Reserve | | | |
+| 7 | Colorado State | 等开学后（12-28 没能复核页面，未起草） | | |
+| 8 | Clackamas County | 12-28 草稿（Chrome 核实页面，已改直链） | | |
+| 9 | Univ. of Oregon | 等开学后（12-28 没能复核页面，未起草） | | |
+| 10 | Case Western Reserve | 等开学后（12-28 没能复核页面，未起草） | | |
