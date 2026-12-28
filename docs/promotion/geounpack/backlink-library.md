@@ -15,7 +15,7 @@
 | GitHub esri-package-unpack | 开源 CLI | 自己建 | 免费 | 待查 | / | 2026-12-06 | 待查 | 已公开；PyPI 0.1.0 已发布（12-08） |
 | GDAL 官网 Software using GDAL | 官方文档列表 | PR | 免费 | — | / | 计划 12-28 那周 | — | 文字在 weekly-2026-12-28.md，等 Jiayi 提 |
 | awesome-no-login-web-apps | 列表 | PR | 免费 | — | / | 计划 12-28 那周 | — | 文字在 weekly-2026-12-28.md，等 Jiayi 提 |
-| Clackamas County GIS Data Portal | 政府数据页 | 邮件 | 免费 | — | /shapefile-to-kml/ | 12-28 草稿 | — | 等 Jiayi 点发送 |
+| Clackamas County GIS Data Portal | 政府数据页 | 邮件 | 免费 | — | /shapefile-to-kml/ | 2026-12-28 已发 | — | 等回复 |
 | awesome-gis #333 | 列表 | PR | 免费 | — | / | 2026-11-25 | — | 等维护者 |
 | awesome-gis（CLI，Python 区） | 列表 | PR | 免费 | — | GitHub 仓库 | 2026-12-08 | — | PR 已开，等维护者 |
 | awesome-open-geoscience（CLI） | 列表 | PR | 免费 | — | GitHub 仓库 | 2026-12-08 | — | PR 已开，等维护者 |
@@ -29,7 +29,7 @@
 | 高校图书馆指南：GWU、UNT、Manitoba、UBC、McMaster | 资源页 | 邮件 | 免费 | — | / | 2026-11-22 发，12-06 跟进 | — | 无回复，不再写 |
 | Georgia DNR | 政府说明页 | 邮件 | 免费 | — | / | 2026-12-01 | — | 无回复；12-15 跟进草稿已存进 Gmail（同一封邮件串），发完不再写 |
 | Yale、Waterloo、Dartmouth、KU、UChicago | 资源页 | 邮件 | 免费 | — | / | 2026-12-07 | — | 已发，等回复 |
-| UT Austin、UTK、GISGeography | 资源页 | 邮件 | 免费 | — | / | 2026-12-16 已发（链接是跳转网址） | — | 无回复；12-28 跟进草稿（含直链）等 Jiayi 发 |
+| UT Austin、UTK、GISGeography | 资源页 | 邮件 | 免费 | — | / | 2026-12-16 已发（链接是跳转网址） | — | 无回复；12-28 已发跟进（含直链），不再写 |
 | TerraLab 博客、QGIS in Mineral Exploration、Sedgwick County | 教程/手册/政府页 | 表单 / GitHub issue | 免费 | — | / | 之后 | — | 草稿在 resource-outreach-2026-12.md |
 
 ## 待开发的渠道类型（照 MyGeodata 的外链来源，12-08）
