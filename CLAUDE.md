@@ -4,6 +4,8 @@ Read `docs/HANDOFF.md` first: it has the project background, decisions, status a
 Before starting any work, read `docs/TODO.md` — the single open-items list for this site. When you finish or change an item, update its status and date there in the same commit. Strategy, keyword scanning and candidate ideas live in Jiayi's handbook (a Claude doc), not in this repo.
 Owner: Jiayi (writes in Chinese — reply in Chinese, plain language, she is not a GIS or web developer).
 
+Before suggesting a page or change, check `docs/UNRELEASED.md` (built but not live, decide later, evaluated and rejected, recently launched). Update it in the same commit whenever you launch something, finish a new branch or finish evaluating a lead.
+
 ## What this is
 Static website that opens Esri `.lpk/.lpkx/.mpk/.mpkx` and zipped `.gdb` files **in the browser** and exports SHP/GPKG/GeoJSON/KML/CSV. Files are never uploaded.
 
