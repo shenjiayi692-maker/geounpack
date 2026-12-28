@@ -30,7 +30,7 @@
 | Georgia DNR | 政府说明页 | 邮件 | 免费 | — | / | 2026-12-01 | — | 无回复；12-15 跟进草稿已存进 Gmail（同一封邮件串），发完不再写 |
 | Yale、Waterloo、Dartmouth、KU、UChicago | 资源页 | 邮件 | 免费 | — | / | 2026-12-07 | — | 已发，等回复 |
 | UT Austin、UTK、GISGeography | 资源页 | 邮件 | 免费 | — | / | 2026-12-16 已发（链接是跳转网址） | — | 无回复；12-28 已发跟进（含直链），不再写 |
-| QGIS 官方插件库：LPK/MPK Loader | 开源插件 | 登录后上传，人工审核 | 免费 | 待查 | /open-lpk-in-qgis/（介绍和 README 里） | 2026-12-28 已上传 | — | 编号 7684，扫描通过；等邮箱确认和人工审核 |
+| QGIS 官方插件库：LPK/MPK Loader | 开源插件 | 登录后上传，人工审核 | 免费 | 待查 | /open-lpk-in-qgis/（介绍和 README 里） | 2026-12-28 已上传 | — | 编号 7684，扫描通过、邮箱已确认；等人工审核 |
 | TerraLab 博客 “ArcGIS to QGIS” | 教程 | 表单 | 免费 | 待查 | /open-lpk-in-qgis/ | 2026-12-28 已提交 | — | 等回复 |
 | QGIS in Mineral Exploration 手册 | 手册 | GitHub issue | 免费 | 待查 | /open-lpk-in-qgis/ | 2026-12-28 | — | issue #28 已开，等维护者 |
 | Geography Realm（mpkx、lpk 两篇） | 教程 | 邮件 | 免费 | — | /open-lpk-in-qgis/ | 2026-12-28 已发 | — | 等回复，不跟进 |

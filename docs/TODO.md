@@ -68,7 +68,7 @@
 - **12-28 《九个站还能做的外链》GeoUnpack 一节**（明细：`docs/promotion/geounpack/backlinks-doc-2026-12-28.md`）：
   - 已发：TerraLab 表单、QGIS in Mineral Exploration 手册 issue #28（都是 Jiayi 12-28 自己点的）。
   - 12-28 Claude 用网页版 Gmail 发出两封（Jiayi 同意）：Geography Realm 14:58、Datawrapper 15:01（曼谷时间），直链，“已发送”里已核对。各只发一次。
-  - QGIS 插件 LPK/MPK Loader 0.1.0：Windows、Linux、macOS 上用 6 个真实 Esri 包测过，全部通过，已去掉“实验版”。12-28 16:17（曼谷时间）已上传（https://plugins.qgis.org/plugins/lpk_mpk_loader/ ，编号 7684），自动安全扫描和 Qt6 检查都通过。**等 Jiayi**：点 hello@geounpack.com 收到的邮箱确认链接（2027-01-27 前有效），确认后才会进人工审核。
+  - QGIS 插件 LPK/MPK Loader 0.1.0：Windows、Linux、macOS 上用 6 个真实 Esri 包测过，全部通过，已去掉“实验版”。12-28 16:17（曼谷时间）已上传（https://plugins.qgis.org/plugins/lpk_mpk_loader/ ，编号 7684），自动安全扫描和 Qt6 检查都通过。Jiayi 12-28 说已点邮箱确认链接，现在等人工审核。
   - 1-08（已设提醒）：发 GIS SE #198474（稿子已写好：`gis-se-198474-ready.md`）；看 FileInfo 收没收 SKP Older，收了就交 .lpk/.mpk/.mpkx；看插件审核和四处回信。
   - 12-28 筛查转来的两条（Garmin .gdb → GPX、GPX → Garmin 路线）：都评估为**不做**，没动代码，依据在 tool-launchpad `ideas/CANDIDATES.md` 12-28 两行。
   - 不做：路透社指南（只面向自家员工）、Flourish（没入口）、EcoRestore（没联系方式）。
