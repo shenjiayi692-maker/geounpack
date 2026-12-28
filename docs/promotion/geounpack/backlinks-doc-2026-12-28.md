@@ -4,7 +4,7 @@
 
 | 条 | 渠道 | 状态 | 下一步 |
 |---|---|---|---|
-| 1 | QGIS 官方插件库 | 插件 **LPK/MPK Loader 0.1.0** 已做好，代码在 esri-package-unpack 仓库 `qgis_plugin/`（main，4d0d918） | Jiayi 登录 plugins.qgis.org 后上传 `lpk_mpk_loader.zip` |
+| 1 | QGIS 官方插件库 | 插件 **LPK/MPK Loader 0.1.0** 已做好，代码在 esri-package-unpack 仓库 `qgis_plugin/`（main，4d0d918） | 12-28 已上传（编号 7684），扫描通过；等邮箱确认和人工审核 |
 | 2 | FileInfo 的 .lpk、.mpk 页，file.org 的 .mpkx 页 | **先不交**。清单建议等 SKP Older 那条有结果；12-28 看 FileInfo 的 .skp 页还没有更新 | 1-08 再看，文案在下面 |
 | 3 | TerraLab 博客 | **12-28 Jiayi 已提交**（联系表单，显示 Message sent，对方会回 hello@geounpack.com） | 看回信 |
 | 4 | QGIS in Mineral Exploration 手册 | **12-28 Jiayi 已提交**：issue #28 | 看回复；对方要的话写一小段 PR |
