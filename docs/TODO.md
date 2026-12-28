@@ -70,6 +70,7 @@
   - 12-28 Claude 用网页版 Gmail 发出两封（Jiayi 同意）：Geography Realm 14:58、Datawrapper 15:01（曼谷时间），直链，“已发送”里已核对。各只发一次。
   - QGIS 插件 LPK/MPK Loader 0.1.0：Windows、Linux、macOS 上用 6 个真实 Esri 包测过，全部通过，已去掉“实验版”。**等 Jiayi**：登录 plugins.qgis.org 上传 zip。
   - 1-08（已设提醒）：发 GIS SE #198474（稿子已写好：`gis-se-198474-ready.md`）；看 FileInfo 收没收 SKP Older，收了就交 .lpk/.mpk/.mpkx；看插件审核和四处回信。
+  - 12-28 筛查转来的两条（Garmin .gdb → GPX、GPX → Garmin 路线）：都评估为**不做**，没动代码，依据在 tool-launchpad `ideas/CANDIDATES.md` 12-28 两行。
   - 不做：路透社指南（只面向自家员工）、Flourish（没入口）、EcoRestore（没联系方式）。
   - 1-09 解冻后：考虑在 /open-lpk-in-qgis/ 加一句 QGIS 插件（插件过审以后）。
 - **12-28 外链周（定时）**：
