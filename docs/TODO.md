@@ -457,7 +457,7 @@ Claude 备注（执行时参考，不是 Jiayi 的原话）：第 1 项里未收
 
 ## 2026-12-29 · 批量转换的图层完整性与统计
 
-本地分支 `review/fixes-20261228`，未推送、未上线。转换器选批记 batch_selected，各文件实际解析后记 open_ok。跳过面、转换失败或中途停止时明确列出已处理文件及图层数量，部分输出的 ZIP 内附 conversion-report.txt，export_ok 加 :partial。印尼语结果也已同步，手机导航点击区加高。
+12/29 第一批生产修复。转换器选批记 batch_selected，各文件实际解析后记 open_ok。跳过面、转换失败或中途停止时明确列出已处理文件及图层数量，部分输出的 ZIP 内附 conversion-report.txt，export_ok 加 :partial。印尼语结果也已同步，手机导航点击区加高。
 
 真实引擎验证混合 KML + GDB 输出 3/4 层、全部成功、全跳过及中途停止。1 月 9 日复查前保持线上结构、标题与正文不变。合并 ui-2027-01 时检查导航 CSS。
 
