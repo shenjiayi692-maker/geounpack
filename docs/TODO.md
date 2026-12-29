@@ -454,3 +454,11 @@ Claude 备注（执行时参考，不是 Jiayi 的原话）：第 1 项里未收
 
 **`ui-2027-01` 现状**：首页分类卡片、页脚分类行、面包屑、两方向相关链接、导航调整、两条事实。构建 45 页；360 / 390 / 1280 宽度 45 页无横向溢出；smoke-id / view / tables / email / browser / kml-shp、test-e 均 failures: 0。
 **上线安排（Jiayi 12-27 已定：等 2027-01-09）**：`ui-2027-01` 不提前上线，1-09 复查时和 `titles-2027-01`、`id-proofread-2026-12`、`geo-2027-01` 一起排先后，不同一天上。合并前重跑全部测试。页脚默认用草稿里的 7 个分类链接；Jiayi 还没说要不要改成全站链接，1-09 时再问一次。
+
+## 2026-12-29 · 批量转换的图层完整性与统计
+
+本地分支 `review/fixes-20261228`，未推送、未上线。转换器选批记 batch_selected，各文件实际解析后记 open_ok。跳过面、转换失败或中途停止时明确列出已处理文件及图层数量，部分输出的 ZIP 内附 conversion-report.txt，export_ok 加 :partial。印尼语结果也已同步，手机导航点击区加高。
+
+真实引擎验证混合 KML + GDB 输出 3/4 层、全部成功、全跳过及中途停止。1 月 9 日复查前保持线上结构、标题与正文不变。合并 ui-2027-01 时检查导航 CSS。
+
+本地复测先执行 `LOCAL_GDAL=1 NOINDEX=0 npm run build`，再在可加载 Playwright 的环境运行 `CHROME_CHANNEL=chrome node scripts/review-regression.cjs`。脚本只读取 dist 并拦截统计请求。

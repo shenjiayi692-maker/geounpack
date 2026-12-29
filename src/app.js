@@ -757,7 +757,7 @@
     openMsg = `${items.length} files selected (${mb < 1 ? Math.max(1, Math.round(mb * 1000)) + ' KB' : mb.toFixed(1) + ' MB'}). Check the output format above, then convert them all.`;
     statusFrom = 'open';
     setStatus(openMsg, 'ok');
-    track('open_ok', `batch:${kinds.length > 1 ? 'mixed' : kinds[0]}:${countBucket(items.length)}`);
+    track('batch_selected', `batch:${kinds.length > 1 ? 'mixed' : kinds[0]}:${countBucket(items.length)}`);
   }
 
   async function runBatch(b) {
@@ -788,6 +788,8 @@
     const tidy = (s) => (format === 'shp' ? shpName(s) : niceName(s));
     let ok = 0;
     let done = 0;
+    let expectedLayers = 0, convertedLayers = 0, skippedLayers = 0, failedLayers = 0;
+    const manifest = [];
     let flattened = false;
     let noPrj = false;
     const broken = [];
@@ -806,6 +808,8 @@
         if (b.closed) return;
         const use = found.filter((l) => l.featureCount !== 0);
         if (!use.length) throw new Error('This file has no features in it.');
+        expectedLayers += use.length;
+        track('open_ok', `batch:${extOf(it.name)}`);
         const base = unique(tidy(it.stem), taken);
         const inside = new Set();
         for (const l of use) {
@@ -813,11 +817,10 @@
           let r;
           try { r = await convertLayer(l, fmt, format); } catch (err) {
             if (b.closed) return;
-            if (/GPX can only hold points/.test(err.message)) { notes.push(`${l.name}: polygons skipped`); track('export_skip', `gpx:${geomKey(l.geometryType)}`); } else { notes.push(`${l.name}: ${err.message}`); bad = bad || err.message; track('export_fail', `${exportErrKind(err.message)}:${format}:${geomKey(l.geometryType)}`); }
+            if (/GPX can only hold points/.test(err.message)) { skippedLayers++; notes.push(`${l.name}: polygons skipped`); track('export_skip', `gpx:${geomKey(l.geometryType)}`); } else { failedLayers++; notes.push(`${l.name}: ${err.message}`); bad = bad || err.message; track('export_fail', `${exportErrKind(err.message)}:${format}:${geomKey(l.geometryType)}`); }
             continue;
           }
           if (b.closed) return;
-          kept++;
           if (r.flattened) flattened = true;
           if (r.lost) notes.push(`${l.name}: ${r.lost} empty shapes`);
           if (l.geometryType && !l.crs) noPrj = true;
@@ -825,6 +828,8 @@
           const nice = use.length === 1 ? base : unique(tidy(l.displayName || l.name), inside);
           const folder = use.length > 1 || r.files.length > 1 ? `${base}/` : '';
           for (const f of r.files) add(folder + outFileName(f.name, r.layer, nice), f.bytes);
+          kept++;
+          convertedLayers++;
         }
       } catch (err) {
         if (b.closed) return;
@@ -834,6 +839,7 @@
         track('open_fail', `batch:${errKind(err.message)}:${extOf(it.name)}`);
       }
       done++;
+      manifest.push([it.name, kept + ' layer(s) exported', ...notes].join(' — '));
       if (kept) ok++;
       if (bad) broken.push({ it, msg: bad });
       it.row.className = kept ? (notes.length ? 'part' : 'done') : 'failed';
@@ -844,23 +850,49 @@
     b.btn.textContent = w('Convert all & download');
     formatEl.disabled = false;
     tool.classList.add('has-result'); // a crashed engine takes the class away
-    if (broken.length) showRow(broken[0].it.row);
+    const issue = b.items.find((it) => ['failed', 'part'].includes(it.row.className));
+    if (issue) showRow(issue.row);
+    if (zipErr) {
+      setStatus(isId ? 'ZIP gagal dibuat. Coba dengan lebih sedikit file.' : 'Could not create a ZIP. Try fewer files.', 'error');
+      track('export_fail', 'batch:zip');
+      return;
+    }
     if (!ok) {
       setStatus(done ? 'None of these files could be converted. The reason is next to each file.' : 'Stopped. Nothing was converted.', done ? 'error' : '');
+      if (skippedLayers) setStatus(isId ? 'GPX tidak mendukung poligon. Pilih KML atau GeoJSON.' : 'GPX cannot store polygons. Choose KML or GeoJSON.', 'error');
       if (broken.length) addReportLink('file', broken[0].msg);
       return;
     }
+    const partial = ok < n || convertedLayers < expectedLayers;
+    if (partial || issue) {
+      // This report stays in the downloaded ZIP. Never send file or layer names to analytics.
+      manifest.unshift(`Files processed: ${done}/${n}. Layers exported: ${convertedLayers}/${expectedLayers}. Skipped: ${skippedLayers}. Failed: ${failedLayers}.`);
+      if (skippedLayers) manifest.push('GPX does not support polygons. Choose KML or GeoJSON to keep them.');
+      if (done < n) manifest.push('Not processed:', ...b.items.slice(done).map((it) => it.name));
+      add('conversion-report.txt', new TextEncoder().encode(manifest.join('\n')));
+    }
     zip.end();
+    if (zipErr) {
+      setStatus(isId ? 'ZIP gagal dibuat.' : 'Could not finish the ZIP.', 'error');
+      track('export_fail', 'batch:zip');
+      return;
+    }
     download(`geounpack_${format}_${ok}_files.zip`, chunks, 'application/zip');
     let msg = ok === n ? `Done: all ${n} files converted. Check your downloads folder.` : `Done: ${ok} of ${n} files converted. Check your downloads folder.`;
+    if (partial) {
+      msg = isId
+        ? `Konversi sebagian. File dengan hasil: ${ok}/${n}. Layer diekspor: ${convertedLayers}/${expectedLayers}. Dilewati: ${skippedLayers}. Gagal: ${failedLayers}. Lihat conversion-report.txt di ZIP.`
+        : `Partial conversion. Files with results: ${ok}/${n}. Layers exported from opened files: ${convertedLayers}/${expectedLayers}. Skipped: ${skippedLayers}. Failed: ${failedLayers}. See conversion-report.txt in the ZIP.`;
+      if (skippedLayers) msg += isId ? ' Untuk poligon, pilih KML atau GeoJSON.' : ' To keep polygons, choose KML or GeoJSON.';
+    }
     if (done < n) msg += ' You stopped before the end.';
     if (noPrj && ['kml', 'kmz', 'geojson'].includes(format)) msg += ' This data had no coordinate system (.prj), so the coordinates were kept as they are; if it lands in the wrong place, the original was not in longitude/latitude.';
     if (format === 'shp') msg += ' Note: Shapefile field names are limited to 10 characters and very large numbers can be truncated; use GeoPackage or GeoJSON if exact values matter.';
     if (flattened) msg += ' This format has no arcs, so arcs were converted to line segments and heights (Z) were left out; GeoPackage keeps both.';
-    track('export_ok', `batch:${format}:${countBucket(ok)}${ok < n ? ':partial' : ''}`);
+    track('export_ok', `batch:${format}:${countBucket(ok)}${partial ? ':partial' : ''}`);
     const report = broken.find((x) => !/^(memory|ref_only|raster|tiles)$/.test(errKind(x.msg)));
     if (report) msg += ' If you can share a file that failed, we will look into it:';
-    setStatus(msg, 'ok');
+    setStatus(msg, partial ? 'partial' : 'ok');
     if (report) addReportLink('file', report.msg);
   }
 
@@ -1068,6 +1100,7 @@
       setStatus(msg, 'ok');
       if (skipNote) exportNote(skipNote, 'warn');
       if (lost.length) exportNote(`Some shapes could not be written in this format and are empty: ${lost.join(', ')}. Try GeoPackage for these layers.`, 'error');
+      if (skippedLayers) setStatus(isId ? 'GPX tidak mendukung poligon. Pilih KML atau GeoJSON.' : 'GPX cannot store polygons. Choose KML or GeoJSON.', 'error');
       if (broken.length) addReportLink('layer', reportDetail, exportNote(failNote, 'error'));
     } catch (err) {
       track('export_fail', `${exportErrKind(err.message)}:${format}:app`);

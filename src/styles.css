@@ -47,7 +47,7 @@ code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; bac
 .status.busy { color: var(--muted); }
 .status.busy::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -1px; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.status.error { color: var(--warn); }
+.status.partial, .status.error { color: var(--warn); }
 .status.ok { color: var(--ok); }
 .trust { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; padding: 0; margin: 14px 0 0; font-size: .85rem; color: var(--muted); }
 .trust li::before { content: "✓"; color: var(--ok); margin-right: 6px; font-weight: 700; }
@@ -177,3 +177,5 @@ body { font-size: 15.5px; }
 .batch-list .done .batch-state { color: var(--ok); }
 .batch-list .part .batch-state { color: var(--fg); }
 .batch-list .failed .batch-state { color: var(--warn); }
+
+@media(max-width:600px){.topnav a{display:inline-flex;align-items:center;min-height:44px}}
