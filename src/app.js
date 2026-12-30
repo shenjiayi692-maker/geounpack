@@ -1100,7 +1100,6 @@
       setStatus(msg, 'ok');
       if (skipNote) exportNote(skipNote, 'warn');
       if (lost.length) exportNote(`Some shapes could not be written in this format and are empty: ${lost.join(', ')}. Try GeoPackage for these layers.`, 'error');
-      if (skippedLayers) setStatus(isId ? 'GPX tidak mendukung poligon. Pilih KML atau GeoJSON.' : 'GPX cannot store polygons. Choose KML or GeoJSON.', 'error');
       if (broken.length) addReportLink('layer', reportDetail, exportNote(failNote, 'error'));
     } catch (err) {
       track('export_fail', `${exportErrKind(err.message)}:${format}:app`);

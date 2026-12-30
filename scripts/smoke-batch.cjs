@@ -49,11 +49,13 @@ const server = http.createServer((q, r) => {
   check('each has .shx .dbf .prj', shps.every((s) => ['shx', 'dbf', 'prj'].every((e) => r.zip[s.replace(/shp$/, e)])));
   check('named after the file', shps.includes('Plot_12/Plot_12.shp'));
   check('list shows the failed file', await page.$eval('.batch-list .failed', (li) => { const u = li.parentElement.getBoundingClientRect(), r = li.getBoundingClientRect(); return r.top >= u.top && r.bottom <= u.bottom; }));
-  check('damaged file named', /59 of 60 files converted/.test(await status(page)) && /valid KML/.test(await page.textContent('.batch-list .failed')), await status(page));
+  check('damaged file named', /Files with results: 59\/60/.test(await status(page)) && /valid KML/.test(await page.textContent('.batch-list .failed')), await status(page));
   if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}-done.png` });
   // same files again in another format
   r = await run(page, 'geojson');
-  const gj = Object.keys(r.zip);
+  // since 2026-12-29 a partly converted batch also holds conversion-report.txt
+  check('report in the ZIP', !!r.zip['conversion-report.txt']);
+  const gj = Object.keys(r.zip).filter((k) => k !== 'conversion-report.txt');
   check('GeoJSON: flat files', gj.length === 59 && gj.includes('Plot (12).geojson') && JSON.parse(new TextDecoder().decode(r.zip['Plot (12).geojson'])).features[0].properties.name === 'plot 12', gj[0]);
   // a single file afterwards goes back to the normal view
   await page.setInputFiles('#file', S('kmlshp/trails.kml'));
