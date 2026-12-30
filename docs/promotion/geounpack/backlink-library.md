@@ -37,7 +37,7 @@
 | Datawrapper Academy 上传地图页 | 帮助文档 | 邮件 | 免费 | — | /gdb-to-geojson/ | 2026-12-28 已发 | — | 等回复，不跟进 |
 | Sedgwick County | 政府页 | 表单 | 免费 | — | / | 之后 | — | 草稿在 resource-outreach-2026-12.md |
 | Mergin Maps 文档 “Migrate from ArcGIS” | 软件文档 | 页面有 GitHub 编辑入口 | 免费 | — | /gdb-to-shapefile/ 或首页 | 计划 1-18 那周 | — | 12-30 文案已写好（outreach-ready-2027-01-18.md），没联系 |
-| Prolegal “Mengenal Peta Polygon Dalam OSS” | 印尼法律服务站教程 | 邮件 info@prolegal.id | 免费 | — | /id/shp-polygon-oss/ | 计划 1-18 那周 | — | 12-30 文案已写好，没联系 |
+| Prolegal “Mengenal Peta Polygon Dalam OSS” | 印尼法律服务站教程 | 邮件 info@prolegal.id | 免费 | — | /id/shp-polygon-oss/ | 2026-12-30 已发 | — | 等回信，不跟进 |
 | giswiki.ch 在线转换器清单、Manifold 手册 .lpk 页 | 清单、软件文档 | 页面锁定；没有联系入口 | — | — | — | — | — | 12-30 评估：不做 |
 
 ## 待开发的渠道类型（照 MyGeodata 的外链来源，12-08）

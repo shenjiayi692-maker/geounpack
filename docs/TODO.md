@@ -71,7 +71,7 @@
 - 日期：2026-12-01 更新
 
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
-- **1-18 那周**：用 `docs/promotion/geounpack/outreach-ready-2027-01-18.md` 里写好的 2 条（Prolegal 邮件、Mergin Maps issue），不另找新的。发或提交之前给 Jiayi 看，印尼语先找人顺一遍。TerraLab 已答应加链接，每次例行顺便看 https://terra-lab.ai/blog/arcgis-to-qgis 上线没有。
+- **1-18 那周**：用 `docs/promotion/geounpack/outreach-ready-2027-01-18.md` 里剩下的 1 条（Mergin Maps issue），提交前给 Jiayi 看。Prolegal 那封 **12-30 23:32 已发**（Jiayi 说可以发；网页版 Gmail，直链已核对），只发这一次，不跟进，每次例行看有没有回信。TerraLab 已答应加链接，每次例行顺便看 https://terra-lab.ai/blog/arcgis-to-qgis 上线没有。
 - **12-28 《九个站还能做的外链》GeoUnpack 一节**（明细：`docs/promotion/geounpack/backlinks-doc-2026-12-28.md`）：
   - 已发：TerraLab 表单、QGIS in Mineral Exploration 手册 issue #28（都是 Jiayi 12-28 自己点的）。
   - 12-28 Claude 用网页版 Gmail 发出两封（Jiayi 同意）：Geography Realm 14:58、Datawrapper 15:01（曼谷时间），直链，“已发送”里已核对。各只发一次。
@@ -487,7 +487,7 @@ Claude 备注（执行时参考，不是 Jiayi 的原话）：第 1 项里未收
 4. **/open-lpk-in-qgis/ 放到最后改**（Jiayi 12-30 已同意）。 28 天里 AI 功能的展示它占 56 次，全站就靠它。`titles-2027-01`（标题）和 `geo-2027-01`（第一句）都改了这一页，建议先合其他页，这页单独一批，一次只改一处。
 5. **外链按“TerraLab 类型”继续找**：讲 ArcGIS 换 QGIS、正文提到 .lpk/.gdb、近期还在更新、有人看信箱的公司博客或文档。不用 Jiayi 现在做。
    - 新候选 1 个：Mergin Maps 文档 “Migrate from ArcGIS”（https://merginmaps.com/docs/migrate/arcgis/ ）。讲 File Geodatabase 转 GeoPackage，页面有 GitHub 编辑入口，已链到 SLYR 等第三方工具；没提 .lpk，可建议补一句。排进 1-18 那周，仍是每周最多 2 封。
-   - 12-30 晚：1-18 那周的 2 条已写好（Prolegal 印尼语邮件、Mergin Maps issue），在 `docs/promotion/geounpack/outreach-ready-2027-01-18.md`。**每周外链例行 1-18 那次用这两条，不另找**；发之前给 Jiayi 看，印尼语先找人顺一遍。
+   - 12-30 晚：1-18 那周的 2 条已写好（Prolegal 印尼语邮件、Mergin Maps issue），在 `docs/promotion/geounpack/outreach-ready-2027-01-18.md`。Prolegal 当晚已发（见第 6 项）；Mergin Maps 留到 1-18 那周。
 6. **印尼语来源排前面**：12-19 以来 ChatGPT 带来 20 次访问，11 次落在 /id/shp-polygon-oss/。每周外链例行里优先找印尼 OSS/KKPR 教程站。不用 Jiayi 现在做，发送前照旧给她看。
 7. **Ahrefs 外链数**：要过人机验证，今天没测。月度复盘要新数字的话，**要 Jiayi 勾一下验证**，我再读。
 
