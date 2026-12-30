@@ -71,6 +71,7 @@
 - 日期：2026-12-01 更新
 
 ### 6. 外链渠道（每周做一项，PLAYBOOK 6.2）
+- **1-18 那周**：用 `docs/promotion/geounpack/outreach-ready-2027-01-18.md` 里写好的 2 条（Prolegal 邮件、Mergin Maps issue），不另找新的。发或提交之前给 Jiayi 看，印尼语先找人顺一遍。TerraLab 已答应加链接，每次例行顺便看 https://terra-lab.ai/blog/arcgis-to-qgis 上线没有。
 - **12-28 《九个站还能做的外链》GeoUnpack 一节**（明细：`docs/promotion/geounpack/backlinks-doc-2026-12-28.md`）：
   - 已发：TerraLab 表单、QGIS in Mineral Exploration 手册 issue #28（都是 Jiayi 12-28 自己点的）。
   - 12-28 Claude 用网页版 Gmail 发出两封（Jiayi 同意）：Geography Realm 14:58、Datawrapper 15:01（曼谷时间），直链，“已发送”里已核对。各只发一次。
