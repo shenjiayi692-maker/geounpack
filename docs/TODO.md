@@ -486,6 +486,7 @@ Claude 备注（执行时参考，不是 Jiayi 的原话）：第 1 项里未收
 4. **/open-lpk-in-qgis/ 放到最后改**（Jiayi 12-30 已同意）。 28 天里 AI 功能的展示它占 56 次，全站就靠它。`titles-2027-01`（标题）和 `geo-2027-01`（第一句）都改了这一页，建议先合其他页，这页单独一批，一次只改一处。
 5. **外链按“TerraLab 类型”继续找**：讲 ArcGIS 换 QGIS、正文提到 .lpk/.gdb、近期还在更新、有人看信箱的公司博客或文档。不用 Jiayi 现在做。
    - 新候选 1 个：Mergin Maps 文档 “Migrate from ArcGIS”（https://merginmaps.com/docs/migrate/arcgis/ ）。讲 File Geodatabase 转 GeoPackage，页面有 GitHub 编辑入口，已链到 SLYR 等第三方工具；没提 .lpk，可建议补一句。排进 1-18 那周，仍是每周最多 2 封。
+   - 12-30 晚：1-18 那周的 2 条已写好（Prolegal 印尼语邮件、Mergin Maps issue），在 `docs/promotion/geounpack/outreach-ready-2027-01-18.md`。**每周外链例行 1-18 那次用这两条，不另找**；发之前给 Jiayi 看，印尼语先找人顺一遍。
 6. **印尼语来源排前面**：12-19 以来 ChatGPT 带来 20 次访问，11 次落在 /id/shp-polygon-oss/。每周外链例行里优先找印尼 OSS/KKPR 教程站。不用 Jiayi 现在做，发送前照旧给她看。
 7. **Ahrefs 外链数**：要过人机验证，今天没测。月度复盘要新数字的话，**要 Jiayi 勾一下验证**，我再读。
 
