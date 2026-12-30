@@ -15,12 +15,12 @@
 | GitHub esri-package-unpack | 开源 CLI | 自己建 | 免费 | 待查 | / | 2026-12-06 | 待查 | 已公开；PyPI 0.1.0 已发布（12-08） |
 | GDAL 官网 Software using GDAL | 官方文档列表 | PR | 免费 | — | / | 2026-12-28 | — | PR #15819 已开，等维护者 |
 | awesome-no-login-web-apps | 列表 | PR | 免费 | — | / | 2026-12-28 | — | PR #1587 已开（仓库有近 1000 个待审 PR，审核很慢） |
-| Clackamas County GIS Data Portal | 政府数据页 | 邮件 | 免费 | — | /shapefile-to-kml/ | 2026-12-28 已发 | — | 等回复 |
+| Clackamas County GIS Data Portal | 政府数据页 | 邮件 | 免费 | — | /shapefile-to-kml/ | 2026-12-28 已发 | — | 12-28 回信婉拒（新门户已能选格式），不跟进 |
 | awesome-gis #333 | 列表 | PR | 免费 | — | / | 2026-11-25 | — | 等维护者 |
 | awesome-gis（CLI，Python 区） | 列表 | PR | 免费 | — | GitHub 仓库 | 2026-12-08 | — | PR 已开，等维护者 |
 | awesome-open-geoscience（CLI） | 列表 | PR | 免费 | — | GitHub 仓库 | 2026-12-08 | — | PR 已开，等维护者 |
 | Awesome-Geospatial | 列表 | PR | 免费 | — | — | — | — | 11-18 收录后被删；等仓库有星标再提 |
-| AlternativeTo | 目录 | 表单 | 免费（不付费插队） | — | / | 2026-11-13 | — | 普通队列 |
+| AlternativeTo | 目录 | 表单 | 免费（不付费插队） | — | / | 2026-11-13 | — | 普通队列；提交页写明拒收单一用途的在线转换器（12-20 核实），不再等 |
 | SaaSHub | 目录 | 表单 | 免费 | 待查 | / | 2026-12-06 | 待查 | 待审核 |
 | Launching Next | 目录 | 表单 | 免费 | 待查 | / | 2026-12-06 | 待查 | 待审核（编号 194905） |
 | Product Hunt | 发布 | 表单 | 免费 | 待查 | / | 2026-12 | 待查 | Jiayi 已填写 |
@@ -30,12 +30,14 @@
 | Georgia DNR | 政府说明页 | 邮件 | 免费 | — | / | 2026-12-01 | — | 无回复；12-15 跟进草稿已存进 Gmail（同一封邮件串），发完不再写 |
 | Yale、Waterloo、Dartmouth、KU、UChicago | 资源页 | 邮件 | 免费 | — | / | 2026-12-07 | — | 已发，等回复 |
 | UT Austin、UTK、GISGeography | 资源页 | 邮件 | 免费 | — | / | 2026-12-16 已发（链接是跳转网址） | — | 无回复；12-28 已发跟进（含直链），不再写 |
-| QGIS 官方插件库：LPK/MPK Loader | 开源插件 | 登录后上传，人工审核 | 免费 | 待查 | /open-lpk-in-qgis/（介绍和 README 里） | 2026-12-28 已上传 | — | 编号 7684，扫描通过、邮箱已确认；等人工审核 |
-| TerraLab 博客 “ArcGIS to QGIS” | 教程 | 表单 | 免费 | 待查 | /open-lpk-in-qgis/ | 2026-12-28 已提交 | — | 等回复 |
+| QGIS 官方插件库：LPK/MPK Loader | 开源插件 | 登录后上传，人工审核 | 免费 | 待查 | /open-lpk-in-qgis/（介绍和 README 里） | 2026-12-28 已上传 | — | 编号 7684，扫描通过、邮箱已确认；等人工审核；12-30 看：审核中 |
+| TerraLab 博客 “ArcGIS to QGIS” | 教程 | 表单 | 免费 | 待查 | /open-lpk-in-qgis/ | 2026-12-28 已提交 | — | **12-28 Yvann Barbot 回信：已加进 layer package 一节（英、法文），等对方下次网站更新上线** |
 | QGIS in Mineral Exploration 手册 | 手册 | GitHub issue | 免费 | 待查 | /open-lpk-in-qgis/ | 2026-12-28 | — | issue #28 已开，等维护者 |
 | Geography Realm（mpkx、lpk 两篇） | 教程 | 邮件 | 免费 | — | /open-lpk-in-qgis/ | 2026-12-28 已发 | — | 等回复，不跟进 |
 | Datawrapper Academy 上传地图页 | 帮助文档 | 邮件 | 免费 | — | /gdb-to-geojson/ | 2026-12-28 已发 | — | 等回复，不跟进 |
 | Sedgwick County | 政府页 | 表单 | 免费 | — | / | 之后 | — | 草稿在 resource-outreach-2026-12.md |
+| Mergin Maps 文档 “Migrate from ArcGIS” | 软件文档 | 页面有 GitHub 编辑入口 | 免费 | — | /gdb-to-shapefile/ 或首页 | 计划 1-18 那周 | — | 12-30 找到的候选，没联系 |
+| giswiki.ch 在线转换器清单、Manifold 手册 .lpk 页 | 清单、软件文档 | 页面锁定；没有联系入口 | — | — | — | — | — | 12-30 评估：不做 |
 
 ## 待开发的渠道类型（照 MyGeodata 的外链来源，12-08）
 1. 发布 .gdb / .lpk 数据的政府、机构开放数据下载页（“下载后怎么打开”说明处）。
